@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Certo · E-book de IA para pequenos negócios</title>
+<meta name="description" content="Página de vendas de e-book: 120 prompts prontos de IA para quem vende, atende e divulga um pequeno negócio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17142B;--indigo:#4B2EE8;--indigo-d:#3A1FCC;--yellow:#FFE94D;--paper:#FFFFFF;--soft:#F3F1FF;--muted:#5E5A78;--line:#E4E0F7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+.narrow{width:min(720px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.1;letter-spacing:-.02em}
+.cta{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:600;font-size:1.1rem;padding:1.1rem 2rem;border-radius:14px;text-decoration:none;box-shadow:0 6px 0 var(--ink);transition:transform .1s,box-shadow .1s;border:2px solid var(--ink)}
+.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--ink)}
+.cta:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+.small{font-size:.9rem;color:var(--muted);margin-top:.9rem}
+
+.top{background:var(--ink);color:#fff;text-align:center;font-size:.9rem;padding:.6rem 1rem}
+.top b{color:var(--yellow)}
+.hero{background:var(--indigo);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:4.5rem 0 5rem}
+.hero h1{font-size:clamp(2.1rem,4.8vw,3.7rem);font-weight:800}
+.hero p.lead{font-size:1.2rem;margin:1.4rem 0 2rem;max-width:40ch;color:#E3DDFF}
+.hero .small{color:#C9C0FF}
+.book{perspective:1200px;display:grid;place-items:center}
+.book .b{width:min(290px,70vw);aspect-ratio:3/4.2;position:relative;transform:rotateY(-24deg) rotateX(6deg);transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotateY(-18deg) rotateX(4deg) translateY(-10px)}}
+.b .front{position:absolute;inset:0;background:var(--yellow);border-radius:4px 12px 12px 4px;padding:1.6rem 1.4rem;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);box-shadow:inset 8px 0 0 rgba(0,0,0,.08),30px 40px 60px -20px rgba(0,0,0,.5)}
+.b .front .t{font-family:'Unbounded';font-weight:800;font-size:2.2rem;line-height:.95}
+.b .front .s{font-size:.85rem;font-weight:600}
+.b .front .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.b .front .grid i{aspect-ratio:1;background:var(--ink);border-radius:2px}
+.b .front .grid i:nth-child(3n){background:var(--indigo)}
+.b .front .grid i:nth-child(5n){background:transparent;border:2px solid var(--ink)}
+.b .side{position:absolute;top:2%;bottom:2%;right:-18px;width:20px;background:repeating-linear-gradient(0deg,#fff 0 2px,#ddd 2px 3px);transform:rotateY(90deg) translateZ(-1px);transform-origin:left}
+@media (prefers-reduced-motion:reduce){.book .b{animation:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.book{order:-1}}
+
+section{padding:5.5rem 0}
+.pain h2,.sec-t{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:1.6rem}
+.pain ul{list-style:none;display:grid;gap:1rem}
+.pain li{padding:1.1rem 1.3rem;background:var(--soft);border-radius:14px;border-left:5px solid var(--indigo)}
+.pain p.turn{font-size:1.25rem;margin-top:2rem;font-weight:500}
+
+.inside{background:var(--ink);color:#fff}
+.chapters{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;counter-reset:c}
+.chapters li{counter-increment:c;display:grid;grid-template-columns:3.2rem 1fr;gap:.2rem 1rem;padding:1.2rem 0;border-top:1px solid #3a3657}
+.chapters li::before{content:counter(c);grid-row:span 2;font-family:'Unbounded';font-weight:800;font-size:2rem;color:var(--yellow);line-height:1}
+.chapters h3{font-size:1.05rem}
+.chapters p{color:#B9B4D6;font-size:.95rem}
+@media(max-width:760px){.chapters{grid-template-columns:1fr}}
+
+.bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.bonus div{border:2px solid var(--ink);border-radius:16px;padding:1.5rem;position:relative}
+.bonus div:first-child{background:var(--soft)}
+.bonus h3{font-size:1.05rem;margin-bottom:.5rem}
+.bonus p{color:var(--muted);font-size:.95rem}
+.bonus .val{display:block;margin-top:1rem;font-weight:600;color:var(--indigo)}
+@media(max-width:860px){.bonus{grid-template-columns:1fr}}
+
+.who{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.who > div{padding:1.8rem;border-radius:18px}
+.who .yes{background:#E8FBEF}
+.who .no{background:#FFF0EC}
+.who h3{font-size:1.15rem;margin-bottom:1rem}
+.who ul{list-style:none;display:grid;gap:.6rem}
+.who .yes li::before{content:"✓ ";color:#14894A;font-weight:700}
+.who .no li::before{content:"✕ ";color:#C2410C;font-weight:700}
+@media(max-width:760px){.who{grid-template-columns:1fr}}
+
+.proof{background:var(--soft)}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.tests figure{background:#fff;border-radius:16px;padding:1.5rem;border:1px solid var(--line)}
+.tests blockquote{font-size:1rem}
+.tests figcaption{margin-top:1rem;font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:.6rem}
+.tests figcaption i{width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:600}
+@media(max-width:860px){.tests{grid-template-columns:1fr}}
+
+.author{display:grid;grid-template-columns:200px 1fr;gap:2.5rem;align-items:center}
+.author .ph{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff 0 18%,transparent 19%),radial-gradient(circle at 50% 100%,#fff 0 42%,transparent 43%),var(--indigo)}
+.author p{color:var(--muted);margin-top:.8rem}
+@media(max-width:700px){.author{grid-template-columns:1fr}.author .ph{width:140px}}
+
+.offer{text-align:center}
+.card{border:3px solid var(--ink);border-radius:24px;padding:2.5rem 2rem;box-shadow:12px 12px 0 var(--indigo);background:#fff}
+.card ul{list-style:none;text-align:left;display:grid;gap:.5rem;margin:1.5rem auto;max-width:430px}
+.card li::before{content:"✓ ";color:var(--indigo);font-weight:700}
+.from{color:var(--muted);text-decoration:line-through}
+.price{font-family:'Unbounded';font-weight:800;font-size:clamp(2.6rem,7vw,3.8rem);line-height:1;margin:.3rem 0}
+.price small{font-size:1.1rem}
+.timer{display:inline-flex;gap:.5rem;margin:1rem 0 1.5rem;font-variant-numeric:tabular-nums}
+.timer span{background:var(--ink);color:#fff;border-radius:10px;padding:.5rem .7rem;font-weight:600;min-width:3.4rem}
+.timer span small{display:block;font-size:.65rem;font-weight:400;color:#B9B4D6}
+.guar{display:flex;gap:1.2rem;align-items:center;text-align:left;margin-top:2rem;padding:1.2rem 1.4rem;background:var(--soft);border-radius:16px}
+.seal{flex:none;width:72px;height:72px;border-radius:50%;background:var(--yellow);border:2px dashed var(--ink);display:grid;place-items:center;font-family:'Unbounded';font-weight:800;text-align:center;font-size:.7rem;line-height:1.1}
+.seal b{font-size:1.4rem;display:block}
+
+details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin-top:.6rem}
+footer{background:var(--ink);color:#B9B4D6;text-align:center;padding:2.5rem 1rem;font-size:.9rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:.7rem 4vw;display:none;justify-content:space-between;align-items:center;z-index:30;gap:1rem}
+.sticky .cta{padding:.7rem 1.1rem;font-size:.95rem;box-shadow:0 3px 0 var(--ink)}
+.sticky.show{display:flex}
+.back{position:fixed;right:16px;top:52px;z-index:40;background:#fff;color:var(--ink);padding:.45rem .8rem;border-radius:999px;font-size:.8rem;text-decoration:none;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="top">Preço de lançamento até domingo: <b id="top-left">R$ 47</b></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>120 prompts de IA prontos para quem toca um pequeno negócio sozinho.</h1>
+      <p class="lead">Copie, cole e ajuste. Responda clientes, escreva posts e monte promoções em minutos, sem precisar entender nada de tecnologia.</p>
+      <a class="cta" href="#oferta">Quero o Prompt Certo</a>
+      <p class="small">E-book em PDF · acesso imediato · garantia de 7 dias</p>
+    </div>
+    <div class="book" aria-hidden="true">
+      <div class="b"><div class="front"><span class="s">E-book · 2ª edição</span><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="t">Prompt<br>Certo</span><span class="s">120 prompts para pequenos negócios</span></div><div class="side"></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="pain">
+  <div class="narrow">
+    <h2>Você abriu a IA, digitou uma pergunta e recebeu um texto genérico?</h2>
+    <ul>
+      <li>As respostas parecem escritas por robô e não soam como você.</li>
+      <li>Você gasta mais tempo corrigindo do que levaria escrevendo.</li>
+      <li>Sabe que a ferramenta é boa, mas não sabe o que pedir.</li>
+    </ul>
+    <p class="turn">O problema não é a IA. É o pedido. Este e-book entrega os pedidos prontos, testados em negócios reais.</p>
+  </div>
+</section>
+
+<section class="inside">
+  <div class="wrap">
+    <h2 class="sec-t">O que tem dentro</h2>
+    <ol class="chapters">
+      <li><h3>O jeito certo de pedir</h3><p>A estrutura de quatro partes que usamos em todos os prompts.</p></li>
+      <li><h3>Atendimento no WhatsApp</h3><p>Respostas para preço, prazo, reclamação e cliente sumido.</p></li>
+      <li><h3>Posts e legendas</h3><p>30 prompts para um mês inteiro de conteúdo.</p></li>
+      <li><h3>Promoções que vendem</h3><p>Datas comemorativas, combos e campanhas de reativação.</p></li>
+      <li><h3>Organização da rotina</h3><p>Planilhas, listas de tarefas e cardápios gerados pela IA.</p></li>
+      <li><h3>Seu tom de voz</h3><p>Como ensinar a IA a escrever do seu jeito em cinco minutos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-t">Você também recebe</h2>
+    <div class="bonus">
+      <div><h3>Planilha de prompts</h3><p>Os 120 prompts em uma planilha com busca por objetivo.</p><span class="val">Bônus incluso</span></div>
+      <div><h3>Aula gravada de 40 minutos</h3><p>Demonstração ao vivo montando uma semana de posts.</p><span class="val">Bônus incluso</span></div>
+      <div><h3>Atualizações gratuitas</h3><p>Novos prompts sempre que as ferramentas mudarem.</p><span class="val">Por 12 meses</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap who">
+    <div class="yes"><h3>É para você se</h3><ul><li>Você vende pelo Instagram ou WhatsApp</li><li>Faz tudo sozinho ou com equipe pequena</li><li>Quer ganhar tempo sem contratar agência</li></ul></div>
+    <div class="no"><h3>Não é para você se</h3><ul><li>Procura um curso técnico de programação</li><li>Espera resultado sem testar nada</li><li>Já tem um time de marketing completo</li></ul></div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <h2 class="sec-t">Quem já usa</h2>
+    <div class="tests">
+      <figure><blockquote>“Montei as legendas de dezembro inteiro numa tarde. Antes eu travava em cada post.”</blockquote><figcaption><i>C</i>Camila, loja de roupas infantis</figcaption></figure>
+      <figure><blockquote>“O capítulo de atendimento salvou meu WhatsApp. Respondo reclamação sem perder a calma.”</blockquote><figcaption><i>R</i>Renato, assistência técnica</figcaption></figure>
+      <figure><blockquote>“Simples, direto e em português de verdade. Valeu cada centavo.”</blockquote><figcaption><i>A</i>Ana, confeitaria</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow author">
+    <div class="ph" role="img" aria-label="Foto ilustrativa do autor"></div>
+    <div><h2 class="sec-t" style="margin-bottom:0">Quem escreveu</h2><p>Lucas Andrade é consultor de marketing para pequenos negócios há 9 anos e usa IA no dia a dia com mais de 60 clientes. Os prompts do livro saíram desses atendimentos.</p></div>
+  </div>
+</section>
+
+<section class="offer" id="oferta" style="padding-top:0">
+  <div class="narrow">
+    <div class="card">
+      <h2 class="sec-t" style="margin-bottom:.5rem">Leve tudo hoje</h2>
+      <ul><li>E-book Prompt Certo com 120 prompts</li><li>Planilha de prompts com busca</li><li>Aula gravada de 40 minutos</li><li>12 meses de atualizações</li></ul>
+      <p class="from">De R$ 97</p>
+      <p class="price"><small>R$</small> 47</p>
+      <p>ou 5x de R$ 10,48 no cartão</p>
+      <div class="timer" aria-label="Tempo restante do preço de lançamento" id="timer"></div>
+      <div><a class="cta" href="#oferta" id="buy">Comprar agora</a></div>
+      <p class="small" id="buy-msg" role="status">Pagamento seguro · Pix, cartão ou boleto</p>
+      <div class="guar"><div class="seal"><span><b>7</b>dias</span></div><p>Leia, teste os prompts e, se não gostar, peça o reembolso em até 7 dias. Devolvemos 100% do valor, sem perguntas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="narrow">
+    <h2 class="sec-t">Perguntas frequentes</h2>
+    <details><summary>Funciona com qualquer ferramenta de IA?</summary><p>Sim. Os prompts funcionam nos principais assistentes de IA gratuitos e pagos.</p></details>
+    <details><summary>Como recebo o e-book?</summary><p>Logo após a confirmação do pagamento, você recebe o link de download no e-mail.</p></details>
+    <details><summary>Preciso saber algo técnico?</summary><p>Não. Se você sabe mandar mensagem no WhatsApp, consegue usar o livro.</p></details>
+  </div>
+</section>
+</main>
+<footer>Prompt Certo é um produto fictício criado para portfólio. Nenhuma compra real é feita nesta página.</footer>
+<div class="sticky" id="sticky"><strong>Prompt Certo · R$ 47</strong><a class="cta" href="#oferta">Quero o meu</a></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+// fim do preço de lançamento: próximo domingo, 23:59
+const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7));end.setHours(23,59,59,0);
+const t=document.getElementById('timer');
+function tick(){let s=Math.max(0,Math.floor((end-new Date())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  t.innerHTML=[[d,'dias'],[h,'horas'],[m,'min'],[s,'seg']].map(([v,l])=>`<span>${String(v).padStart(2,'0')}<small>${l}</small></span>`).join('')}
+tick();setInterval(tick,1000);
+const sticky=document.getElementById('sticky'),hero=document.querySelector('.hero'),offer=document.getElementById('oferta');
+addEventListener('scroll',()=>{const pastHero=hero.getBoundingClientRect().bottom<0;const atOffer=offer.getBoundingClientRect().top<innerHeight&&offer.getBoundingClientRect().bottom>0;sticky.classList.toggle('show',pastHero&&!atOffer)},{passive:true});
+document.getElementById('buy').onclick=e=>{e.preventDefault();document.getElementById('buy-msg').textContent='Demonstração: em produção, este botão leva ao checkout da sua plataforma de pagamento.'};
+</script>
+</body>
+</html>

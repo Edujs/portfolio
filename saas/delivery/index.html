@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pede Já · Cardápio digital com pedido no WhatsApp</title>
+<meta name="description" content="Micro SaaS de delivery: cardápio digital, carrinho, taxa de entrega por bairro e pedido formatado para WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E23D28;--red-d:#B92D1B;--mustard:#FFC83D;--ink:#2A1A14;--muted:#7C6A62;--bg:#FFF;--soft:#FFF4E5;--line:#F1E3D3;--green:#1F9D55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',sans-serif;background:#F6EFE6;color:var(--ink);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.shell{max-width:520px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;padding-bottom:6rem;box-shadow:0 0 0 1px var(--line)}
+.cover{background:var(--red);color:#fff;padding:1.4rem 1.2rem 3.4rem;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-50px;top:-40px;width:190px;height:190px;border-radius:50%;background:var(--mustard);opacity:.95}
+.cover::before{content:"";position:absolute;right:60px;top:90px;width:70px;height:70px;border-radius:50%;border:10px solid rgba(255,255,255,.25)}
+.cover h1{font-family:'Baloo 2';font-weight:800;font-size:2.3rem;line-height:1;position:relative;z-index:1}
+.cover p{position:relative;z-index:1;opacity:.9}
+.info{margin:-2.2rem 1rem 0;background:#fff;border-radius:16px;padding:1rem 1.1rem;position:relative;z-index:2;box-shadow:0 10px 30px -12px rgba(42,26,20,.35);display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:.5rem}
+.info strong{display:block;font-family:'Baloo 2';font-size:1.15rem}
+.info span{font-size:.78rem;color:var(--muted)}
+.open{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;color:var(--green)}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.cats{display:flex;gap:.5rem;overflow-x:auto;padding:1.2rem 1rem .6rem;position:sticky;top:0;background:#fff;z-index:5;scrollbar-width:none}
+.cats button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:700;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sec{padding:.4rem 1rem}
+.sec h2{font-family:'Baloo 2';font-size:1.4rem;margin:.6rem 0 .4rem}
+.item{display:grid;grid-template-columns:1fr 92px;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:1rem;font-weight:700}
+.item p{color:var(--muted);font-size:.88rem;margin:.2rem 0 .5rem}
+.item .price{font-weight:700}
+.item .old{color:var(--muted);text-decoration:line-through;font-size:.85rem;margin-left:.4rem;font-weight:400}
+.pic{width:92px;height:92px;border-radius:14px;position:relative;display:grid;place-items:center;font-size:2.4rem}
+.pic .add{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.3rem;font-weight:700;cursor:pointer;box-shadow:0 4px 10px -3px rgba(226,61,40,.6)}
+.pic .qty{position:absolute;left:-6px;top:-6px;background:var(--mustard);border-radius:999px;font-size:.8rem;font-weight:800;padding:.05rem .5rem}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(490px,94vw);background:var(--red);color:#fff;border:0;border-radius:16px;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;cursor:pointer;z-index:10;box-shadow:0 14px 30px -12px rgba(185,45,27,.7)}
+.cartbar[hidden]{display:none}
+.cartbar .count{background:rgba(255,255,255,.2);border-radius:8px;padding:.1rem .5rem;margin-right:.5rem}
+dialog{border:0;border-radius:22px 22px 0 0;width:min(520px,100vw);max-width:100vw;margin:auto auto 0;padding:1.4rem 1.2rem 1.6rem;max-height:90vh}
+dialog::backdrop{background:rgba(42,26,20,.5)}
+dialog h2{font-family:'Baloo 2';font-size:1.5rem;margin-bottom:.6rem}
+.line{display:flex;align-items:center;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.line .nm{flex:1}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px}
+.step button{background:none;border:0;width:30px;height:30px;cursor:pointer;font-weight:800;color:var(--red)}
+.tot{display:grid;gap:.3rem;margin:1rem 0;font-size:.95rem}
+.tot div{display:flex;justify-content:space-between}
+.tot .grand{font-family:'Baloo 2';font-size:1.3rem;font-weight:800}
+.f{display:grid;gap:.25rem;margin-bottom:.7rem;font-size:.85rem;font-weight:700}
+.f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:10px;padding:.65rem .75rem;font-weight:400}
+.pay{display:flex;gap:.5rem;flex-wrap:wrap}
+.pay label{border:1.5px solid var(--line);border-radius:10px;padding:.5rem .8rem;cursor:pointer;font-weight:600}
+.pay input{margin-right:.35rem;accent-color:var(--red)}
+.send{width:100%;background:var(--green);color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:800;font-size:1rem;cursor:pointer}
+.close{position:absolute;right:1rem;top:1rem;background:var(--soft);border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem}
+.preview{background:var(--soft);border-radius:12px;padding:.9rem;font-size:.85rem;white-space:pre-wrap;margin:.8rem 0;font-family:ui-monospace,monospace}
+.back{position:fixed;left:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+@media(max-width:900px){.back{top:12px;bottom:auto;left:auto;right:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="cover"><h1>Burguer<br>do Bairro</h1><p>Smash burgers, batatas e milkshakes</p></div>
+  <div class="info">
+    <div><span class="open" id="open">Aberto</span><span>até 23h30</span></div>
+    <div><strong>25–40 min</strong><span>entrega</span></div>
+    <div><strong>R$ 30</strong><span>pedido mínimo</span></div>
+  </div>
+  <nav class="cats" id="cats" aria-label="Categorias"></nav>
+  <main id="menu"></main>
+</div>
+<button class="cartbar" id="cartbar" hidden><span><span class="count" id="cc">0</span>Ver sacola</span><span id="ct">R$ 0,00</span></button>
+
+<dialog id="cart" aria-labelledby="cart-t">
+  <button class="close" id="x" aria-label="Fechar sacola">×</button>
+  <h2 id="cart-t">Sua sacola</h2>
+  <div id="lines"></div>
+  <form id="co">
+    <div class="tot" id="tot"></div>
+    <label class="f">Seu nome<input name="nome" required autocomplete="name"></label>
+    <label class="f">Bairro<select name="bairro" id="bairro"></select></label>
+    <label class="f">Endereço<input name="end" required placeholder="Rua, número e complemento" autocomplete="street-address"></label>
+    <div class="f">Pagamento na entrega<div class="pay"><label><input type="radio" name="pg" value="Pix" checked>Pix</label><label><input type="radio" name="pg" value="Cartão">Cartão</label><label><input type="radio" name="pg" value="Dinheiro">Dinheiro</label></div></div>
+    <label class="f">Observações<textarea name="obs" rows="2" placeholder="Ex.: sem cebola"></textarea></label>
+    <p id="min" style="color:var(--red);font-weight:700;margin-bottom:.6rem" role="status"></p>
+    <button class="send">Enviar pedido pelo WhatsApp</button>
+  </form>
+  <div id="done" hidden>
+    <p>Este é o texto que o cliente envia para a loja. Em produção, o botão abre a conversa com o número da loja já preenchido.</p>
+    <div class="preview" id="msg"></div>
+    <button class="send" id="again" type="button">Fazer novo pedido</button>
+  </div>
+</dialog>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+const store=(()=>{try{const s=window.localStorage;s.setItem('_t','1');s.removeItem('_t');return s}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
+const MENU=[
+ {cat:'Mais pedidos',items:[{id:1,n:'Smash duplo',d:'Dois blends de 90 g, cheddar, cebola caramelizada e pão brioche.',p:34.9,e:'🍔',bg:'#FFE1B8'},{id:2,n:'Combo da casa',d:'Smash duplo, batata média e refri lata.',p:44.9,o:52.8,e:'🍟',bg:'#FFD3CC'}]},
+ {cat:'Burgers',items:[{id:3,n:'Smash simples',d:'Blend de 90 g, queijo prato e picles.',p:24.9,e:'🍔',bg:'#FFE1B8'},{id:4,n:'Bacon crocante',d:'Blend de 160 g, bacon, cheddar e maionese defumada.',p:38.9,e:'🥓',bg:'#F9D8C8'},{id:5,n:'Veggie de grão-de-bico',d:'Hambúrguer de grão-de-bico, rúcula e tomate.',p:32.9,e:'🥗',bg:'#DDF1D6'}]},
+ {cat:'Acompanhamentos',items:[{id:6,n:'Batata frita',d:'Porção média com sal de ervas.',p:16.9,e:'🍟',bg:'#FFF0B8'},{id:7,n:'Onion rings',d:'Doze anéis empanados com molho barbecue.',p:19.9,e:'🧅',bg:'#F5E6D3'}]},
+ {cat:'Bebidas',items:[{id:8,n:'Milkshake de doce de leite',d:'400 ml.',p:18.9,e:'🥤',bg:'#F2E2FF'},{id:9,n:'Refrigerante lata',d:'350 ml.',p:6.9,e:'🥫',bg:'#D9ECFF'}]}];
+const FEES={'Centro':4,'Jardim América':6,'Vila Nova':7,'Bela Vista':9,'Retirar na loja':0};
+const MIN=30;
+const all=MENU.flatMap(c=>c.items);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let cart=JSON.parse(store.getItem('pedeja')||'{}');
+const save=()=>store.setItem('pedeja',JSON.stringify(cart));
+const cats=document.getElementById('cats'),menu=document.getElementById('menu');
+MENU.forEach((c,i)=>{
+  const b=document.createElement('button');b.textContent=c.cat;b.setAttribute('aria-pressed',i===0);b.onclick=()=>document.getElementById('c'+i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});cats.appendChild(b);
+  menu.insertAdjacentHTML('beforeend',`<section class="sec" id="c${i}"><h2>${c.cat}</h2>${c.items.map(it=>`<div class="item"><div><h3>${it.n}</h3><p>${it.d}</p><span class="price">${brl(it.p)}${it.o?`<span class="old">${brl(it.o)}</span>`:''}</span></div><div class="pic" style="background:${it.bg}"><span aria-hidden="true">${it.e}</span><span class="qty" data-q="${it.id}" hidden></span><button class="add" data-add="${it.id}" aria-label="Adicionar ${it.n}">+</button></div></div>`).join('')}</section>`);
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.id.slice(1);cats.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+menu.addEventListener('click',e=>{const id=e.target.dataset.add;if(id){cart[id]=(cart[id]||0)+1;save();update()}});
+const bairro=document.getElementById('bairro');bairro.innerHTML=Object.entries(FEES).map(([b,f])=>`<option value="${b}">${b} · ${f?brl(f):'grátis'}</option>`).join('');
+bairro.onchange=update;
+function sub(){return Object.entries(cart).reduce((s,[id,q])=>s+all.find(x=>x.id==id).p*q,0)}
+function update(){
+  const n=Object.values(cart).reduce((a,b)=>a+b,0),s=sub();
+  document.getElementById('cartbar').hidden=!n;document.getElementById('cc').textContent=n;document.getElementById('ct').textContent=brl(s);
+  document.querySelectorAll('[data-q]').forEach(el=>{const q=cart[el.dataset.q];el.hidden=!q;el.textContent=q||''});
+  document.getElementById('lines').innerHTML=Object.entries(cart).map(([id,q])=>{const it=all.find(x=>x.id==id);return `<div class="line"><span class="nm">${it.n}</span><span class="step"><button data-d="${id}" aria-label="Remover um ${it.n}">−</button><span style="min-width:1.4rem;text-align:center">${q}</span><button data-i="${id}" aria-label="Adicionar um ${it.n}">+</button></span><strong>${brl(it.p*q)}</strong></div>`}).join('')||'<p style="color:var(--muted);padding:1rem 0">Sua sacola está vazia. Escolha algo no cardápio.</p>';
+  const fee=FEES[bairro.value];
+  document.getElementById('tot').innerHTML=`<div><span>Subtotal</span><span>${brl(s)}</span></div><div><span>Entrega</span><span>${fee?brl(fee):'grátis'}</span></div><div class="grand"><span>Total</span><span>${brl(s+fee)}</span></div>`;
+  document.getElementById('min').textContent=s&&s<MIN?`Faltam ${brl(MIN-s)} para o pedido mínimo.`:'';
+}
+document.getElementById('lines').addEventListener('click',e=>{const d=e.target.dataset.d,i=e.target.dataset.i;if(d){cart[d]--;if(!cart[d])delete cart[d]}if(i)cart[i]++;save();update();if(!Object.keys(cart).length)dlg.close()});
+const dlg=document.getElementById('cart');
+document.getElementById('cartbar').onclick=()=>{document.getElementById('co').hidden=false;document.getElementById('done').hidden=true;dlg.showModal()};
+document.getElementById('x').onclick=()=>dlg.close();
+document.getElementById('co').onsubmit=e=>{e.preventDefault();const f=e.target,s=sub();if(s<MIN){update();return}
+  const fee=FEES[f.elements.bairro.value];
+  const msg=`*Novo pedido · Burguer do Bairro*\n\n${Object.entries(cart).map(([id,q])=>{const it=all.find(x=>x.id==id);return `${q}x ${it.n} ... ${brl(it.p*q)}`}).join('\n')}\n\nSubtotal: ${brl(s)}\nEntrega (${f.elements.bairro.value}): ${fee?brl(fee):'grátis'}\n*Total: ${brl(s+fee)}*\n\nCliente: ${f.elements.nome.value}\nEndereço: ${f.elements.end.value}\nPagamento: ${f.elements.pg.value}${f.elements.obs.value?`\nObs.: ${f.elements.obs.value}`:''}`;
+  document.getElementById('msg').textContent=msg;f.hidden=true;document.getElementById('done').hidden=false};
+document.getElementById('again').onclick=()=>{cart={};save();update();dlg.close();document.getElementById('co').reset()};
+const h=new Date().getHours();if(h<11){const o=document.getElementById('open');o.textContent='Abre às 11h';o.style.color='var(--muted)'}
+update();
+</script>
+</body>
+</html>

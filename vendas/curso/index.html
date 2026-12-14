@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método Vitrine · Curso de Instagram para lojas de bairro</title>
+<meta name="description" content="Página de vendas de curso online: Instagram para lojas físicas venderem mais no bairro em 30 dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10194A;--navy-2:#1B2766;--pink:#FF4F8B;--pink-l:#FFE3EC;--sky:#BFE3FF;--white:#fff;--muted:#5A6189;--line:#E3E5F2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;color:var(--navy);font-size:18px;line-height:1.6;background:var(--white)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+h1,h2{font-family:'Anton',sans-serif;font-weight:400;line-height:1;letter-spacing:.005em}
+.btn{display:inline-block;background:var(--pink);color:#fff;font-weight:800;padding:1.05rem 1.9rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:1.05rem}
+.btn:hover{background:#ec3976}
+.btn.dark{background:var(--navy)}
+
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;padding:4rem 0 0}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);text-transform:none}
+.hero p{font-size:1.2rem;color:#C9CEF0;margin:1.4rem 0 2rem;max-width:42ch}
+.hero .meta{display:flex;gap:1.6rem;margin-top:1.6rem;font-size:.95rem;color:#C9CEF0;flex-wrap:wrap}
+.phone{justify-self:center;width:min(290px,72vw);aspect-ratio:9/18.5;background:#000;border-radius:42px;padding:12px;position:relative;transform:translateY(40px) rotate(4deg);box-shadow:-30px 30px 0 var(--pink)}
+.screen{background:#fff;border-radius:32px;height:100%;overflow:hidden;color:var(--navy);padding:2.2rem .8rem .8rem}
+.prof{display:flex;gap:.7rem;align-items:center;margin-bottom:.6rem}
+.prof i{width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--pink),#FFB443,var(--pink));padding:3px;flex:none}
+.prof i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--sky);border:3px solid #fff}
+.prof b{font-size:.85rem;display:block}
+.prof span{font-size:.7rem;color:var(--muted)}
+.nums{display:flex;justify-content:space-between;font-size:.7rem;text-align:center;margin:.4rem 0 .8rem}
+.nums strong{display:block;font-size:.95rem}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.feed i{aspect-ratio:1;display:block}
+.feed i:nth-child(1){background:#FFD1DF}.feed i:nth-child(2){background:var(--sky)}.feed i:nth-child(3){background:#FFE7B0}
+.feed i:nth-child(4){background:var(--navy-2)}.feed i:nth-child(5){background:var(--pink)}.feed i:nth-child(6){background:#D8F0D2}
+.feed i:nth-child(7){background:#FFE7B0}.feed i:nth-child(8){background:#FFD1DF}.feed i:nth-child(9){background:var(--sky)}
+.feed i:nth-child(10){background:var(--pink)}.feed i:nth-child(11){background:#D8F0D2}.feed i:nth-child(12){background:var(--navy-2)}
+.notif{position:absolute;left:-46%;top:30%;background:#fff;color:var(--navy);border-radius:16px;padding:.7rem .9rem;font-size:.8rem;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);width:210px;transform:rotate(-4deg)}
+.notif b{color:var(--pink)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.phone{transform:translateY(40px) rotate(3deg)}.notif{left:-20%}}
+
+section{padding:6rem 0}
+.vsl{padding-top:7rem}
+.video{aspect-ratio:16/9;border-radius:24px;background:linear-gradient(120deg,var(--pink-l),var(--sky));position:relative;display:grid;place-items:center;max-width:880px;margin:0 auto}
+.video button{width:90px;height:90px;border-radius:50%;background:var(--pink);border:0;cursor:pointer;display:grid;place-items:center}
+.video p{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;font-weight:700}
+.center{text-align:center}
+.h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:1.5rem}
+
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.results div{background:var(--pink-l);border-radius:20px;padding:1.8rem}
+.results strong{font-family:'Anton';font-size:3.2rem;display:block;color:var(--pink);line-height:1}
+.results p{margin-top:.5rem}
+.results small{display:block;color:var(--muted);font-size:.8rem;margin-top:.6rem}
+@media(max-width:800px){.results{grid-template-columns:1fr}}
+
+.mods{max-width:820px;margin:0 auto}
+.mod{border:2px solid var(--navy);border-radius:18px;margin-bottom:.8rem;overflow:hidden}
+.mod button{width:100%;display:flex;gap:1rem;align-items:center;background:#fff;border:0;padding:1.2rem 1.4rem;cursor:pointer;text-align:left;font:700 1.05rem 'Manrope';color:var(--navy)}
+.mod button .wk{font-family:'Anton';font-size:1.3rem;color:var(--pink);min-width:4.6rem}
+.mod button::after{content:"+";margin-left:auto;font-size:1.5rem;transition:transform .2s}
+.mod button[aria-expanded=true]::after{transform:rotate(45deg)}
+.mod .body{padding:0 1.4rem 1.3rem 7rem;color:var(--muted)}
+.mod .body[hidden]{display:none}
+@media(max-width:600px){.mod .body{padding-left:1.4rem}}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:900px;margin:0 auto}
+.plan{border-radius:24px;padding:2.2rem;border:2px solid var(--line)}
+.plan.pro{background:var(--navy);color:#fff;border-color:var(--navy);position:relative}
+.plan .badge{position:absolute;top:-14px;right:24px;background:var(--pink);color:#fff;font-weight:800;font-size:.8rem;padding:.3rem .8rem;border-radius:999px}
+.plan h3{font-size:1.2rem;font-weight:800}
+.plan .p{font-family:'Anton';font-size:3.4rem;line-height:1;margin:1rem 0 .2rem}
+.plan .p small{font-size:1.2rem}
+.plan .inst{color:var(--muted);font-size:.95rem}
+.plan.pro .inst{color:#C9CEF0}
+.plan ul{list-style:none;margin:1.5rem 0;display:grid;gap:.5rem}
+.plan li::before{content:"✓  ";color:var(--pink);font-weight:800}
+.plan li.off{opacity:.45}
+.plan li.off::before{content:"–  ";color:inherit}
+.plan .btn{width:100%;text-align:center}
+@media(max-width:800px){.plans{grid-template-columns:1fr}}
+
+.mentor{background:var(--sky)}
+.mentor .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
+.mentor .ph{aspect-ratio:4/5;border-radius:24px;background:radial-gradient(circle at 50% 36%,var(--pink-l) 0 17%,transparent 17.5%),radial-gradient(ellipse at 50% 100%,var(--pink-l) 0 40%,transparent 40.5%),var(--navy-2)}
+@media(max-width:800px){.mentor .wrap{grid-template-columns:1fr}.mentor .ph{max-width:280px}}
+details{border-bottom:2px solid var(--line);padding:1.2rem 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:.5rem}
+footer{background:var(--navy);color:#C9CEF0;text-align:center;padding:2.5rem 1rem;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--navy);color:#fff;padding:1rem 1.3rem;border-radius:14px;transition:transform .3s;z-index:50;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:#fff;color:var(--navy);padding:.5rem .9rem;border-radius:999px;font-size:.8rem;font-weight:700;text-decoration:none;border:2px solid var(--navy)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Sua loja cheia de gente do bairro em 30 dias.</h1>
+      <p>Um método simples de Instagram para lojas físicas: o que postar, como responder e como transformar seguidor em cliente que entra pela porta.</p>
+      <a class="btn" href="#planos">Garantir minha vaga</a>
+      <div class="meta"><span>4 semanas de aulas</span><span>Encontros ao vivo às quintas</span><span>Certificado</span></div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="notif"><b>@lojadabia</b> recebeu 14 mensagens pedindo o endereço</div>
+      <div class="screen">
+        <div class="prof"><i></i><div><b>lojadabia</b><span>Moda feminina · Vila Mariana</span></div></div>
+        <div class="nums"><div><strong>186</strong>posts</div><div><strong>8.420</strong>seguidores</div><div><strong>312</strong>seguindo</div></div>
+        <div class="feed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="vsl">
+  <div class="wrap">
+    <div class="video">
+      <button id="play" aria-label="Assistir apresentação do curso"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <p>Assista à aula gratuita de 7 minutos</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 center">O que alunas e alunos conseguiram</h2>
+    <div class="results">
+      <div><strong>+38%</strong><p>de visitas na loja física no primeiro mês</p><small>Média de 52 lojas da turma de agosto</small></div>
+      <div><strong>3x</strong><p>mais mensagens no direct pedindo preço</p><small>Comparando com o mês anterior ao curso</small></div>
+      <div><strong>20 min</strong><p>por dia é o tempo que o método pede</p><small>Com o calendário de posts pronto</small></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 center">Semana a semana</h2>
+    <div class="mods" id="mods">
+      <div class="mod"><button aria-expanded="true" aria-controls="m1"><span class="wk">Semana 1</span>Perfil que vende</button><div class="body" id="m1">Bio, destaques e foto de perfil que deixam claro o que você vende, onde fica e como comprar.</div></div>
+      <div class="mod"><button aria-expanded="false" aria-controls="m2"><span class="wk">Semana 2</span>Conteúdo de vitrine</button><div class="body" id="m2" hidden>Os cinco tipos de post que trazem gente para a loja, com roteiros prontos para Reels.</div></div>
+      <div class="mod"><button aria-expanded="false" aria-controls="m3"><span class="wk">Semana 3</span>Direct que fecha venda</button><div class="body" id="m3" hidden>Respostas prontas para preço, frete e reserva de peça, sem parecer robô.</div></div>
+      <div class="mod"><button aria-expanded="false" aria-controls="m4"><span class="wk">Semana 4</span>Bairro inteiro sabendo</button><div class="body" id="m4" hidden>Parcerias locais, sorteios e anúncios de R$ 10 por dia para quem mora a 3 km.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 center">Escolha como quer participar</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Essencial</h3>
+        <p class="p"><small>R$</small> 297</p><p class="inst">ou 12x de R$ 30,72</p>
+        <ul><li>4 semanas de aulas gravadas</li><li>Calendário de posts para 90 dias</li><li>Comunidade de alunos</li><li class="off">Encontros ao vivo</li><li class="off">Análise do seu perfil</li></ul>
+        <button class="btn dark" data-plan="Essencial">Escolher Essencial</button>
+      </div>
+      <div class="plan pro">
+        <span class="badge">Mais escolhido</span>
+        <h3>Completo</h3>
+        <p class="p"><small>R$</small> 497</p><p class="inst">ou 12x de R$ 51,40</p>
+        <ul><li>Tudo do plano Essencial</li><li>4 encontros ao vivo às quintas</li><li>Análise do seu perfil em vídeo</li><li>Modelos editáveis de posts</li><li>Acesso por 1 ano</li></ul>
+        <button class="btn" data-plan="Completo">Escolher Completo</button>
+      </div>
+    </div>
+    <p class="center" style="margin-top:1.5rem;color:var(--muted)">Garantia de 15 dias. Não gostou, devolvemos o valor.</p>
+  </div>
+</section>
+
+<section class="mentor">
+  <div class="wrap">
+    <div class="ph" role="img" aria-label="Foto ilustrativa da professora"></div>
+    <div>
+      <h2 class="h2">Quem ensina</h2>
+      <p>Bianca Moraes começou vendendo roupas numa sala comercial de 20 m². Em dois anos, levou a loja para a rua principal do bairro usando só o Instagram. Hoje ensina o mesmo processo para mais de 1.200 lojistas.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px">
+    <h2 class="h2">Perguntas frequentes</h2>
+    <details><summary>Preciso ter muitos seguidores para começar?</summary><p>Não. O método foi pensado para perfis pequenos, com foco em quem mora perto da loja.</p></details>
+    <details><summary>Funciona para serviços, como salão ou oficina?</summary><p>Sim. Os exemplos incluem lojas de roupa, pet shops, salões, oficinas e restaurantes.</p></details>
+    <details><summary>E se eu perder um encontro ao vivo?</summary><p>Todos os encontros ficam gravados na área de membros no mesmo dia.</p></details>
+  </div>
+</section>
+</main>
+<footer>Método Vitrine é um produto fictício criado para portfólio. Resultados ilustrativos.</footer>
+<div class="toast" id="toast" role="status"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+document.querySelectorAll('.mod button').forEach(b=>b.onclick=()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!open);document.getElementById(b.getAttribute('aria-controls')).hidden=open});
+const toast=document.getElementById('toast');
+function say(m){toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),4000)}
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>say(`Plano ${b.dataset.plan} selecionado. Em produção, você seguiria para o checkout.`));
+document.getElementById('play').onclick=()=>say('Demonstração: aqui entra o vídeo de vendas do curso.');
+</script>
+</body>
+</html>

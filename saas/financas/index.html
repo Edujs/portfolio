@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixa Leve · Controle financeiro para MEI</title>
+<meta name="description" content="Micro SaaS de finanças para MEI e autônomos: entradas, saídas, saldo do mês, gastos por categoria e exportação CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F1;--panel:#fff;--green:#0E8A5F;--green-l:#DDF3E8;--red:#C8412B;--red-l:#FBE4DF;--ink:#14261E;--muted:#5D7068;--line:#DCE5DF;--sun:#F2C14E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{width:min(1180px,94vw);margin:0 auto;padding:1.5rem 0 4rem}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem;gap:1rem;flex-wrap:wrap}
+.brand{font-family:'Sora';font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+.brand i{width:12px;height:22px;border-radius:3px;background:var(--green);display:inline-block;box-shadow:16px -6px 0 var(--sun)}
+.month{display:flex;align-items:center;gap:.4rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.25rem}
+.month button{background:none;border:0;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:1.1rem}
+.month button:hover{background:var(--bg)}
+.month span{min-width:9.5rem;text-align:center;font-weight:600;text-transform:capitalize}
+.hero{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.4rem}
+.card .lbl{color:var(--muted);font-size:.85rem}
+.big{font-family:'Sora';font-size:clamp(2rem,4vw,2.8rem);font-weight:700;letter-spacing:-.03em;margin:.3rem 0}
+.mid{font-family:'Sora';font-size:1.6rem;font-weight:600;margin-top:.3rem}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.meter{height:8px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:.8rem}
+.meter i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .4s}
+.note{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+h2{font-family:'Sora';font-size:1.05rem;font-weight:600;margin-bottom:1rem}
+form.add{display:grid;grid-template-columns:auto 1.6fr 1fr 1fr 1fr auto;gap:.5rem;align-items:end;margin-bottom:1.2rem}
+form.add label{display:grid;gap:.25rem;font-size:.78rem;color:var(--muted)}
+form.add input,form.add select{padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:.6rem .75rem;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true].in{background:var(--green);color:#fff}
+.seg button[aria-pressed=true].out{background:var(--red);color:#fff}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:.62rem 1rem;font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:.78rem;color:var(--muted);font-weight:500;padding:.5rem .4rem;border-bottom:1px solid var(--line)}
+td{padding:.7rem .4rem;border-bottom:1px solid var(--line);vertical-align:middle}
+td.v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font-size:.75rem;padding:.15rem .55rem;border-radius:999px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:0 .3rem}
+.x:hover{color:var(--red)}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;gap:.6rem;flex-wrap:wrap}
+.tools input{padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px}
+.link{background:none;border:0;color:var(--green);font-weight:600;cursor:pointer;text-decoration:underline}
+.bars{display:grid;gap:.75rem}
+.bar{display:grid;grid-template-columns:7.5rem 1fr auto;gap:.6rem;align-items:center;font-size:.9rem}
+.bar .track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--red);border-radius:6px;opacity:.85}
+.bar strong{font-variant-numeric:tabular-nums}
+.das{background:var(--ink);color:#e6efe9;border:0}
+.das h2{color:#fff}
+.das p{font-size:.9rem;color:#b9cbc2}
+.das .cd{font-family:'Sora';font-size:2rem;font-weight:700;color:var(--sun);margin:.4rem 0}
+.empty{color:var(--muted);padding:1.5rem 0;text-align:center}
+.stack{display:grid;gap:1rem;align-content:start}
+@media(max-width:960px){.hero,.cols{grid-template-columns:1fr}form.add{grid-template-columns:1fr 1fr}form.add .seg{grid-column:1/-1}}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--green);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><i aria-hidden="true"></i>&nbsp;&nbsp;&nbsp;Caixa Leve</div>
+    <div class="month"><button id="pm" aria-label="Mês anterior">‹</button><span id="ml" aria-live="polite"></span><button id="nm" aria-label="Próximo mês">›</button></div>
+  </header>
+
+  <div class="hero">
+    <div class="card">
+      <div class="lbl">Saldo do mês</div>
+      <div class="big" id="saldo">R$ 0</div>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <div class="note" id="meta-note"></div>
+    </div>
+    <div class="card"><div class="lbl">Entradas</div><div class="mid pos" id="ent">R$ 0</div><div class="note" id="ent-n"></div></div>
+    <div class="card"><div class="lbl">Saídas</div><div class="mid neg" id="sai">R$ 0</div><div class="note" id="sai-n"></div></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>Lançamentos</h2>
+      <form class="add" id="add">
+        <div class="seg" role="group" aria-label="Tipo de lançamento"><button type="button" class="in" aria-pressed="true" data-t="in">Entrada</button><button type="button" class="out" aria-pressed="false" data-t="out">Saída</button></div>
+        <label>Descrição<input name="desc" required placeholder="Ex.: Venda para cliente"></label>
+        <label>Valor (R$)<input name="val" required inputmode="decimal" placeholder="0,00"></label>
+        <label>Categoria<select name="cat" id="cat"></select></label>
+        <label>Data<input type="date" name="dt" required></label>
+        <button class="btn">Lançar</button>
+      </form>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Buscar lançamento" aria-label="Buscar lançamento">
+        <button class="link" id="csv">Exportar CSV</button>
+      </div>
+      <table>
+        <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th style="text-align:right">Valor</th><th><span class="sr" style="position:absolute;left:-9999px">Ações</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="stack">
+      <div class="card"><h2>Para onde foi o dinheiro</h2><div class="bars" id="bars"></div></div>
+      <div class="card das">
+        <h2>DAS do MEI</h2>
+        <div class="cd" id="das-d"></div>
+        <p id="das-t"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+const store=(()=>{try{const s=window.localStorage;s.setItem('_t','1');s.removeItem('_t');return s}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
+const CATS={in:['Vendas','Serviços','Outros'],out:['Fornecedores','Aluguel','Marketing','Impostos','Ferramentas','Transporte']};
+const KEY='caixaleve:v1';
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const ym=d=>d.slice(0,7);
+let cur=new Date();cur.setDate(1);
+let tipo='in';
+let data=JSON.parse(store.getItem(KEY)||'null');
+if(!data){
+  data=[];const base=new Date();const seed=[['in','Venda loja online','Vendas',1890],['in','Consultoria Ana','Serviços',1200],['out','Aluguel sala','Aluguel',950],['out','Anúncios Instagram','Marketing',380],['in','Venda feira','Vendas',640],['out','Embalagens','Fornecedores',290],['out','DAS MEI','Impostos',76.6],['out','Software de notas','Ferramentas',59.9],['in','Projeto site','Serviços',2400],['out','Uber reuniões','Transporte',112.4]];
+  for(let m=0;m<3;m++)seed.forEach((s,i)=>{const d=new Date(base.getFullYear(),base.getMonth()-m,Math.min(27,2+i*2.6|0));data.push({id:m*100+i,t:s[0],desc:s[1],cat:s[2],val:+(s[3]*(1-m*.08+((i%3)-1)*.05)).toFixed(2),dt:d.toISOString().slice(0,10)})});
+  save();
+}
+function save(){store.setItem(KEY,JSON.stringify(data))}
+function setTipo(t){tipo=t;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.getElementById('cat').innerHTML=CATS[t].map(c=>`<option>${c}</option>`).join('')}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setTipo(b.dataset.t));setTipo('in');
+const form=document.getElementById('add');
+function resetDate(){const d=new Date();form.elements.dt.value=(ym(cur.toISOString())===ym(d.toISOString())?d:cur).toISOString().slice(0,10)}
+form.onsubmit=e=>{e.preventDefault();const v=parseFloat(form.elements.val.value.replace(/\./g,'').replace(',','.'));
+  if(!(v>0)){form.elements.val.setCustomValidity('Digite um valor maior que zero');form.elements.val.reportValidity();return}
+  data.push({id:Date.now(),t:tipo,desc:form.elements.desc.value.trim(),cat:form.elements.cat.value,val:v,dt:form.elements.dt.value});save();form.elements.desc.value='';form.elements.val.value='';form.elements.desc.focus();render()};
+form.elements.val.oninput=()=>form.elements.val.setCustomValidity('');
+document.getElementById('q').oninput=render;
+function month(){const k=ym(new Date(cur.getTime()-cur.getTimezoneOffset()*6e4).toISOString());return data.filter(x=>ym(x.dt)===k)}
+function render(){
+  document.getElementById('ml').textContent=cur.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  const m=month(),q=document.getElementById('q').value.toLowerCase();
+  const ent=m.filter(x=>x.t==='in').reduce((s,x)=>s+x.val,0),sai=m.filter(x=>x.t==='out').reduce((s,x)=>s+x.val,0),saldo=ent-sai;
+  const el=document.getElementById('saldo');el.textContent=brl(saldo);el.className='big '+(saldo>=0?'pos':'neg');
+  document.getElementById('ent').textContent=brl(ent);document.getElementById('sai').textContent=brl(sai);
+  document.getElementById('ent-n').textContent=`${m.filter(x=>x.t==='in').length} lançamentos`;
+  document.getElementById('sai-n').textContent=`${m.filter(x=>x.t==='out').length} lançamentos`;
+  const meta=5000;document.getElementById('meter').style.width=Math.max(0,Math.min(100,saldo/meta*100))+'%';
+  document.getElementById('meta-note').textContent=saldo>=meta?'Meta de R$ 5.000 batida neste mês.':`Faltam ${brl(Math.max(0,meta-saldo))} para a meta de R$ 5.000.`;
+  const rows=m.filter(x=>!q||x.desc.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)).sort((a,b)=>b.dt.localeCompare(a.dt));
+  document.getElementById('rows').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.dt.slice(8,10)}/${x.dt.slice(5,7)}</td><td>${x.desc.replace(/</g,'&lt;')}</td><td><span class="pill">${x.cat}</span></td><td class="v ${x.t==='in'?'pos':'neg'}">${x.t==='in'?'+':'−'} ${brl(x.val)}</td><td><button class="x" data-id="${x.id}" aria-label="Excluir ${x.desc.replace(/"/g,'')}">×</button></td></tr>`).join(''):`<tr><td colspan="5" class="empty">${q?'Nada encontrado com essa busca.':'Nenhum lançamento neste mês. Use o formulário acima para lançar a primeira venda.'}</td></tr>`;
+  document.querySelectorAll('.x').forEach(b=>b.onclick=()=>{data=data.filter(x=>String(x.id)!==b.dataset.id);save();render()});
+  const by={};m.filter(x=>x.t==='out').forEach(x=>by[x.cat]=(by[x.cat]||0)+x.val);
+  const arr=Object.entries(by).sort((a,b)=>b[1]-a[1]);const max=arr[0]?arr[0][1]:1;
+  document.getElementById('bars').innerHTML=arr.length?arr.map(([c,v])=>`<div class="bar"><span>${c}</span><div class="track"><i style="width:${v/max*100}%"></i></div><strong>${brl(v)}</strong></div>`).join(''):'<p class="empty">Sem saídas neste mês.</p>';
+  const now=new Date();let due=new Date(now.getFullYear(),now.getMonth(),20);if(now.getDate()>20)due=new Date(now.getFullYear(),now.getMonth()+1,20);
+  const days=Math.ceil((due-new Date(now.toDateString()))/864e5);
+  document.getElementById('das-d').textContent=days===0?'Vence hoje':`${days} dia${days>1?'s':''}`;
+  document.getElementById('das-t').textContent=`O DAS vence em ${due.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}. Valor de referência: R$ 76,60 para comércio e indústria.`;
+  resetDate();
+}
+document.getElementById('pm').onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
+document.getElementById('nm').onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
+document.getElementById('csv').onclick=()=>{
+  const lines=[['data','tipo','descricao','categoria','valor'],...month().map(x=>[x.dt,x.t==='in'?'entrada':'saida',`"${x.desc.replace(/"/g,'""')}"`,x.cat,x.val.toFixed(2).replace('.',',')])].map(r=>r.join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download=`caixa-leve-${document.getElementById('ml').textContent.replace(/\s/g,'-')}.csv`;a.click();
+};
+render();
+</script>
+</body>
+</html>

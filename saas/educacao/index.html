@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha · Área de membros para cursos online</title>
+<meta name="description" content="Micro SaaS de educação: área de membros com módulos, aulas, progresso salvo, quiz e certificado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#134E4A;--teal-2:#1D6A64;--lemon:#E6F06E;--paper:#F4F7F6;--ink:#0E2A28;--muted:#5B7470;--line:#D7E2DF;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Lexend',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;font-weight:300}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.app{display:grid;grid-template-columns:330px 1fr;min-height:100vh}
+aside{background:var(--teal);color:#d9ebe8;padding:1.4rem 1.2rem;overflow:auto;max-height:100vh;position:sticky;top:0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:600;color:#fff;font-size:1.1rem;margin-bottom:1.4rem}
+.brand svg{color:var(--lemon)}
+.course h1{font-size:1.15rem;font-weight:500;color:#fff;line-height:1.3}
+.prog{display:flex;align-items:center;gap:.9rem;margin:1.1rem 0 1.6rem}
+.ring{width:58px;height:58px;flex:none}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:rgba(255,255,255,.15)}
+.ring .fg{stroke:var(--lemon);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .5s}
+.prog strong{color:#fff;font-weight:600;display:block}
+.mod{margin-bottom:1rem}
+.mod h2{font-size:.82rem;font-weight:500;color:#9cc4be;margin-bottom:.4rem}
+.mod ol{list-style:none;display:grid;gap:.15rem}
+.lesson{display:flex;gap:.7rem;align-items:center;width:100%;background:none;border:0;padding:.55rem .6rem;border-radius:10px;text-align:left;cursor:pointer;color:#d9ebe8}
+.lesson:hover{background:rgba(255,255,255,.07)}
+.lesson[aria-current=true]{background:var(--teal-2);color:#fff}
+.lesson .ck{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);flex:none;display:grid;place-items:center;font-size:.7rem}
+.lesson.done .ck{background:var(--lemon);border-color:var(--lemon);color:var(--teal)}
+.lesson .dur{margin-left:auto;font-size:.78rem;color:#9cc4be}
+main{padding:2rem clamp(1rem,4vw,3rem) 4rem;max-width:960px}
+.crumb{color:var(--muted);font-size:.85rem;margin-bottom:.6rem}
+.player{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(135deg,var(--teal) 0 55%,var(--teal-2));position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:1.4rem}
+.player::before{content:"";position:absolute;left:-10%;bottom:-40%;width:60%;aspect-ratio:1;border-radius:50%;background:var(--lemon);opacity:.9}
+.player::after{content:"";position:absolute;right:8%;top:12%;width:22%;aspect-ratio:1;border:14px solid rgba(255,255,255,.12);border-radius:50%}
+.play{position:relative;z-index:1;width:78px;height:78px;border-radius:50%;background:#fff;border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.player .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.2);z-index:1}
+.player .bar i{display:block;height:100%;width:0;background:var(--lemon);transition:width .3s linear}
+.player .time{position:absolute;right:1rem;bottom:1rem;z-index:1;color:#fff;font-size:.85rem;background:rgba(0,0,0,.25);padding:.15rem .5rem;border-radius:6px}
+h2.lt{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:.8rem 0 1.6rem}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:.8rem 1.3rem;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--teal-2)}
+.btn.alt{background:var(--lemon);color:var(--teal)}
+.content{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem}
+.box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.3rem}
+.box h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
+.box p,.box li{color:var(--muted);line-height:1.7}
+.box ul{padding-left:1.1rem}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:.7rem;font:inherit;resize:vertical}
+.saved{font-size:.8rem;color:var(--muted);margin-top:.4rem;min-height:1.2em}
+.quiz .q{font-weight:500;color:var(--ink);margin-bottom:.8rem}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin-bottom:.5rem;cursor:pointer}
+.opt.right{border-color:#1f9d70;background:#e3f6ee}
+.opt.wrong{border-color:#c2410c;background:#fdeee6}
+.cert{display:none;background:var(--lemon);color:var(--teal);border-radius:16px;padding:1.4rem;margin-top:1.5rem}
+.cert strong{font-size:1.3rem;font-weight:600;display:block}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;max-height:none}.content{grid-template-columns:1fr}}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--lemon);color:var(--teal);padding:.5rem .9rem;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside aria-label="Conteúdo do curso">
+    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 18c4-1 5-6 9-6s5 5 9 4"/><circle cx="3" cy="18" r="1.5" fill="currentColor"/><circle cx="21" cy="16" r="1.5" fill="currentColor"/></svg>Trilha</div>
+    <div class="course"><h1>Confeitaria para vender: do zero ao primeiro pedido</h1></div>
+    <div class="prog">
+      <svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" id="ring" cx="30" cy="30" r="25" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+      <div><strong id="pct">0% concluído</strong><span id="cnt"></span></div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <p class="crumb" id="crumb"></p>
+    <div class="player">
+      <button class="play" id="play" aria-label="Reproduzir aula"><svg width="26" height="26" viewBox="0 0 24 24" fill="#134E4A" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <span class="time" id="time"></span>
+      <div class="bar"><i id="pbar"></i></div>
+    </div>
+    <h2 class="lt" id="title"></h2>
+    <div class="meta">
+      <span style="color:var(--muted)" id="sub"></span>
+      <div style="display:flex;gap:.5rem"><button class="btn alt" id="prev">Aula anterior</button><button class="btn" id="done">Concluir e seguir</button></div>
+    </div>
+    <div class="content">
+      <div class="box" id="main-box"></div>
+      <div class="box">
+        <h3>Minhas anotações</h3>
+        <textarea id="notes" aria-label="Anotações desta aula" placeholder="Escreva o que quer lembrar desta aula"></textarea>
+        <p class="saved" id="saved" role="status"></p>
+      </div>
+    </div>
+    <div class="cert" id="cert" role="status"><strong>Curso concluído, parabéns!</strong>Seu certificado de 8 horas foi liberado. Em produção, este botão gera o PDF com seu nome.</div>
+  </main>
+</div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+const store=(()=>{try{const s=window.localStorage;s.setItem('_t','1');s.removeItem('_t');return s}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
+const COURSE=[
+ {m:'Módulo 1 · Fundamentos',ls:[{t:'Boas-vindas e como usar a plataforma',d:4},{t:'Utensílios essenciais com pouco dinheiro',d:12},{t:'Massa base de bolo que não falha',d:18}]},
+ {m:'Módulo 2 · Produto',ls:[{t:'Três recheios campeões de venda',d:22},{t:'Como calcular o preço do seu bolo',d:15,quiz:{q:'Um bolo custa R$ 40 em ingredientes. Com margem de 3x sobre o custo, qual o preço de venda?',o:['R$ 80','R$ 120','R$ 160'],a:1}}]},
+ {m:'Módulo 3 · Vendas',ls:[{t:'Fotos de celular que vendem',d:14},{t:'Primeiros 10 clientes pelo WhatsApp',d:20},{t:'Prova final',d:5,quiz:{q:'Qual o melhor momento para pedir indicação a um cliente?',o:['Antes de entregar o pedido','Logo depois de um elogio','Só no fim do ano'],a:1}}]}];
+const flat=COURSE.flatMap((m,mi)=>m.ls.map((l,li)=>({...l,mi,li,key:mi+'-'+li})));
+const KEY='trilha:v1';
+let st=JSON.parse(store.getItem(KEY)||'{"done":[],"cur":0,"notes":{}}');
+const save=()=>store.setItem(KEY,JSON.stringify(st));
+let timer;
+function nav(){
+  document.getElementById('nav').innerHTML=COURSE.map((m,mi)=>`<div class="mod"><h2>${m.m}</h2><ol>${m.ls.map((l,li)=>{const i=flat.findIndex(x=>x.mi===mi&&x.li===li);const d=st.done.includes(flat[i].key);return `<li><button class="lesson ${d?'done':''}" data-i="${i}" aria-current="${i===st.cur}"><span class="ck" aria-hidden="true">${d?'✓':''}</span><span>${l.t}${d?'<span style="position:absolute;left:-9999px"> (concluída)</span>':''}</span><span class="dur">${l.d} min</span></button></li>`}).join('')}</ol></div>`).join('');
+  document.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  const p=Math.round(st.done.length/flat.length*100);
+  document.getElementById('ring').style.strokeDashoffset=157-157*p/100;
+  document.getElementById('pct').textContent=p+'% concluído';
+  document.getElementById('cnt').textContent=`${st.done.length} de ${flat.length} aulas`;
+  document.getElementById('cert').style.display=p===100?'block':'none';
+}
+function go(i){st.cur=i;save();render();if(innerWidth<900)scrollTo({top:document.querySelector('main').offsetTop,behavior:'auto'})}
+function render(){
+  clearInterval(timer);document.getElementById('pbar').style.width='0';
+  const l=flat[st.cur];
+  document.getElementById('crumb').textContent=COURSE[l.mi].m;
+  document.getElementById('title').textContent=l.t;
+  document.getElementById('sub').textContent=`Aula ${st.cur+1} de ${flat.length} · ${l.d} minutos`;
+  document.getElementById('time').textContent=`0:00 / ${l.d}:00`;
+  document.getElementById('prev').disabled=st.cur===0;
+  document.getElementById('done').textContent=st.cur===flat.length-1?'Concluir curso':'Concluir e seguir';
+  const box=document.getElementById('main-box');
+  if(l.quiz){
+    box.className='box quiz';box.innerHTML=`<h3>Exercício</h3><p class="q">${l.quiz.q}</p>${l.quiz.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}<p class="saved" id="fb" role="status"></p>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===l.quiz.a;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');document.getElementById('fb').textContent=ok?'Isso mesmo. Pode concluir a aula.':'Ainda não. Reveja o trecho da aula e tente de novo.'});
+  }else{
+    box.className='box';box.innerHTML=`<h3>Nesta aula</h3><ul><li>O passo a passo demonstrado no vídeo</li><li>Material de apoio em PDF para baixar</li><li>Lista de compras com preços de referência</li></ul><p style="margin-top:.8rem">Dúvidas? Deixe nos comentários da aula que a professora responde em até 24 horas.</p>`;
+  }
+  document.getElementById('notes').value=st.notes[l.key]||'';document.getElementById('saved').textContent='';
+  nav();
+}
+document.getElementById('done').onclick=()=>{const l=flat[st.cur];if(!st.done.includes(l.key))st.done.push(l.key);if(st.cur<flat.length-1)st.cur++;save();render()};
+document.getElementById('prev').onclick=()=>{if(st.cur>0)go(st.cur-1)};
+let nt;document.getElementById('notes').oninput=e=>{clearTimeout(nt);nt=setTimeout(()=>{st.notes[flat[st.cur].key]=e.target.value;save();document.getElementById('saved').textContent='Anotação salva'},500)};
+document.getElementById('play').onclick=()=>{const l=flat[st.cur];let s=0;clearInterval(timer);const total=l.d*60;
+  timer=setInterval(()=>{s+=total/40;const w=Math.min(100,s/total*100);document.getElementById('pbar').style.width=w+'%';const m=Math.floor(Math.min(s,total)/60),sec=String(Math.floor(Math.min(s,total)%60)).padStart(2,'0');document.getElementById('time').textContent=`${m}:${sec} / ${l.d}:00`;if(w>=100)clearInterval(timer)},250)};
+render();
+</script>
+</body>
+</html>

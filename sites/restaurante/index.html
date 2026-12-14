@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa & Sal · Cozinha de fogo</title>
+<meta name="description" content="Restaurante de cozinha na brasa com reservas online, cardápio sazonal e carta de vinhos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3B0D17;--wine-2:#541626;--ember:#FF6B35;--gold:#E8C07D;--linen:#F6EFE6;--smoke:#C9B6A9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',sans-serif;background:var(--wine);color:var(--linen);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.05}
+
+header{position:absolute;inset:0 0 auto;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.logo{font-family:'DM Serif Display';font-size:1.6rem;text-decoration:none}
+.logo i{color:var(--ember)}
+header nav{display:flex;gap:1.8rem;font-weight:500}
+header nav a{text-decoration:none;opacity:.85}
+header nav a:hover{opacity:1}
+@media(max-width:720px){header nav{display:none}}
+
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:8rem 0 4rem}
+.hero::before{content:"";position:absolute;left:50%;bottom:-38vh;width:120vh;height:70vh;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,107,53,.75),rgba(255,107,53,.25) 45%,transparent 75%);filter:blur(10px);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.7;transform:translateX(-50%) scale(1.06)}}
+.hero > div{position:relative}
+.hero p.kicker{font-family:'DM Serif Display';font-style:italic;color:var(--gold);font-size:1.3rem}
+.hero h1{font-size:clamp(3rem,9vw,7.5rem);margin:.6rem 0 1.2rem}
+.hero p.sub{max-width:46ch;margin:0 auto 2.2rem;color:var(--smoke);font-size:1.15rem}
+.btn{display:inline-block;padding:1rem 2rem;border-radius:4px;font-weight:700;text-decoration:none;cursor:pointer;border:0;font-family:'Karla';font-size:1rem}
+.btn-ember{background:var(--ember);color:var(--wine)}
+.btn-ember:hover{background:#ff8556}
+.btn-line{border:1px solid var(--gold);color:var(--gold);margin-left:.6rem}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}html{scroll-behavior:auto}}
+
+section{padding:6rem 0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.story h2{font-size:clamp(2.2rem,4vw,3.4rem)}
+.story p{color:var(--smoke);margin-top:1.2rem;max-width:46ch}
+.fire{aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,var(--ember),var(--gold),var(--wine-2),var(--ember));position:relative}
+.fire::after{content:"";position:absolute;inset:14%;border-radius:50%;background:var(--wine)}
+.fire span{position:absolute;inset:0;display:grid;place-items:center;font-family:'DM Serif Display';font-size:clamp(1.6rem,3vw,2.4rem);font-style:italic;z-index:1;text-align:center;color:var(--gold)}
+@media(max-width:800px){.story{grid-template-columns:1fr}.fire{max-width:320px}}
+
+.menu{background:var(--linen);color:var(--wine)}
+.menu h2{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:2rem}
+.tabs{display:flex;gap:.3rem;border-bottom:1px solid #d9c9b8;margin-bottom:2rem;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:.8rem 1.2rem;font:700 1rem 'Karla';color:#8a6a5c;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--wine);border-color:var(--ember)}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 4rem}
+.dish{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding-bottom:1.2rem;border-bottom:1px dashed #d9c9b8}
+.dish h3{font-size:1.35rem}
+.dish .price{font-weight:700;align-self:end}
+.dish p{grid-column:1/-1;color:#7a5a4c;font-size:.95rem}
+.dish .tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--gold);color:var(--wine);padding:.05rem .45rem;border-radius:3px;margin-left:.4rem;vertical-align:middle;font-family:'Karla'}
+[role=tabpanel][hidden]{display:none}
+@media(max-width:800px){.dishes{grid-template-columns:1fr}}
+
+.reserve{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem}
+.reserve h2{font-size:clamp(2.2rem,4vw,3.4rem)}
+.hours{margin-top:2rem;list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--wine-2);color:var(--smoke)}
+.hours li.today{color:var(--gold);font-weight:700}
+.rform{background:var(--wine-2);padding:2.2rem;border-radius:6px;display:grid;gap:1.1rem}
+.rform label{display:grid;gap:.35rem;font-size:.9rem;color:var(--smoke)}
+.rform input,.rform select{font:inherit;padding:.8rem;border-radius:4px;border:1px solid #7a2c3d;background:var(--wine);color:var(--linen)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stepper{display:flex;align-items:center;border:1px solid #7a2c3d;border-radius:4px;width:max-content}
+.stepper button{width:44px;height:44px;background:none;border:0;color:var(--gold);font-size:1.3rem;cursor:pointer}
+.stepper output{min-width:3.2rem;text-align:center;font-weight:700}
+.confirm{display:none;font-family:'DM Serif Display';font-size:1.5rem;color:var(--gold)}
+@media(max-width:800px){.reserve{grid-template-columns:1fr}}
+footer{padding:3rem 0;text-align:center;color:var(--smoke);font-size:.9rem;border-top:1px solid var(--wine-2)}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--gold);color:var(--wine);padding:.5rem .9rem;border-radius:4px;font-size:.85rem;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Brasa <i>&amp;</i> Sal</a>
+  <nav aria-label="Principal"><a href="#casa">A casa</a><a href="#cardapio">Cardápio</a><a href="#reservas">Reservas</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">desde 2016, em Pinheiros</p>
+    <h1>Tudo passa pelo fogo.</h1>
+    <p class="sub">Cozinha de brasa com ingredientes de pequenos produtores. Cardápio que muda com a estação e uma parrilla que nunca apaga.</p>
+    <a class="btn btn-ember" href="#reservas">Reservar mesa</a><a class="btn btn-line" href="#cardapio">Ver cardápio</a>
+  </div>
+</section>
+
+<section id="casa">
+  <div class="wrap story">
+    <div>
+      <h2>Lenha de eucalipto, sal grosso e paciência</h2>
+      <p>O chef Tomás Ribeiro cresceu entre churrascos de domingo no interior gaúcho. Aqui ele leva o mesmo ritual para vegetais, peixes e cortes de produtores que visitamos pessoalmente.</p>
+      <p>Trinta e dois lugares, uma cozinha aberta e nenhuma pressa.</p>
+    </div>
+    <div class="fire" role="img" aria-label="Ilustração de brasa"><span>12 horas<br>de fogo por dia</span></div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio">
+  <div class="wrap">
+    <h2>Cardápio de verão</h2>
+    <div class="tabs" role="tablist" aria-label="Seções do cardápio">
+      <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Para começar</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Da brasa</button>
+      <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Sobremesas</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1" class="dishes">
+      <div class="dish"><h3>Pão de fermentação natural</h3><span class="price">R$ 24</span><p>Manteiga defumada e flor de sal.</p></div>
+      <div class="dish"><h3>Burrata na brasa <span class="tag">vegetariano</span></h3><span class="price">R$ 58</span><p>Tomates tostados, pesto de rúcula e torrada.</p></div>
+      <div class="dish"><h3>Provoleta</h3><span class="price">R$ 46</span><p>Orégano fresco, mel de flor de laranjeira.</p></div>
+      <div class="dish"><h3>Ceviche de peixe do dia</h3><span class="price">R$ 62</span><p>Leite de tigre com milho tostado.</p></div>
+    </div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" class="dishes" hidden>
+      <div class="dish"><h3>Ancho 400 g</h3><span class="price">R$ 148</span><p>Batatas ao murro e chimichurri da casa.</p></div>
+      <div class="dish"><h3>Polvo na parrilla</h3><span class="price">R$ 132</span><p>Purê de abóbora cabotiá e páprica.</p></div>
+      <div class="dish"><h3>Couve-flor inteira <span class="tag">vegano</span></h3><span class="price">R$ 68</span><p>Tahine, romã e amêndoas.</p></div>
+      <div class="dish"><h3>Galeto desossado</h3><span class="price">R$ 89</span><p>Marinada de limão-cravo e farofa de alho.</p></div>
+    </div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" class="dishes" hidden>
+      <div class="dish"><h3>Abacaxi na brasa</h3><span class="price">R$ 34</span><p>Sorvete de coco e calda de rapadura.</p></div>
+      <div class="dish"><h3>Pudim de doce de leite</h3><span class="price">R$ 32</span><p>Receita da avó do chef.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reservas">
+  <div class="wrap reserve">
+    <div>
+      <h2>Reserve sua mesa</h2>
+      <ul class="hours" id="hours">
+        <li data-d="2"><span>Terça a quinta</span><span>19h às 23h</span></li>
+        <li data-d="5"><span>Sexta e sábado</span><span>12h às 16h · 19h à 0h</span></li>
+        <li data-d="0"><span>Domingo</span><span>12h às 17h</span></li>
+        <li data-d="1"><span>Segunda</span><span>Fechado</span></li>
+      </ul>
+    </div>
+    <div>
+      <form class="rform" id="rf">
+        <label>Nome<input required autocomplete="name"></label>
+        <div class="two">
+          <label>Data<input type="date" id="rd" required></label>
+          <label>Horário<select><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></label>
+        </div>
+        <div><span style="font-size:.9rem;color:var(--smoke)">Pessoas</span>
+          <div class="stepper"><button type="button" id="minus" aria-label="Menos uma pessoa">−</button><output id="ppl">2</output><button type="button" id="plus" aria-label="Mais uma pessoa">+</button></div>
+        </div>
+        <button class="btn btn-ember" type="submit">Confirmar reserva</button>
+      </form>
+      <p class="confirm" id="ok" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Brasa &amp; Sal é uma marca fictícia criada para portfólio · Rua dos Pinheiros, 000</footer>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i-1+tabs.length)%tabs.length])}});
+const day=new Date().getDay();const map={2:2,3:2,4:2,5:5,6:5,0:0,1:1};
+document.querySelector(`#hours [data-d="${map[day]}"]`).classList.add('today');
+let n=2;const out=document.getElementById('ppl');
+document.getElementById('minus').onclick=()=>{n=Math.max(1,n-1);out.value=n};
+document.getElementById('plus').onclick=()=>{n=Math.min(12,n+1);out.value=n};
+const rd=document.getElementById('rd');rd.min=new Date().toISOString().slice(0,10);rd.value=rd.min;
+document.getElementById('rf').onsubmit=e=>{e.preventDefault();const f=e.target;
+  const d=new Date(rd.value+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+  f.style.display='none';const ok=document.getElementById('ok');ok.style.display='block';
+  ok.textContent=`Mesa para ${n} reservada em ${d}, às ${f.querySelector('select').value}. Até lá.`};
+</script>
+</body>
+</html>

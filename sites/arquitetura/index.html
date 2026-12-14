@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Taipa · Arquitetura e interiores</title>
+<meta name="description" content="Escritório de arquitetura residencial e comercial com foco em materiais naturais e luz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--concrete:#D8D6D0;--stone:#BDB9B0;--earth:#8A4B2A;--olive:#4E5B3A;--ink:#1F1D1A;--sand:#C9A77C;--paper:#E9E7E2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;background:var(--paper);color:var(--ink);font-weight:300;line-height:1.65;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--earth);outline-offset:4px}
+.wrap{width:min(1280px,94vw);margin-inline:auto}
+h1,h2,h3{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:1.6rem 0}
+.brand{font-family:'Syne';font-weight:800;font-size:1.1rem;text-decoration:none}
+header nav{display:flex;gap:2.2rem;font-size:.95rem}
+header nav a{text-decoration:none;border-bottom:1px solid transparent}
+header nav a:hover{border-color:var(--ink)}
+@media(max-width:700px){header nav{display:none}}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;padding:3rem 0 6rem;align-items:end}
+.hero h1{grid-column:1/9;font-size:clamp(3.4rem,10.5vw,10rem);font-weight:800;line-height:.88;letter-spacing:-.05em}
+.hero .side{grid-column:9/13;font-size:1.05rem;max-width:34ch}
+.hero .side a{display:inline-block;margin-top:1.4rem;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--earth);color:var(--earth)}
+.plan{grid-column:1/13;height:clamp(280px,48vw,560px);position:relative;overflow:hidden;background:var(--concrete);margin-top:2rem}
+.plan .wall{position:absolute;background:var(--ink)}
+.plan .sun{position:absolute;right:8%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;background:var(--sand);opacity:.85}
+.plan .block1{position:absolute;left:6%;bottom:0;width:38%;height:62%;background:var(--earth)}
+.plan .block2{position:absolute;left:40%;bottom:0;width:34%;height:44%;background:var(--olive)}
+.plan .block3{position:absolute;left:30%;bottom:44%;width:52%;height:6%;background:var(--ink)}
+.plan .glass{position:absolute;left:46%;bottom:8%;width:22%;height:28%;background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,.1));}
+.plan .shadow{position:absolute;left:74%;bottom:0;width:20%;height:44%;background:linear-gradient(90deg,rgba(31,29,26,.25),transparent)}
+.plan figcaption{position:absolute;left:1.2rem;top:1rem;font-size:.85rem}
+@media(max-width:800px){.hero h1,.hero .side{grid-column:1/13}}
+
+section{padding:6rem 0}
+.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}
+.intro h2{grid-column:1/6;font-size:clamp(2rem,4vw,3.3rem)}
+.intro p{grid-column:7/13;font-size:1.25rem;max-width:48ch}
+@media(max-width:800px){.intro h2,.intro p{grid-column:1/13}}
+
+.filters{display:flex;gap:.6rem;margin-bottom:2rem;flex-wrap:wrap}
+.filters button{font:400 .95rem 'Work Sans';padding:.5rem 1.1rem;border:1px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5rem}
+.proj{grid-column:span 2;cursor:default}
+.proj.wide{grid-column:span 4}
+.proj .art{aspect-ratio:4/3;position:relative;overflow:hidden;margin-bottom:.9rem}
+.proj.wide .art{aspect-ratio:auto;height:calc(100% - 4.2rem);min-height:280px}
+.proj h3{font-size:1.25rem}
+.proj p{font-size:.92rem;color:#5c5852}
+.proj[hidden]{display:none}
+.a1{background:linear-gradient(180deg,var(--sand) 0 55%,var(--earth) 55%)}
+.a1::before{content:"";position:absolute;left:12%;bottom:0;width:30%;height:70%;background:var(--paper)}
+.a1::after{content:"";position:absolute;right:15%;bottom:45%;width:40%;height:8%;background:var(--ink)}
+.a2{background:var(--olive)}
+.a2::before{content:"";position:absolute;inset:18% 18% 0 18%;border-radius:999px 999px 0 0;background:var(--concrete)}
+.a2::after{content:"";position:absolute;left:44%;bottom:0;width:12%;height:30%;background:var(--ink)}
+.a3{background:var(--stone)}
+.a3::before{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:repeating-linear-gradient(90deg,var(--earth) 0 18px,#7a4024 18px 20px)}
+.a3::after{content:"";position:absolute;left:20%;top:15%;width:60%;height:40%;background:var(--paper);box-shadow:16px 16px 0 var(--ink)}
+.a4{background:var(--ink)}
+.a4::before{content:"";position:absolute;left:10%;top:10%;width:35%;height:80%;background:var(--sand)}
+.a4::after{content:"";position:absolute;left:50%;top:30%;width:40%;height:60%;background:var(--olive)}
+.a5{background:var(--concrete)}
+.a5::before{content:"";position:absolute;left:8%;bottom:0;width:84%;height:60%;background:linear-gradient(90deg,var(--earth) 0 33%,var(--sand) 33% 66%,var(--olive) 66%)}
+.a5::after{content:"";position:absolute;left:8%;bottom:60%;width:84%;height:6%;background:var(--ink)}
+@media(max-width:800px){.proj,.proj.wide{grid-column:span 6}.proj.wide .art{height:auto;aspect-ratio:4/3;min-height:0}}
+
+.process{background:var(--ink);color:var(--paper)}
+.process h2{font-size:clamp(2rem,4vw,3.3rem);margin-bottom:3rem;max-width:16ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;list-style:none;counter-reset:s}
+.steps li{border-top:1px solid #5a5650;padding-top:1.2rem;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:'Syne';font-size:2.6rem;font-weight:800;color:var(--sand);display:block;margin-bottom:.8rem}
+.steps h3{font-size:1.2rem;margin-bottom:.5rem}
+.steps p{color:#bdb9b0;font-size:.95rem}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.cta h2{font-size:clamp(2.4rem,6vw,5rem);letter-spacing:-.04em}
+form{display:grid;gap:1.2rem}
+form label{font-size:.85rem;display:grid;gap:.3rem}
+form input,form textarea,form select{font:inherit;font-weight:400;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:.6rem 0;color:var(--ink)}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--earth)}
+form button{justify-self:start;font:500 1rem 'Work Sans';background:var(--earth);color:#fff;border:0;padding:1rem 2rem;cursor:pointer}
+form button:hover{background:#6f3b20}
+.sent{font-family:'Syne';font-size:1.4rem;display:none}
+@media(max-width:800px){.cta{grid-template-columns:1fr}}
+footer{padding:2.5rem 0;border-top:1px solid var(--stone);display:flex;justify-content:space-between;font-size:.88rem;flex-wrap:wrap;gap:1rem}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:var(--paper);padding:.5rem .9rem;font-size:.85rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#">Atelier Taipa</a>
+    <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#contato">Contato</a></nav>
+  </header>
+
+  <section class="hero" style="padding-top:2rem">
+    <h1>Casas que respiram.</h1>
+    <div class="side">
+      <p>Arquitetura residencial e comercial em Belo Horizonte. Trabalhamos com terra, madeira e luz natural para criar espaços que envelhecem bem.</p>
+      <a href="#projetos">Ver projetos</a>
+    </div>
+    <figure class="plan" role="img" aria-label="Composição abstrata de uma casa com volumes de terra e vidro">
+      <div class="sun"></div><div class="block1"></div><div class="block2"></div><div class="block3"></div><div class="glass"></div><div class="shadow"></div>
+      <figcaption>Casa Pátio, Nova Lima · 2025</figcaption>
+    </figure>
+  </section>
+
+  <section class="intro">
+    <h2>Menos acabamento, mais material.</h2>
+    <p>Cada projeto começa no terreno: de onde vem o sol, para onde corre o vento, o que já cresce ali. O desenho vem depois, e quase sempre pede menos do que se imagina.</p>
+  </section>
+
+  <section id="projetos" style="padding-top:0">
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      <button aria-pressed="true" data-f="todos">Todos</button>
+      <button aria-pressed="false" data-f="residencial">Residencial</button>
+      <button aria-pressed="false" data-f="comercial">Comercial</button>
+      <button aria-pressed="false" data-f="interiores">Interiores</button>
+    </div>
+    <div class="grid">
+      <article class="proj wide" data-cat="residencial"><div class="art a1" role="img" aria-label="Ilustração do projeto"></div><h3>Casa Pátio</h3><p>Residencial · 320 m² · Nova Lima</p></article>
+      <article class="proj" data-cat="comercial"><div class="art a2" role="img" aria-label="Ilustração do projeto"></div><h3>Padaria Arco</h3><p>Comercial · 90 m² · Savassi</p></article>
+      <article class="proj" data-cat="interiores"><div class="art a3" role="img" aria-label="Ilustração do projeto"></div><h3>Apartamento Tijolo</h3><p>Interiores · 110 m² · Lourdes</p></article>
+      <article class="proj" data-cat="residencial"><div class="art a4" role="img" aria-label="Ilustração do projeto"></div><h3>Refúgio Serra</h3><p>Residencial · 140 m² · Brumadinho</p></article>
+      <article class="proj" data-cat="comercial"><div class="art a5" role="img" aria-label="Ilustração do projeto"></div><h3>Coworking Ladeira</h3><p>Comercial · 600 m² · Centro</p></article>
+    </div>
+  </section>
+</div>
+
+<section class="process" id="processo">
+  <div class="wrap">
+    <h2>Do terreno à chave em quatro etapas</h2>
+    <ol class="steps">
+      <li><h3>Escuta</h3><p>Visita ao terreno e conversa sobre rotina, orçamento e prazos.</p></li>
+      <li><h3>Estudo</h3><p>Duas propostas de implantação com maquete 3D navegável.</p></li>
+      <li><h3>Projeto</h3><p>Executivo completo, compatibilizado com estrutura e instalações.</p></li>
+      <li><h3>Obra</h3><p>Acompanhamento semanal até a entrega das chaves.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="cta" id="contato">
+    <h2>Vamos conversar sobre o seu terreno?</h2>
+    <div>
+      <form id="f">
+        <label>Nome<input required autocomplete="name"></label>
+        <label>E-mail<input type="email" required autocomplete="email"></label>
+        <label>Tipo de projeto<select><option>Residencial</option><option>Comercial</option><option>Interiores</option></select></label>
+        <label>Conte um pouco<textarea rows="3"></textarea></label>
+        <button>Enviar mensagem</button>
+      </form>
+      <p class="sent" id="sent" role="status">Mensagem enviada. Respondemos em até dois dias úteis.</p>
+    </div>
+  </section>
+  <footer><span>Atelier Taipa · marca fictícia para portfólio</span><span>Rua da Bahia, 1000 · Belo Horizonte</span></footer>
+</div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+const btns=document.querySelectorAll('.filters button');
+btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+  document.querySelectorAll('.proj').forEach(p=>p.hidden=!(b.dataset.f==='todos'||p.dataset.cat===b.dataset.f));
+});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();e.target.style.display='none';document.getElementById('sent').style.display='block'};
+</script>
+</body>
+</html>

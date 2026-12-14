@@ -1,0 +1,38 @@
+// Lista de projetos do portfólio. Para adicionar um novo, crie a pasta e acrescente um item aqui.
+window.PROJECTS = [
+  { g: 'sites', path: 'sites/clinica/', name: 'Sorriso Lume', seg: 'Clínica odontológica',
+    desc: 'Site com agendamento de avaliação, tratamentos com preço, equipe, depoimentos e dúvidas frequentes.',
+    tags: ['Agendamento', 'FAQ', 'Responsivo'], colors: ['#E4F3EE', '#0F6E64', '#B7A6F4'] },
+  { g: 'sites', path: 'sites/arquitetura/', name: 'Atelier Taipa', seg: 'Escritório de arquitetura',
+    desc: 'Portfólio editorial com tipografia grande, filtro de projetos por tipo e formulário de contato.',
+    tags: ['Filtro de projetos', 'Editorial'], colors: ['#E9E7E2', '#8A4B2A', '#4E5B3A'] },
+  { g: 'sites', path: 'sites/restaurante/', name: 'Brasa & Sal', seg: 'Restaurante',
+    desc: 'Cardápio em abas, horários com destaque do dia atual e reserva de mesa com número de pessoas.',
+    tags: ['Cardápio', 'Reservas'], colors: ['#3B0D17', '#FF6B35', '#E8C07D'] },
+
+  { g: 'saas', path: 'saas/agendamento/', name: 'Agendaí', seg: 'Salões e barbearias',
+    desc: 'Agenda semanal com criação, edição e exclusão de horários, aviso de conflito e faturamento previsto do dia.',
+    tags: ['Agenda', 'Indicadores', 'Dados salvos'], colors: ['#F6F5FB', '#6C4CF1', '#1E1B33'] },
+  { g: 'saas', path: 'saas/financas/', name: 'Caixa Leve', seg: 'Finanças para MEI',
+    desc: 'Entradas e saídas por mês, saldo com meta, gastos por categoria, lembrete do DAS e exportação em CSV.',
+    tags: ['Fluxo de caixa', 'CSV', 'Gráfico'], colors: ['#F1F5F1', '#0E8A5F', '#F2C14E'] },
+  { g: 'saas', path: 'saas/crm/', name: 'Funil', seg: 'CRM de vendas',
+    desc: 'Funil em kanban com arrastar e soltar, valor por etapa, conversão, ticket médio e filtro por vendedor.',
+    tags: ['Kanban', 'Arrastar e soltar'], colors: ['#1C2433', '#FF8A3D', '#4ADE9B'] },
+  { g: 'saas', path: 'saas/delivery/', name: 'Pede Já', seg: 'Delivery e cardápio digital',
+    desc: 'Cardápio por categorias, sacola, taxa por bairro, pedido mínimo e pedido pronto para enviar no WhatsApp.',
+    tags: ['Carrinho', 'WhatsApp'], colors: ['#E23D28', '#FFC83D', '#2A1A14'] },
+  { g: 'saas', path: 'saas/educacao/', name: 'Trilha', seg: 'Área de membros de cursos',
+    desc: 'Módulos e aulas com progresso salvo, anotações por aula, exercícios com correção e certificado no fim.',
+    tags: ['Progresso', 'Quiz', 'Anotações'], colors: ['#134E4A', '#E6F06E', '#F4F7F6'] },
+
+  { g: 'vendas', path: 'vendas/ebook/', name: 'Prompt Certo', seg: 'E-book',
+    desc: 'Página longa de infoproduto: dor, conteúdo, bônus, para quem é, prova social, oferta com prazo e garantia.',
+    tags: ['Infoproduto', 'Contagem regressiva'], colors: ['#4B2EE8', '#FFE94D', '#17142B'] },
+  { g: 'vendas', path: 'vendas/curso/', name: 'Método Vitrine', seg: 'Curso online',
+    desc: 'Lançamento de curso com vídeo de vendas, resultados, módulos semana a semana e dois planos de preço.',
+    tags: ['Planos', 'Vídeo de vendas'], colors: ['#10194A', '#FF4F8B', '#BFE3FF'] },
+  { g: 'vendas', path: 'vendas/assinatura/', name: 'Grão Raro', seg: 'Clube de assinatura',
+    desc: 'Assinatura de cafés com montador de plano: tamanho, moagem e frequência com preço e desconto na hora.',
+    tags: ['Assinatura', 'Configurador'], colors: ['#E3E9DC', '#3E2418', '#C8823C'] }
+];

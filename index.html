@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo · Portfólio de sites, micro SaaS e páginas de vendas</title>
+<meta name="claude:search" content="Portfólio em português com onze projetos de demonstração para pequenos negócios: três sites institucionais, cinco micro SaaS e três páginas de vendas. A página inicial mostra miniaturas ao vivo de cada projeto, com filtro por categoria. Os projetos funcionam no navegador, como agenda, controle financeiro, CRM em kanban, cardápio de delivery e área de membros.">
+<meta name="description" content="Portfólio com sites institucionais, micro SaaS para pequenos negócios e páginas de vendas modernas, todos funcionando no navegador.">
+<meta property="og:title" content="Eduardo · Portfólio">
+<meta property="og:description" content="Sites, micro SaaS e páginas de vendas feitos para pequenos negócios venderem mais.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233A4FF0'/><text x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>E</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#projetos">Pular para os projetos</a>
+<header class="top wrap">
+  <a class="me" href="#" aria-label="Início"><span class="mark" aria-hidden="true">E</span>Eduardo</a>
+  <nav aria-label="Principal">
+    <a href="#sites">Sites</a><a href="#saas">Micro SaaS</a><a href="#vendas">Páginas de vendas</a><a href="#contato" class="pill">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <h1>Faço sites, sistemas e páginas de vendas para pequenos negócios venderem mais.</h1>
+    <div class="intro-side">
+      <p>Aqui estão 11 projetos que funcionam de verdade no navegador. Clique em qualquer um para testar: agende um horário, arraste um lead no funil, monte um pedido ou uma assinatura.</p>
+      <dl class="counts">
+        <div><dt>Sites institucionais</dt><dd>3</dd></div>
+        <div><dt>Micro SaaS</dt><dd>5</dd></div>
+        <div><dt>Páginas de vendas</dt><dd>3</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="filter wrap" role="group" aria-label="Filtrar projetos" id="projetos">
+    <button aria-pressed="true" data-f="all">Todos</button>
+    <button aria-pressed="false" data-f="sites">Sites</button>
+    <button aria-pressed="false" data-f="saas">Micro SaaS</button>
+    <button aria-pressed="false" data-f="vendas">Páginas de vendas</button>
+  </div>
+
+  <section class="group wrap" id="sites" data-g="sites">
+    <div class="g-head"><h2>Sites institucionais</h2><p>Presença online que passa confiança e leva o visitante a agendar, reservar ou pedir orçamento.</p></div>
+    <div class="list" id="list-sites"></div>
+  </section>
+
+  <section class="group wrap" id="saas" data-g="saas">
+    <div class="g-head"><h2>Micro SaaS</h2><p>Sistemas pequenos e focados em um problema de um segmento. Os dados ficam salvos no seu navegador para você testar à vontade.</p></div>
+    <div class="list" id="list-saas"></div>
+  </section>
+
+  <section class="group wrap" id="vendas" data-g="vendas">
+    <div class="g-head"><h2>Páginas de vendas</h2><p>Estrutura de conversão completa: promessa, prova, oferta, garantia e chamada para ação.</p></div>
+    <div class="list" id="list-vendas"></div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-t">
+    <h2 id="how-t">Como cada projeto foi feito</h2>
+    <ul>
+      <li><strong>Sem framework pesado</strong> HTML, CSS e JavaScript puros. Carregam rápido até em 4G fraco.</li>
+      <li><strong>Celular primeiro</strong> Todas as telas foram pensadas para o polegar antes do mouse.</li>
+      <li><strong>Acessível</strong> Navegação por teclado, contraste adequado e respeito a quem prefere menos animação.</li>
+      <li><strong>Identidade própria</strong> Cada marca tem paleta, tipografia e tom de voz diferentes.</li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <h2>Precisa de um site, sistema ou página de vendas?</h2>
+      <p>Me conte o que o seu negócio precisa e eu respondo com uma proposta.</p>
+      <a class="cta" href="https://github.com/Edujs">Ver meu GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>Todas as marcas deste portfólio são fictícias.</span>
+  <span>Feito com HTML, CSS e JavaScript · publicado no GitHub Pages</span>
+</footer>
+<script src="assets/projects.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
