@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisa E1 · Bicicleta elétrica dobrável</title>
+<meta name="description" content="Site de lançamento de produto com efeito parallax: bicicleta elétrica dobrável com 80 km de autonomia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#FCE3B0;--sky2:#F6A66B;--far:#D0826A;--mid:#8E5462;--near:#4A2F45;--ground:#2A1C2E;--gold:#FFD166;--cream:#FFF4E2;--frame:#FFD166;--ink:#2A1C2E;--muted:#C9B3C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Red Hat Text',sans-serif;background:var(--ground);color:var(--cream);font-size:18px;line-height:1.6;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:'Red Hat Display',sans-serif;line-height:1;letter-spacing:-.03em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* topo */
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 4vw;transition:background .3s}
+.nav.solid{background:rgba(42,28,46,.92);backdrop-filter:blur(8px)}
+.nav .logo{font-family:'Red Hat Display';font-weight:900;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.nav.solid .logo{color:var(--cream)}
+.nav .buy{background:var(--ink);color:var(--cream);text-decoration:none;font-weight:500;padding:.6rem 1.2rem;border-radius:999px}
+.nav.solid .buy{background:var(--gold);color:var(--ink)}
+
+/* parallax de abertura */
+.hero{position:relative;height:170vh}
+.scene{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 70%)}
+.layer{position:absolute;left:0;right:0;will-change:transform}
+.layer svg{display:block;width:100%;height:auto}
+.sun{position:absolute;left:50%;top:22%;width:min(34vw,360px);aspect-ratio:1;border-radius:50%;background:#FFF0C2;transform:translateX(-50%);will-change:transform}
+.title{position:absolute;left:0;right:0;top:18%;text-align:center;color:var(--ink);will-change:transform}
+.title h1{font-size:clamp(4.5rem,17vw,15rem);font-weight:900;letter-spacing:-.06em}
+.title p{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:500;margin-top:.4rem}
+.l-far{bottom:22%}.l-mid{bottom:8%}.l-near{bottom:-2%}.l-road{bottom:-6%}
+.rider{position:absolute;left:50%;bottom:9%;width:min(44vw,420px);transform:translateX(-50%);will-change:transform}
+.hint{position:absolute;left:50%;bottom:2.5rem;transform:translateX(-50%);color:var(--cream);font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;z-index:5}
+.hint i{width:2px;height:34px;background:linear-gradient(var(--cream),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* história com a bicicleta fixa */
+.story{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;padding:6rem 0}
+.steps{display:grid;gap:0}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step .k{font-family:'Red Hat Display';font-weight:900;font-size:clamp(3rem,7vw,5.5rem);color:var(--gold);line-height:1}
+.step h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.6rem 0 .8rem}
+.step p{color:var(--muted);max-width:40ch}
+.stage{position:sticky;top:12vh;height:76vh;display:grid;place-items:center}
+.stage svg{width:100%;max-width:560px;height:auto;overflow:visible}
+.hot{fill:var(--gold);opacity:0;transition:opacity .35s,r .35s}
+.hot.on{opacity:1}
+.ring{fill:none;stroke:var(--gold);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.ring.on{opacity:1;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(2.4);opacity:0}}
+.fold{transition:transform .8s cubic-bezier(.6,0,.2,1);transform-box:view-box;transform-origin:300px 250px}
+.folded .fold{transform:rotate(-150deg) translate(-30px,40px)}
+@media(max-width:860px){.story{grid-template-columns:1fr}.stage{top:8vh;height:42vh;order:-1;background:var(--ground);z-index:2}.step{min-height:70vh}}
+
+/* faixa parallax */
+.band{position:relative;height:70vh;overflow:hidden;display:grid;place-items:center;background:var(--mid)}
+.band .pat{position:absolute;inset:-40% 0;background-image:radial-gradient(circle at 20px 20px,rgba(255,209,102,.35) 3px,transparent 4px);background-size:44px 44px;will-change:transform}
+.band blockquote{position:relative;font-family:'Red Hat Display';font-weight:700;font-size:clamp(1.8rem,4.6vw,3.6rem);line-height:1.1;text-align:center;max-width:20ch;letter-spacing:-.03em}
+.band blockquote span{display:block;font-family:'Red Hat Text';font-weight:400;font-size:1rem;color:var(--sky1);margin-top:1.2rem;letter-spacing:0}
+
+/* ficha técnica */
+.specs{padding:6rem 0}
+.specs h2,.colors h2,.order h2{font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:2.2rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #5a4256}
+.grid div{padding:1.6rem 1.4rem 1.6rem 0;border-bottom:1px solid #5a4256}
+.grid dt{color:var(--muted);font-size:.9rem}
+.grid dd{font-family:'Red Hat Display';font-weight:700;font-size:1.6rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+
+/* cores */
+.colors{background:var(--cream);color:var(--ink);padding:6rem 0}
+.cwrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+.cwrap svg{width:100%;height:auto}
+.swatches{display:flex;gap:1rem;margin:1.4rem 0 1rem}
+.swatches button{width:56px;height:56px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 4px var(--cream)}
+.swatches button[aria-pressed=true]{border-color:var(--ink)}
+.cname{font-family:'Red Hat Display';font-weight:700;font-size:1.5rem}
+.cdesc{color:#6b5866}
+@media(max-width:800px){.cwrap{grid-template-columns:1fr}}
+
+/* reserva */
+.order{padding:6rem 0;text-align:center}
+.order .price{font-family:'Red Hat Display';font-weight:900;font-size:clamp(3.5rem,9vw,6.5rem);color:var(--gold);line-height:1}
+.order .inst{color:var(--muted);margin:.6rem 0 2rem}
+.order form{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;max-width:560px;margin:0 auto}
+.order input{flex:1 1 260px;font:inherit;font-size:16px;padding:1rem 1.2rem;border-radius:999px;border:2px solid #5a4256;background:transparent;color:var(--cream)}
+.order input:focus{outline:none;border-color:var(--gold)}
+.order button{font:700 1rem 'Red Hat Display';background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:1rem 1.8rem;cursor:pointer}
+.order .ok{margin-top:1.2rem;min-height:1.6em;color:var(--sky1)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2.5rem 1rem;border-top:1px solid #3d2a3c}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--cream);color:var(--ink);padding:.5rem .9rem;border-radius:999px;font-size:.8rem;font-weight:500;text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .hero{height:100vh}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#">Brisa</a>
+  <a class="buy" href="#reservar">Reservar a minha</a>
+</header>
+
+<main>
+<section class="hero" aria-label="Apresentação">
+  <div class="scene" id="scene">
+    <div class="sun" data-speed="0.15" data-x="-50%"></div>
+    <div class="layer l-far" data-speed="0.28" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#D0826A" d="M0 230 180 120 330 200 520 60 700 190 880 90 1060 210 1250 100 1440 180V320H0Z"/></svg></div>
+    <div class="title" data-speed="0.42">
+      <h1>Brisa E1</h1>
+      <p>A bicicleta elétrica que dobra e sobe no elevador.</p>
+    </div>
+    <div class="layer l-mid" data-speed="0.18" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#8E5462" d="M0 170C180 110 320 210 520 160S860 70 1040 150 1300 210 1440 140V320H0Z"/></svg></div>
+    <div class="layer l-near" data-speed="0.08" aria-hidden="true"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#4A2F45" d="M0 210C240 150 420 240 720 200S1200 150 1440 210V320H0Z"/></svg></div>
+    <div class="layer l-road" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><rect width="1440" height="200" y="60" fill="#2A1C2E"/><path d="M0 120H1440" stroke="#FFD166" stroke-width="5" stroke-dasharray="60 50" id="lane"/></svg></div>
+    <svg class="rider" id="rider" data-speed="-0.05" data-x="-50%" viewBox="0 0 600 360" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="140" cy="260" r="80" stroke="#FFF4E2" stroke-width="12"/><circle cx="460" cy="260" r="80" stroke="#FFF4E2" stroke-width="12"/>
+        <path d="M140 260 270 150 400 150 460 260M270 150 300 260 400 150M300 260 140 260" stroke="#FFD166" stroke-width="16"/>
+        <path d="M400 150 380 80 430 70" stroke="#FFF4E2" stroke-width="12"/><path d="M250 150 240 110M215 108h55" stroke="#FFF4E2" stroke-width="12"/>
+        <rect x="282" y="160" width="90" height="34" rx="10" transform="rotate(-35 327 177)" fill="#2A1C2E"/>
+      </g>
+    </svg>
+    <div class="hint" aria-hidden="true">role para descobrir<i></i></div>
+  </div>
+</section>
+
+<section class="wrap story" aria-label="Recursos">
+  <div class="steps" id="steps">
+    <article class="step" data-hot="battery"><span class="k">80 km</span><h2>Uma carga, uma semana de trabalho</h2><p>A bateria de 504 Wh fica escondida no quadro e sai com uma mão para carregar na tomada do escritório.</p></article>
+    <article class="step" data-hot="hinge"><span class="k">10 s</span><h2>Dobra antes do sinal abrir</h2><p>Uma dobradiça de alumínio forjado no meio do quadro. Puxe a alavanca, gire e pronto: ela cabe no porta-malas.</p></article>
+    <article class="step" data-hot="motor"><span class="k">250 W</span><h2>Ladeira vira plano</h2><p>O motor no cubo traseiro ajuda até 25 km/h, como pede a regra para bicicletas elétricas, e fica em silêncio.</p></article>
+    <article class="step" data-hot="screen"><span class="k">App</span><h2>Trava, rastreia e avisa</h2><p>Pelo celular você trava o motor, vê a bicicleta no mapa e recebe aviso quando a bateria está acabando.</p></article>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 600 380" id="bike">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="140" cy="270" r="88" stroke="#FFF4E2" stroke-width="10"/><circle cx="140" cy="270" r="22" stroke="#FFF4E2" stroke-width="6"/>
+        <g class="fold">
+          <circle cx="470" cy="270" r="88" stroke="#FFF4E2" stroke-width="10"/><circle cx="470" cy="270" r="10" fill="#FFF4E2"/>
+          <path d="M300 250 410 150 470 270" stroke="var(--frame)" stroke-width="16"/>
+          <path d="M410 150 392 74 445 62" stroke="#FFF4E2" stroke-width="10"/>
+          <rect x="420" y="50" width="34" height="22" rx="5" fill="#2A1C2E" stroke="#FFF4E2" stroke-width="3"/>
+        </g>
+        <path d="M140 270 270 150 300 250 140 270M270 150 250 106M222 102h56" stroke="var(--frame)" stroke-width="16"/>
+        <path d="M222 102h56" stroke="#FFF4E2" stroke-width="12"/>
+        <rect x="246" y="168" width="34" height="74" rx="10" transform="rotate(-18 263 205)" fill="#2A1C2E" stroke="#FFF4E2" stroke-width="3"/>
+      </g>
+      <g id="hots">
+        <circle class="ring" data-h="battery" cx="263" cy="205" r="14"/><circle class="hot" data-h="battery" cx="263" cy="205" r="8"/>
+        <circle class="ring" data-h="hinge" cx="300" cy="250" r="14"/><circle class="hot" data-h="hinge" cx="300" cy="250" r="8"/>
+        <circle class="ring" data-h="motor" cx="140" cy="270" r="14"/><circle class="hot" data-h="motor" cx="140" cy="270" r="8"/>
+        <circle class="ring" data-h="screen" cx="437" cy="61" r="14"/><circle class="hot" data-h="screen" cx="437" cy="61" r="8"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" aria-label="Depoimento">
+  <div class="pat" data-band-speed="0.25"></div>
+  <blockquote>“Troquei o metrô lotado por 20 minutos de vento no rosto.”<span>Carla, arquiteta, pedala 9 km por dia</span></blockquote>
+</section>
+
+<section class="wrap specs" aria-labelledby="sp">
+  <h2 id="sp">Ficha técnica</h2>
+  <dl class="grid">
+    <div><dt>Autonomia</dt><dd>até 80 km</dd></div>
+    <div><dt>Peso</dt><dd>16,4 kg</dd></div>
+    <div><dt>Recarga</dt><dd>3h30</dd></div>
+    <div><dt>Velocidade assistida</dt><dd>25 km/h</dd></div>
+    <div><dt>Aro</dt><dd>20 polegadas</dd></div>
+    <div><dt>Marchas</dt><dd>7 velocidades</dd></div>
+    <div><dt>Dobrada</dt><dd>80 × 40 × 65 cm</dd></div>
+    <div><dt>Garantia</dt><dd>2 anos</dd></div>
+  </dl>
+</section>
+
+<section class="colors" aria-labelledby="cl">
+  <div class="wrap cwrap">
+    <svg viewBox="0 0 600 360" id="cbike" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="140" cy="260" r="88" stroke="#2A1C2E" stroke-width="10"/><circle cx="470" cy="260" r="88" stroke="#2A1C2E" stroke-width="10"/>
+        <path id="cframe" d="M140 260 270 140 300 240 140 260M300 240 410 140 470 260M270 140 250 96" stroke="#FFD166" stroke-width="18"/>
+        <path d="M410 140 392 64 445 52M222 92h56" stroke="#2A1C2E" stroke-width="10"/>
+      </g>
+    </svg>
+    <div>
+      <h2 id="cl">Escolha a sua cor</h2>
+      <div class="swatches" role="group" aria-label="Cores disponíveis" id="sw"></div>
+      <p class="cname" id="cname"></p>
+      <p class="cdesc" id="cdesc"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap order" id="reservar" aria-labelledby="or">
+  <h2 id="or">Primeiro lote em março</h2>
+  <p class="price">R$ 7.490</p>
+  <p class="inst">ou 12x de R$ 624,17 · reserve sem pagar nada agora</p>
+  <form id="f">
+    <label for="em" style="position:absolute;left:-9999px">Seu e-mail</label>
+    <input id="em" type="email" required placeholder="Seu melhor e-mail" autocomplete="email">
+    <button>Reservar a minha</button>
+  </form>
+  <p class="ok" id="ok" role="status"></p>
+</section>
+</main>
+<footer>Brisa é uma marca fictícia criada para portfólio. Nenhuma reserva real é feita nesta página.</footer>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav=document.getElementById('nav');
+  const layers=[...document.querySelectorAll('#scene [data-speed]')];
+  const pat=document.querySelector('[data-band-speed]');
+  const band=document.querySelector('.band');
+  const lane=document.getElementById('lane');
+  const rider=document.getElementById('rider');
+  let ticking=false;
+
+  // Parallax: cada camada se move numa velocidade diferente conforme a rolagem
+  function frame(){
+    const y=scrollY;
+    nav.classList.toggle('solid',y>innerHeight*1.1);
+    if(!reduce){
+      if(y<innerHeight*2){
+        layers.forEach(el=>{
+          const s=parseFloat(el.dataset.speed),x=el.dataset.x||'0';
+          el.style.transform=`translate3d(${x},${y*s}px,0)`;
+        });
+        const t=layers.find(l=>l.classList.contains('title'));
+        if(t)t.style.opacity=Math.max(0,1-y/(innerHeight*.9));
+        lane.style.strokeDashoffset=-y*.8;
+        rider.style.transform=`translate3d(calc(-50% + ${Math.min(y*.25,innerWidth*.6)}px),0,0)`;
+      }
+      const r=band.getBoundingClientRect();
+      if(r.bottom>0&&r.top<innerHeight)pat.style.transform=`translate3d(0,${(r.top-innerHeight/2)*-.25}px,0)`;
+    }
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',frame);
+  frame();
+
+  // Destaque da peça da bicicleta conforme o texto que está no centro da tela
+  const bike=document.getElementById('bike');
+  const steps=[...document.querySelectorAll('.step')];
+  function mark(h){
+    steps.forEach(s=>s.classList.toggle('on',s.dataset.hot===h));
+    bike.querySelectorAll('[data-h]').forEach(c=>c.classList.toggle('on',c.dataset.h===h));
+    bike.classList.toggle('folded',h==='hinge');
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.dataset.hot)}),{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>io.observe(s));
+  mark('battery');
+
+  // Seletor de cores
+  const COLORS=[
+    {n:'Amarelo pôr do sol',hex:'#FFD166',d:'A cor do lançamento. Fácil de ver no trânsito ao entardecer.'},
+    {n:'Ameixa',hex:'#8E5462',d:'Discreta e elegante, combina com roupa de trabalho.'},
+    {n:'Areia',hex:'#E8C9A0',d:'Tom claro que esconde poeira e arranhões do dia a dia.'},
+    {n:'Grafite',hex:'#3B3B45',d:'Para quem prefere passar despercebido.'}
+  ];
+  const sw=document.getElementById('sw'),cframe=document.getElementById('cframe');
+  function pick(i){
+    const c=COLORS[i];cframe.setAttribute('stroke',c.hex);
+    document.documentElement.style.setProperty('--frame',c.hex);
+    sw.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+    document.getElementById('cname').textContent=c.n;document.getElementById('cdesc').textContent=c.d;
+  }
+  sw.innerHTML=COLORS.map((c,i)=>`<button style="background:${c.hex}" aria-label="${c.n}" aria-pressed="false"></button>`).join('');
+  sw.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  pick(0);
+
+  document.getElementById('f').addEventListener('submit',e=>{
+    e.preventDefault();
+    const cor=document.getElementById('cname').textContent.toLowerCase();
+    document.getElementById('ok').textContent=`Reserva feita na cor ${cor}. Avisamos por e-mail quando o primeiro lote sair.`;
+    e.target.reset();
+  });
+}
+</script>
+</body>
+</html>

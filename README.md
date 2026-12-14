@@ -13,6 +13,7 @@ Onze projetos de demonstração para pequenos negócios, todos funcionando diret
 | [Sorriso Lume](sites/clinica/) | Clínica odontológica | Formulário de agendamento com escolha de horário, tratamentos com preço, perguntas frequentes |
 | [Atelier Taipa](sites/arquitetura/) | Escritório de arquitetura | Filtro de projetos por tipo, layout editorial, formulário de contato |
 | [Brasa & Sal](sites/restaurante/) | Restaurante | Cardápio em abas (com teclado), horário do dia em destaque, reserva de mesa |
+| [Brisa E1](sites/produto/) | Produto · bicicleta elétrica | Efeito parallax em camadas, bicicleta que destaca cada peça ao rolar, seletor de cor, reserva |
 
 ### Micro SaaS
 

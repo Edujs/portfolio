@@ -9,6 +9,9 @@ window.PROJECTS = [
   { g: 'sites', path: 'sites/restaurante/', name: 'Brasa & Sal', seg: 'Restaurante',
     desc: 'Cardápio em abas, horários com destaque do dia atual e reserva de mesa com número de pessoas.',
     tags: ['Cardápio', 'Reservas'], colors: ['#3B0D17', '#FF6B35', '#E8C07D'] },
+  { g: 'sites', path: 'sites/produto/', name: 'Brisa E1', seg: 'Produto · bicicleta elétrica',
+    desc: 'Lançamento de produto com efeito parallax: paisagem em camadas, bicicleta que destaca cada peça ao rolar, seletor de cor e reserva.',
+    tags: ['Parallax', 'Lançamento'], colors: ['#2A1C2E', '#F6A66B', '#FFD166'] },
 
   { g: 'saas', path: 'saas/agendamento/', name: 'Agendaí', seg: 'Salões e barbearias',
     desc: 'Agenda semanal com criação, edição e exclusão de horários, aviso de conflito e faturamento previsto do dia.',
