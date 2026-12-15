@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Prumo · Imóveis em Curitiba</title>
+<meta name="description" content="Site de imobiliária com busca de imóveis por bairro, quartos e preço, favoritos, agendamento de visita e simulador de financiamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--card:#FFFDF8;--ink:#22291F;--muted:#5E6658;--olive:#2F3B2F;--coral:#D9603B;--sky:#BFD7EA;--sand:#E7DCC6;--line:#DDD5C3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.08;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+button,input,select{font:inherit}
+
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0}
+.logo{font-family:'Instrument Serif';font-size:1.7rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo i{width:14px;height:26px;background:var(--coral);border-radius:7px 7px 2px 2px;display:inline-block}
+.top nav{display:flex;gap:1.4rem;align-items:center;font-size:.95rem}
+.top nav a{text-decoration:none}
+.favbtn{border:1.5px solid var(--olive);background:transparent;border-radius:999px;padding:.45rem .9rem;cursor:pointer;display:flex;gap:.4rem;align-items:center}
+.favbtn[aria-pressed=true]{background:var(--olive);color:var(--paper)}
+@media(max-width:700px){.top nav a{display:none}}
+
+/* abertura */
+.hero{background:var(--olive);color:var(--paper);border-radius:28px;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:end;overflow:hidden;position:relative}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)}
+.hero h1 em{color:var(--sky);font-style:italic}
+.hero p{color:#CBD3C4;margin-top:1rem;max-width:44ch}
+.skyline{display:flex;align-items:flex-end;gap:10px;height:220px;justify-content:flex-end}
+.skyline span{display:block;background:var(--sand);border-radius:6px 6px 0 0;position:relative}
+.skyline span::after{content:"";position:absolute;inset:14px 10px auto;height:calc(100% - 30px);background:repeating-linear-gradient(180deg,var(--olive) 0 10px,transparent 10px 22px);opacity:.35;border-radius:2px}
+.skyline .r{background:var(--coral)}.skyline .b{background:var(--sky)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.skyline{height:120px;justify-content:flex-start}}
+
+/* busca */
+.search{background:var(--card);border-radius:20px;box-shadow:0 18px 40px -24px rgba(34,41,31,.5);padding:1.2rem;margin:-2.2rem auto 0;position:relative;width:min(1080px,88vw);display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:.8rem;align-items:end}
+.mode{display:flex;background:var(--paper);border-radius:12px;padding:4px}
+.mode button{border:0;background:transparent;padding:.65rem .9rem;border-radius:9px;cursor:pointer;font-weight:500}
+.mode button[aria-pressed=true]{background:var(--olive);color:var(--paper)}
+.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.25rem}
+.field select{width:100%;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.search .go{background:var(--coral);color:#fff;border:0;border-radius:12px;padding:.8rem 1.4rem;font-weight:700;cursor:pointer}
+@media(max-width:900px){.search{grid-template-columns:1fr 1fr}.mode,.search .go{grid-column:1/-1}.mode button{flex:1}}
+
+/* lista */
+.list-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin:4rem 0 1.4rem}
+.list-head h2{font-size:clamp(2rem,4vw,2.8rem)}
+.list-head p{color:var(--muted)}
+.list-head select{padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.home{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pic{height:190px;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.pic .house{width:62%;height:70%;position:relative}
+.pic .house .body{position:absolute;inset:38% 0 0;border-radius:4px 4px 0 0}
+.pic .house .roof{position:absolute;left:-6%;right:-6%;top:0;height:42%;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pic .house .win{position:absolute;width:18%;height:18%;top:52%;background:var(--paper);border-radius:3px}
+.pic .house .door{position:absolute;width:16%;height:30%;bottom:0;left:42%;background:var(--olive);border-radius:3px 3px 0 0}
+.pic .tower{width:44%;height:86%;position:relative;border-radius:6px 6px 0 0}
+.pic .tower::after{content:"";position:absolute;inset:10% 14% 6%;background:repeating-linear-gradient(180deg,var(--paper) 0 9px,transparent 9px 20px),repeating-linear-gradient(90deg,transparent 0 12px,currentColor 12px 18px);opacity:.75}
+.tag{position:absolute;left:12px;top:12px;background:var(--card);border-radius:999px;padding:.2rem .7rem;font-size:.78rem;font-weight:700}
+.heart{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.heart svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2}
+.heart[aria-pressed=true] svg{fill:var(--coral);stroke:var(--coral)}
+.info{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.info .price{font-weight:700;font-size:1.25rem}
+.info .price small{font-weight:400;color:var(--muted);font-size:.85rem}
+.info h3{font-family:'Plus Jakarta Sans';font-weight:500;font-size:1rem;line-height:1.35}
+.info .where{color:var(--muted);font-size:.9rem}
+.facts{display:flex;gap:.9rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:auto}
+.visit{margin-top:.8rem;border:1.5px solid var(--olive);background:transparent;border-radius:12px;padding:.6rem;font-weight:500;cursor:pointer}
+.visit:hover{background:var(--olive);color:var(--paper)}
+.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;background:var(--card);border:1px dashed var(--line);border-radius:20px}
+.empty button{margin-top:1rem;border:0;background:var(--olive);color:var(--paper);border-radius:10px;padding:.6rem 1rem;cursor:pointer}
+
+/* simulador */
+.sim{margin:5rem auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;background:var(--sand);border-radius:28px;padding:clamp(1.6rem,4vw,3rem)}
+.sim h2{font-size:clamp(2rem,4vw,2.8rem)}
+.sim>div>p{color:var(--muted);margin-top:.8rem;max-width:40ch}
+.sim form{display:grid;gap:1.1rem}
+.range label{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:.3rem}
+.range output{font-weight:700}
+.range input{width:100%;accent-color:var(--olive)}
+.result{background:var(--card);border-radius:16px;padding:1.1rem 1.2rem}
+.result strong{display:block;font-size:clamp(1.8rem,4vw,2.4rem);font-family:'Instrument Serif';font-weight:400;line-height:1.1}
+.result span{color:var(--muted);font-size:.88rem}
+@media(max-width:800px){.sim{grid-template-columns:1fr}}
+
+/* diálogo */
+dialog{border:0;border-radius:22px;padding:1.6rem;width:min(440px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(34,41,31,.55)}
+dialog h2{font-size:1.9rem;margin-bottom:.3rem}
+dialog p{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+dialog form{display:grid;gap:.8rem}
+dialog label{font-size:.82rem;color:var(--muted)}
+dialog input,dialog select{width:100%;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;margin-top:.2rem}
+.slots{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+.slots button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:.45rem .8rem;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--olive);color:var(--paper);border-color:var(--olive)}
+.row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.4rem}
+.row button{border:0;border-radius:12px;padding:.7rem 1.1rem;cursor:pointer;font-weight:500}
+.row .ok{background:var(--coral);color:#fff}.row .no{background:var(--paper)}
+.err{color:#A1341A;font-size:.85rem;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--olive);color:var(--paper);padding:.8rem 1.2rem;border-radius:14px;transition:transform .3s;z-index:50;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 4.5rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:var(--paper);padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><i></i>Casa Prumo</a>
+    <nav aria-label="Principal">
+      <a href="#imoveis">Imóveis</a>
+      <a href="#simulador">Financiamento</a>
+      <button class="favbtn" id="onlyFav" aria-pressed="false">♡ Favoritos <b id="favCount">0</b></button>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Encontre o lugar certo para <em>morar</em> em Curitiba</h1>
+      <p>Casas e apartamentos visitados pela nossa equipe. Você agenda a visita aqui mesmo e recebe a confirmação no celular.</p>
+    </div>
+    <div class="skyline" aria-hidden="true">
+      <span style="width:46px;height:55%"></span><span class="b" style="width:60px;height:80%"></span><span class="r" style="width:52px;height:100%"></span><span style="width:40px;height:66%"></span><span class="b" style="width:56px;height:45%"></span>
+    </div>
+  </section>
+</div>
+
+<form class="search" id="search" aria-label="Buscar imóveis">
+  <div class="mode" role="group" aria-label="Tipo de negócio">
+    <button type="button" data-mode="venda" aria-pressed="true">Comprar</button>
+    <button type="button" data-mode="aluguel" aria-pressed="false">Alugar</button>
+  </div>
+  <div class="field"><label for="bairro">Bairro</label><select id="bairro"><option value="">Todos</option></select></div>
+  <div class="field"><label for="quartos">Quartos</label><select id="quartos"><option value="0">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></div>
+  <div class="field"><label for="preco">Até</label><select id="preco"></select></div>
+  <button class="go">Buscar</button>
+</form>
+
+<main class="wrap">
+  <section id="imoveis" aria-labelledby="lh">
+    <div class="list-head">
+      <div><h2 id="lh">Imóveis disponíveis</h2><p id="count" role="status"></p></div>
+      <div class="field"><label for="ord">Ordenar por</label><select id="ord"><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="ad">Maior área</option></select></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sim" id="simulador" aria-labelledby="sh">
+    <div>
+      <h2 id="sh">Quanto fica a parcela?</h2>
+      <p>Uma conta rápida com juros de 10,5% ao ano pela tabela Price. O valor final depende da análise do banco.</p>
+    </div>
+    <form id="simf">
+      <div class="range"><label for="sv">Valor do imóvel <output id="svo"></output></label><input id="sv" type="range" min="150000" max="2000000" step="10000" value="520000"></div>
+      <div class="range"><label for="se">Entrada <output id="seo"></output></label><input id="se" type="range" min="10" max="70" step="5" value="20"></div>
+      <div class="range"><label for="sp">Prazo <output id="spo"></output></label><input id="sp" type="range" min="5" max="35" step="1" value="30"></div>
+      <div class="result" aria-live="polite"><span>Parcela estimada</span><strong id="parc"></strong><span id="parcd"></span></div>
+    </form>
+  </section>
+
+  <footer>
+    <span>Casa Prumo é uma marca fictícia criada para portfólio. Os imóveis e preços são exemplos.</span>
+    <span>CRECI fictício 00000-J</span>
+  </footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dh">
+  <h2 id="dh">Agendar visita</h2>
+  <p id="dp"></p>
+  <form id="vf" method="dialog">
+    <div><label for="vd">Dia</label><select id="vd"></select></div>
+    <div><span style="font-size:.82rem;color:var(--muted)">Horário</span><div class="slots" id="slots" role="group" aria-label="Horários"></div></div>
+    <div><label for="vn">Seu nome</label><input id="vn" autocomplete="name" required></div>
+    <div><label for="vt">Celular com DDD</label><input id="vt" type="tel" inputmode="tel" autocomplete="tel" placeholder="(41) 99999-0000" required></div>
+    <p class="err" id="verr" role="alert"></p>
+    <div class="row"><button type="button" class="no" id="vcancel">Cancelar</button><button class="ok" id="vok">Confirmar visita</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+
+<script>
+{
+  const store=(()=>{try{const k='__t';localStorage.setItem(k,k);localStorage.removeItem(k);return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
+  const HOMES=[
+    {id:1,m:'venda',t:'Apartamento com sacada e vista',b:'Batel',p:890000,q:3,a:112,v:2,k:'tower',c:'#BFD7EA'},
+    {id:2,m:'venda',t:'Casa térrea com quintal',b:'Santa Felicidade',p:640000,q:3,a:150,v:2,k:'house',c:'#E7DCC6',r:'#D9603B'},
+    {id:3,m:'venda',t:'Studio perto da universidade',b:'Rebouças',p:310000,q:1,a:34,v:0,k:'tower',c:'#F1C9B8'},
+    {id:4,m:'venda',t:'Sobrado em rua tranquila',b:'Água Verde',p:1150000,q:4,a:210,v:3,k:'house',c:'#CFD8C3',r:'#2F3B2F'},
+    {id:5,m:'venda',t:'Apartamento reformado, 2 quartos',b:'Cabral',p:455000,q:2,a:68,v:1,k:'tower',c:'#E7DCC6'},
+    {id:6,m:'aluguel',t:'Apartamento mobiliado',b:'Batel',p:4200,q:2,a:74,v:1,k:'tower',c:'#CFD8C3'},
+    {id:7,m:'aluguel',t:'Kitnet com lavanderia',b:'Rebouças',p:1450,q:1,a:30,v:0,k:'tower',c:'#BFD7EA'},
+    {id:8,m:'aluguel',t:'Casa com jardim e churrasqueira',b:'Santa Felicidade',p:3600,q:3,a:140,v:2,k:'house',c:'#F1C9B8',r:'#2F3B2F'},
+    {id:9,m:'aluguel',t:'Cobertura com terraço',b:'Água Verde',p:6800,q:3,a:160,v:2,k:'tower',c:'#E7DCC6'},
+    {id:10,m:'aluguel',t:'Apartamento perto do parque',b:'Cabral',p:2300,q:2,a:62,v:1,k:'tower',c:'#CFD8C3'}
+  ];
+  const PRICES={venda:[[0,'Qualquer valor'],[400000,'R$ 400 mil'],[700000,'R$ 700 mil'],[1000000,'R$ 1 milhão']],aluguel:[[0,'Qualquer valor'],[2000,'R$ 2.000'],[3500,'R$ 3.500'],[5000,'R$ 5.000']]};
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const $=id=>document.getElementById(id);
+  let mode='venda',onlyFav=false;
+  let favs=new Set(JSON.parse(store.getItem('prumo-favs')||'[]'));
+
+  [...new Set(HOMES.map(h=>h.b))].sort().forEach(b=>$('bairro').add(new Option(b,b)));
+  function fillPrices(){$('preco').innerHTML='';PRICES[mode].forEach(([v,l])=>$('preco').add(new Option(l,v)))}
+
+  function pic(h){
+    if(h.k==='house')return `<div class="house"><div class="roof" style="background:${h.r}"></div><div class="body" style="background:${h.c}"></div><div class="win" style="left:12%"></div><div class="win" style="right:12%"></div><div class="door"></div></div>`;
+    return `<div class="tower" style="background:#2F3B2F;color:${h.c}"></div>`;
+  }
+  function render(){
+    const b=$('bairro').value,q=+$('quartos').value,max=+$('preco').value,o=$('ord').value;
+    let list=HOMES.filter(h=>h.m===mode&&(!b||h.b===b)&&h.q>=q&&(!max||h.p<=max)&&(!onlyFav||favs.has(h.id)));
+    list.sort((x,y)=>o==='pa'?x.p-y.p:o==='pd'?y.p-x.p:y.a-x.a);
+    $('count').textContent=list.length===1?'1 imóvel encontrado':`${list.length} imóveis encontrados`;
+    $('grid').innerHTML=list.length?list.map(h=>`
+      <article class="home">
+        <div class="pic" style="background:${h.c}55">${pic(h)}<span class="tag">${h.m==='venda'?'Venda':'Aluguel'}</span>
+          <button class="heart" data-fav="${h.id}" aria-pressed="${favs.has(h.id)}" aria-label="Favoritar ${h.t}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+        <div class="info">
+          <span class="price">${brl(h.p)}${h.m==='aluguel'?' <small>por mês</small>':''}</span>
+          <h3>${h.t}</h3><span class="where">${h.b}, Curitiba</span>
+          <div class="facts"><span>${h.q} ${h.q>1?'quartos':'quarto'}</span><span>${h.a} m²</span><span>${h.v?h.v+(h.v>1?' vagas':' vaga'):'Sem vaga'}</span></div>
+          <button class="visit" data-visit="${h.id}">Agendar visita</button>
+        </div>
+      </article>`).join(''):`<div class="empty"><p>${onlyFav?'Você ainda não favoritou nenhum imóvel com esses filtros.':'Nenhum imóvel com esses filtros.'}</p><button type="button" id="clear">Limpar filtros</button></div>`;
+    $('favCount').textContent=favs.size;
+  }
+
+  document.querySelectorAll('.mode button').forEach(btn=>btn.addEventListener('click',()=>{
+    mode=btn.dataset.mode;document.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===btn));fillPrices();render();
+  }));
+  $('search').addEventListener('submit',e=>{e.preventDefault();render();$('imoveis').scrollIntoView({behavior:'smooth'})});
+  ['bairro','quartos','preco','ord'].forEach(id=>$(id).addEventListener('change',render));
+  $('onlyFav').addEventListener('click',()=>{onlyFav=!onlyFav;$('onlyFav').setAttribute('aria-pressed',onlyFav);render()});
+  $('grid').addEventListener('click',e=>{
+    const f=e.target.closest('[data-fav]'),v=e.target.closest('[data-visit]');
+    if(e.target.id==='clear'){$('bairro').value='';$('quartos').value='0';$('preco').value='0';onlyFav=false;$('onlyFav').setAttribute('aria-pressed','false');render();return}
+    if(f){const id=+f.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);store.setItem('prumo-favs',JSON.stringify([...favs]));render();
+      const again=document.querySelector(`[data-fav="${id}"]`);again&&again.focus()}
+    if(v)openVisit(HOMES.find(h=>h.id===+v.dataset.visit));
+  });
+
+  // Agendamento de visita
+  const dlg=$('dlg');let current=null,slot='';
+  function openVisit(h){
+    current=h;slot='';$('verr').textContent='';$('vf').reset();
+    $('dp').textContent=`${h.t} · ${h.b}`;
+    $('vd').innerHTML='';const d=new Date();
+    for(let i=1;$('vd').options.length<6;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===0)continue;
+      $('vd').add(new Option(x.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),x.toISOString().slice(0,10)))}
+    $('slots').innerHTML=['09:00','10:30','14:00','15:30','17:00'].map(s=>`<button type="button" aria-pressed="false">${s}</button>`).join('');
+    dlg.showModal();
+  }
+  $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slot=b.textContent;$('slots').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('vcancel').addEventListener('click',()=>dlg.close());
+  $('vf').addEventListener('submit',e=>{
+    e.preventDefault();
+    const tel=$('vt').value.replace(/\D/g,'');
+    if(!slot){$('verr').textContent='Escolha um horário.';return}
+    if(!$('vn').value.trim()){$('verr').textContent='Escreva seu nome.';return}
+    if(tel.length<10){$('verr').textContent='O celular precisa ter DDD e número.';return}
+    dlg.close();
+    toast(`Visita marcada: ${$('vd').selectedOptions[0].text}, às ${slot}. Confirmamos por mensagem.`);
+  });
+  let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),4200)}
+
+  // Simulador de financiamento (tabela Price)
+  function sim(){
+    const v=+$('sv').value,ent=+$('se').value,anos=+$('sp').value;
+    const pv=v*(1-ent/100),n=anos*12,i=Math.pow(1.105,1/12)-1;
+    const pmt=pv*i/(1-Math.pow(1+i,-n));
+    $('svo').textContent=brl(v);$('seo').textContent=`${ent}% (${brl(v*ent/100)})`;$('spo').textContent=`${anos} anos`;
+    $('parc').textContent=brl(pmt)+' por mês';
+    $('parcd').textContent=`Financiando ${brl(pv)} em ${n} parcelas`;
+  }
+  $('simf').addEventListener('input',sim);$('simf').addEventListener('submit',e=>e.preventDefault());
+
+  fillPrices();render();sim();
+}
+</script>
+</body>
+</html>
