@@ -163,7 +163,7 @@ footer{color:var(--muted);font-size:.9rem;padding:2rem 0 4.5rem;border-top:1px s
     const list=GRID[day].filter(c=>!mod||c.m===mod);
     $('classes').innerHTML=list.length?list.map(c=>{const k=day+c.t,on=booked.has(k),full=c.v===0&&!on;
       return `<article class="cls"><time>${c.t}</time><div><h3>${c.m}</h3><p>${DESC[c.m]} · com ${c.p}</p></div>
-      <span class="spots ${c.v<=3?'low':''}">${full?'Turma cheia':(c.v-(on?1:0))+' vagas'}</span>
+      <span class="spots ${c.v<=3?'low':''}">${full?'Turma cheia':(n=>n+(n===1?' vaga':' vagas'))(c.v-(on?1:0))}</span>
       <button data-k="${k}" ${full?'disabled':''} class="${on?'on':''}" aria-pressed="${on}">${full?'Lista de espera':on?'Reservado':'Reservar'}</button></article>`}).join('')
       :`<p class="none">Nenhuma aula de ${mod} neste dia. Tente outro dia.</p>`;
   }

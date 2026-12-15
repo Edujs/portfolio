@@ -8,7 +8,7 @@
     el.className = 'proj';
     el.innerHTML = `
       <a class="shot" href="${p.path}" aria-label="Abrir ${esc(p.name)}">
-        <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g, ''))}.exemplo</span></span>
+        <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''))}.exemplo</span></span>
         <span class="frame"><iframe src="${p.path}" title="Prévia de ${esc(p.name)}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
       </a>
       <div class="meta">

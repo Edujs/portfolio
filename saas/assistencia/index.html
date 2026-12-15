@@ -24,7 +24,7 @@ header small{color:#9AA4B8}
 .btn.pri{background:var(--blue);color:#fff}
 .btn.sec{background:#fff;border:1px solid var(--line);color:var(--ink)}
 main{padding:1.2rem clamp(1rem,3vw,2rem)}
-.stages{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1rem}
+.stages{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1rem;scrollbar-width:none}.stages::-webkit-scrollbar{display:none}
 .stages button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.55rem .9rem;cursor:pointer;display:flex;gap:.5rem;align-items:center}
 .stages button b{background:var(--bg);border-radius:6px;padding:0 .4rem;font-size:.85rem}
 .stages button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -116,11 +116,12 @@ dialog .act{display:flex;justify-content:flex-end;gap:.5rem}
   const color=s=>`var(--st${s})`;
   const total=o=>o.it.reduce((a,[,v])=>a+v,0);
   const late=o=>o.s<3&&o.due<day(0);
-  function msg(o){const n=o.c.split(' ')[0];
-    return [`Olá, ${n}! Recebemos seu ${o.d} (OS ${o.id}). Vamos analisar e mandamos o orçamento até ${fmt(o.due)}.`,
-      `Olá, ${n}! Seu ${o.d} está em análise. Assim que tivermos o orçamento, avisamos por aqui.`,
-      `Olá, ${n}! O orçamento da OS ${o.id} ficou em ${brl(total(o))}. A peça chega até ${fmt(o.due)}. Podemos seguir?`,
-      `Olá, ${n}! Seu ${o.d} está pronto para retirar. Total: ${brl(total(o))}. Atendemos das 9h às 18h.`,
+  const fmtL=s=>new Date(s+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+  function msg(o){const n=o.c.split(' ')[0],dv=o.d.charAt(0).toLowerCase()+o.d.slice(1);
+    return [`Olá, ${n}! Recebemos seu ${dv} (OS ${o.id}). Vamos analisar e mandamos o orçamento até ${fmtL(o.due)}.`,
+      `Olá, ${n}! Seu ${dv} está em análise. Assim que tivermos o orçamento, avisamos por aqui.`,
+      `Olá, ${n}! O orçamento da OS ${o.id} ficou em ${brl(total(o))}. A peça chega até ${fmtL(o.due)}. Podemos seguir?`,
+      `Olá, ${n}! Seu ${dv} está pronto para retirar. Total: ${brl(total(o))}. Atendemos das 9h às 18h.`,
       `Obrigado, ${n}! A garantia do conserto da OS ${o.id} é de 90 dias.`][o.s]}
   const fmt=s=>new Date(s+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
   function render(){

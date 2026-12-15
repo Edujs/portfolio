@@ -71,11 +71,11 @@ tr.cov td.who{background:var(--panel2)}
   const $=id=>document.getElementById(id);
   const ORDER=['F','M','T','N'],NAME={F:'Folga',M:'Manhã',T:'Tarde',N:'Noite'},H={F:0,M:8,T:8,N:8};
   const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-  const DEMO=[['Ana Paula','Garçonete','MMMMMFF'],['Bruno','Garçom','TTFTTNN'],['Camila','Caixa','MMTFMMF'],['Davi','Cozinheiro','NNNFNNN'],
-    ['Eduarda','Bartender','FTTNNNN'],['Fábio','Auxiliar de cozinha','TMMMTFT'],['Gisele','Garçonete','NFNNTTF']];
+  const DEMO=[['Ana Paula','Garçonete','FMFNTMN'],['Bruno','Garçom','TNTFNNF'],['Camila','Caixa','MFMFMTM'],['Davi','Cozinheiro','NTNNNFF'],
+    ['Eduarda','Bartender','TFFTMNN'],['Fábio','Auxiliar de cozinha','NTNTNFF'],['Gisele','Garçonete','FNTMFMF'],['Heitor','Chapeiro','MFFMTTM'],['Íris','Atendente','FMMFFNT']];
   const fromDemo=()=>DEMO.map(([n,r,s])=>({n,r,s:s.split('')}));
-  let team=JSON.parse(store.getItem('turno')||'null')||fromDemo();
-  const save=()=>store.setItem('turno',JSON.stringify(team));
+  let team=JSON.parse(store.getItem('turno2')||'null')||fromDemo();
+  const save=()=>store.setItem('turno2',JSON.stringify(team));
   const need=(d,t)=>t==='N'&&(d===4||d===5)?3:2;
   const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
   const todayIdx=(new Date().getDay()+6)%7;
@@ -87,12 +87,16 @@ tr.cov td.who{background:var(--panel2)}
       return `<tr><td class="who"><b>${p.n}</b><small>${p.r}</small></td>${p.s.map((x,di)=>`<td><button class="cell ${x}" data-p="${pi}" data-d="${di}" aria-label="${p.n}, ${DAYS[di]}: ${NAME[x]}. Trocar turno">${NAME[x]}</button></td>`).join('')}
       <td class="hrs ${h>44?'over':''}">${h} h</td></tr>`}).join('');
     const gaps=[];
-    rows+=`<tr class="cov"><td class="who"><b>Cobertura</b></td>${DAYS.map((d,di)=>`<td><div class="need">${['M','T','N'].map(t=>{const c=team.filter(p=>p.s[di]===t).length,n=need(di,t);if(c<n)gaps.push(`${DAYS[di]} ${NAME[t].toLowerCase()}: ${c} de ${n}`);
+    rows+=`<tr class="cov"><td class="who"><b>Cobertura</b></td>${DAYS.map((d,di)=>`<td><div class="need">${['M','T','N'].map(t=>{const c=team.filter(p=>p.s[di]===t).length,n=need(di,t);if(c<n)gaps.push(`${DAYS[di]} ${NAME[t].toLowerCase()} (${c} de ${n})`);
       return `<span class="${c<n?'bad':'good'}">${t} ${c}/${n}</span>`}).join('')}</div></td>`).join('')}<td></td></tr>`;
     $('tbody').innerHTML=rows;
-    const over=team.filter(p=>p.s.reduce((a,x)=>a+H[x],0)>44).map(p=>`${p.n} passa de 44 horas`);
-    const noOff=team.filter(p=>!p.s.includes('F')).map(p=>`${p.n} está sem folga na semana`);
-    const msgs=[...gaps.map(g=>`Falta gente: ${g}`),...over,...noOff];
+    const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+    const over=team.filter(p=>p.s.reduce((a,x)=>a+H[x],0)>44).map(p=>p.n);
+    const noOff=team.filter(p=>!p.s.includes('F')).map(p=>p.n);
+    const msgs=[];
+    if(gaps.length)msgs.push(`Falta gente em ${gaps.length===1?'1 turno':gaps.length+' turnos'}: ${list(gaps)}.`);
+    if(over.length)msgs.push(`Acima de 44 horas: ${list(over)}.`);
+    if(noOff.length)msgs.push(`Sem folga na semana: ${list(noOff)}.`);
     $('alerts').innerHTML=msgs.length?msgs.map(m=>`<p>${m}</p>`).join(''):'<p class="good">Escala fechada: todos os turnos cobertos e ninguém acima de 44 horas.</p>';
   }
   $('tbody').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;const p=team[+b.dataset.p],d=+b.dataset.d;

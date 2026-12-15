@@ -41,7 +41,9 @@ main{padding:1.6rem clamp(1rem,3vw,2.2rem);min-width:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .tools{display:flex;gap:.6rem;padding:.9rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .tools input,.tools select{padding:.55rem .7rem;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:16px}
-.tools input{flex:1 1 200px}
+.tools input:not([type=checkbox]){flex:1 1 200px}
+.tools .chk{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;font-size:.95rem}
+.tools .chk input{width:18px;height:18px;padding:0;margin:0;accent-color:var(--green)}
 .chk{display:flex;align-items:center;gap:.4rem;color:var(--muted)}
 .chk input{accent-color:var(--green);width:16px;height:16px}
 table{width:100%;border-collapse:collapse}

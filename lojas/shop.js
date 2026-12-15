@@ -55,7 +55,7 @@
     const card = p => { const vs = vars(p); return `<article class="pcard">
       <button type="button" class="pimg" data-open="${p.id}" aria-label="Ver detalhes de ${esc(p.name)}">${art(p)}${p.badge ? `<span class="badge">${p.badge}</span>` : ''}</button>
       <div class="pinfo"><h3>${p.name}</h3>${p.sub ? `<p class="psub">${p.sub}</p>` : ''}
-      <p class="pprice">${p.old ? `<s>${brl(p.old)}</s> ` : ''}${vs.some(v => v.d) ? 'a partir de ' : ''}${brl(p.price)}</p>
+      <p class="pprice">${vs.some(v => v.d) ? 'a partir de ' : ''}${p.old ? `<s>${brl(p.old)}</s> ` : ''}${brl(p.price)}</p>
       ${vs.length ? `<button type="button" class="padd" data-open="${p.id}">Escolher ${(cfg.variantLabel || 'opção').toLowerCase()}</button>` : `<button type="button" class="padd" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`; };
     function grid() {
       const l = list();
