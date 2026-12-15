@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tigela Tropical · Cardápio digital</title>
+<meta name="description" content="Cardápio digital de açaíteria com QR code por mesa: monte sua tigela com tamanho, cremes e complementos, pedido para o balcão e mensagem para WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../menu.css">
+<style>
+:root{--page:#3B1650;--bg:#FBF4FF;--card:#FFFFFF;--ink:#2B0F3A;--muted:#6F5A7C;--line:#EADCF2;--accent:#7B2CBF;--accent-ink:#fff;--head-bg:linear-gradient(135deg,#5A189A,#9D4EDD);--head-ink:#fff;--tag-bg:#E6F7D9;--tag-ink:#2F6B12;--font-head:'Baloo 2',sans-serif;--font-body:'Baloo 2',sans-serif}
+body{font-size:17px}
+h1,h2,h3{font-weight:800}
+.m-head{background:var(--head-bg)}
+/* tigelas e copos desenhados em CSS */
+.tigela::before{left:14%;right:14%;top:46%;bottom:16%;background:var(--c);border-radius:0 0 60px 60px}
+.tigela::after{left:16%;right:16%;top:28%;height:26%;background:radial-gradient(circle at 25% 60%,#F7D046 0 9%,transparent 10%),radial-gradient(circle at 60% 40%,#E63946 0 8%,transparent 9%),radial-gradient(circle at 78% 70%,#FFFFFF 0 7%,transparent 8%),var(--a);border-radius:60px 60px 8px 8px}
+.copo::before{left:32%;right:32%;top:20%;bottom:12%;background:var(--a);clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+.copo::after{left:32%;right:32%;top:20%;height:12%;background:var(--c)}
+.pote::before{left:24%;right:24%;top:36%;bottom:18%;background:var(--a);border-radius:10px 10px 22px 22px}
+.pote::after{left:22%;right:22%;top:30%;height:10%;background:var(--c);border-radius:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script src="../qr.js"></script>
+<script src="../menu.js"></script>
+<script>
+const TAM={label:'Tamanho',type:'one',req:true,choices:[{n:'300 ml'},{n:'500 ml',d:7},{n:'700 ml',d:13}]};
+const CREME={label:'Creme',type:'one',req:false,choices:[{n:'Creme de ninho',d:4},{n:'Creme de cupuaçu',d:4},{n:'Pasta de amendoim',d:5}]};
+const COMP={label:'Complementos',type:'many',max:5,choices:[{n:'Granola'},{n:'Banana'},{n:'Leite em pó'},{n:'Paçoca'},{n:'Morango',d:3},{n:'Kiwi',d:3},{n:'Leite condensado',d:2},{n:'Mel',d:2}]};
+Menu.init({key:'tigela',name:'Tigela Tropical',tagline:'Açaí batido na hora, frutas e sorvetes · Praia do Futuro',hours:'Aberto até 22h',tables:12,service:0,
+  foot:'Tigela Tropical é uma açaíteria fictícia criada para portfólio. Os pedidos são simulados.',obsHint:'Ex.: granola separada',
+  cats:[['monte','Monte o seu'],['prontos','Combinações da casa'],['sorvetes','Sorvetes'],['sucos','Sucos e vitaminas']],
+  items:[
+    {id:'m1',cat:'monte',name:'Açaí Puro',desc:'Açaí médio do Pará, batido com guaraná. Escolha tamanho, creme e até 5 complementos.',price:16,art:'tigela',c:['#4A0E5C','#F3E6FA','#C79BDB'],badge:'Monte do seu jeito',opts:[TAM,CREME,COMP]},
+    {id:'m2',cat:'monte',name:'Açaí Zero',desc:'Açaí batido sem açúcar, com banana. Mesmo jeito de montar.',price:18,art:'tigela',c:['#3A0B4A','#EAF7E1','#A7D18B'],tags:['vegano'],opts:[TAM,COMP]},
+    {id:'p1',cat:'prontos',name:'Tigela Praiana',desc:'Açaí, banana, morango, granola e mel. 500 ml.',price:26,art:'tigela',c:['#4A0E5C','#FFE9EF','#E89BB0'],badge:'Mais pedido'},
+    {id:'p2',cat:'prontos',name:'Tigela Proteica',desc:'Açaí zero, pasta de amendoim, banana e whey de baunilha. 500 ml.',price:32,art:'tigela',c:['#3A0B4A','#FFF3DD','#E3B86B'],tags:['sg']},
+    {id:'p3',cat:'prontos',name:'Tigela Cupuaçu',desc:'Metade açaí, metade creme de cupuaçu, com paçoca. 500 ml.',price:28,art:'tigela',c:['#5A189A','#FFF6E5','#F2D49B']},
+    {id:'s1',cat:'sorvetes',name:'Pote de Sorvete Artesanal',desc:'Duas bolas: tapioca, cajá, coco queimado ou chocolate.',price:15,art:'pote',c:['#F2D49B','#FFF8EE','#7B2CBF'],tags:['veg'],opts:[{label:'Sabores',type:'many',max:2,req:false,choices:[{n:'Tapioca'},{n:'Cajá'},{n:'Coco queimado'},{n:'Chocolate'}]}]},
+    {id:'j1',cat:'sucos',name:'Suco de Cajá',desc:'Polpa da fruta batida com água ou laranja. 400 ml.',price:11,art:'copo',c:['#F4A300','#FFF6E0','#FFD27A'],tags:['vegano'],opts:[{label:'Batido com',type:'one',req:true,choices:[{n:'Água'},{n:'Laranja',d:3}]}]},
+    {id:'j2',cat:'sucos',name:'Vitamina de Açaí com Banana',desc:'Açaí, banana e leite. 500 ml.',price:17,art:'copo',c:['#5A189A','#F3E6FA','#C79BDB'],tags:['veg']},
+    {id:'j3',cat:'sucos',name:'Água de Coco',desc:'Gelada, direto do coco verde.',price:9,art:'copo',c:['#BFE3B4','#EEF9EA','#6BAA5B'],tags:['vegano','zero']}
+  ]});
+</script>
+</body>
+</html>

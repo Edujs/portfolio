@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orça Já · Orçamentos para prestadores de serviço</title>
+<meta name="description" content="Micro SaaS de orçamentos para prestadores de serviço: itens com quantidade, desconto, validade, prévia pronta para imprimir e acompanhamento de aprovação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EFE8;--card:#fff;--ink:#1D1A16;--muted:#6E665B;--line:#E2DBCF;--acc:#C2531D;--accbg:#FBE7DA;--ok:#2F7D4F;--okbg:#E3F1E8;--no:#A23B2E;--nobg:#F8E3E0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+button,input,select{font:inherit}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,3vw,2rem);border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.2rem}
+.brand span{color:var(--acc)}
+.tabs{display:flex;gap:.3rem;background:var(--bg);padding:4px;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:.45rem .9rem;border-radius:8px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:500}
+main{padding:1.2rem clamp(1rem,3vw,2rem)}
+.btn{border:0;border-radius:10px;padding:.6rem 1rem;cursor:pointer;font-weight:500}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{background:var(--card);border:1px solid var(--line)}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media(max-width:980px){.editor{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.panel h2{font-size:1.1rem;margin-bottom:.8rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.2rem}
+.fields .full{grid-column:1/-1}
+label{font-size:.82rem;color:var(--muted);display:block}
+input,select{width:100%;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;font-size:16px;margin-top:.15rem;background:#fff}
+.lines{display:grid;gap:.5rem}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 34px;gap:.4rem;align-items:center}
+.line input{margin:0}
+.line button{border:0;background:none;color:var(--no);cursor:pointer;font-size:1rem;height:34px}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 34px;gap:.4rem;font-size:.78rem;color:var(--muted)}
+.quick{display:flex;gap:.4rem;flex-wrap:wrap;margin:.7rem 0 1rem}
+.quick button{border:1px dashed var(--line);background:var(--bg);border-radius:8px;padding:.3rem .6rem;cursor:pointer;font-size:.85rem}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.doc{background:#fff;border-radius:6px;box-shadow:0 10px 30px -14px rgba(0,0,0,.35);padding:clamp(1.2rem,3vw,2.4rem);position:sticky;top:1rem}
+.doc .dh{display:flex;justify-content:space-between;gap:1rem;border-bottom:3px solid var(--ink);padding-bottom:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.doc .co{font-family:'Newsreader',serif;font-size:1.6rem;line-height:1.1}
+.doc .co small{display:block;font-family:'Hanken Grotesk';font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.doc .num{text-align:right;font-size:.85rem;color:var(--muted)}
+.doc .num b{display:block;font-size:1.1rem;color:var(--ink)}
+.doc .to{margin-bottom:1rem;font-size:.92rem}
+.doc table{width:100%;border-collapse:collapse;font-size:.92rem}
+.doc th{text-align:left;font-weight:500;color:var(--muted);border-bottom:1px solid var(--line);padding:.4rem 0;font-size:.8rem}
+.doc td{padding:.45rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.doc th:not(:first-child),.doc td:not(:first-child){text-align:right;padding-left:.6rem;white-space:nowrap}
+.doc .totals{margin-left:auto;width:min(260px,100%);margin-top:.8rem;font-size:.92rem}
+.doc .totals div{display:flex;justify-content:space-between;padding:.2rem 0}
+.doc .totals .g{font-size:1.25rem;font-weight:700;border-top:2px solid var(--ink);margin-top:.3rem;padding-top:.4rem}
+.doc .terms{margin-top:1.2rem;font-size:.82rem;color:var(--muted)}
+.list{display:grid;gap:.6rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:center}
+.q h3{font-size:1rem;font-weight:500}
+.q p{color:var(--muted);font-size:.85rem}
+.q .val{font-weight:700;white-space:nowrap}
+.q select{width:auto;margin:0;padding:.35rem .5rem;font-size:.9rem;border-radius:999px;border:0;font-weight:500}
+.q select.s0{background:var(--accbg);color:var(--acc)}.q select.s1{background:var(--okbg);color:var(--ok)}.q select.s2{background:var(--nobg);color:var(--no)}
+@media(max-width:600px){.q{grid-template-columns:1fr auto}.q select{grid-column:1/-1;justify-self:start}}
+.sumbar{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
+.sumbar div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.sumbar span{color:var(--muted);font-size:.82rem}
+.sumbar b{display:block;font-size:1.3rem}
+@media(max-width:600px){.sumbar{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);visibility:hidden;background:var(--ink);color:#fff;padding:.7rem 1rem;border-radius:10px;transition:transform .25s;z-index:50}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+@media print{header,.panel,.back,.toast,#tab-list{display:none!important}body{background:#fff}main{padding:0}.editor{display:block}.doc{box-shadow:none;position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Orça<span>Já</span></div>
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button role="tab" aria-selected="true" aria-controls="tab-new" id="t1">Novo orçamento</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-list" id="t2">Enviados</button>
+  </div>
+</header>
+<main>
+  <div id="tab-new" role="tabpanel" aria-labelledby="t1">
+    <div class="editor">
+      <form class="panel" id="f">
+        <h2>Dados do orçamento</h2>
+        <div class="fields">
+          <div class="full"><label for="cli">Cliente</label><input id="cli" value="Fernanda Castro"></div>
+          <div class="full"><label for="ser">Serviço</label><input id="ser" value="Pintura de apartamento de 2 quartos"></div>
+          <div><label for="dsc">Desconto (%)</label><input id="dsc" type="number" min="0" max="50" value="5"></div>
+          <div><label for="val">Validade</label><select id="val"><option value="7">7 dias</option><option value="15" selected>15 dias</option><option value="30">30 dias</option></select></div>
+          <div class="full"><label for="pay">Pagamento</label><select id="pay"><option>50% no início e 50% na entrega</option><option>À vista com Pix</option><option>Em até 3x no cartão</option></select></div>
+        </div>
+        <h2>Itens</h2>
+        <div class="lhead" aria-hidden="true"><span>Descrição</span><span>Qtd.</span><span>Valor unit.</span><span></span></div>
+        <div class="lines" id="lines"></div>
+        <div class="quick" aria-label="Itens rápidos"><button type="button" class="btn-q" data-q="Mão de obra (diária)|1|350">+ Diária</button><button type="button" data-q="Tinta acrílica 18 L|1|420">+ Tinta</button><button type="button" data-q="Massa corrida 25 kg|1|95">+ Massa</button><button type="button" data-q="Novo item|1|0">+ Item em branco</button></div>
+        <div class="acts"><button class="btn pri">Salvar e marcar como enviado</button><button type="button" class="btn sec" id="print">Imprimir ou salvar PDF</button><button type="button" class="btn sec" id="copy">Copiar texto</button></div>
+      </form>
+      <article class="doc" id="doc" aria-label="Prévia do orçamento"></article>
+    </div>
+  </div>
+  <div id="tab-list" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="sumbar" id="sumbar"></div>
+    <div class="list" id="list"></div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const store=(()=>{try{const k='__t';localStorage.setItem(k,k);localStorage.removeItem(k);return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
+  const $=id=>document.getElementById(id);
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  let lines=[['Mão de obra (diária)',4,350],['Tinta acrílica fosca 18 L',3,420],['Massa corrida 25 kg',2,95],['Lixas, fita e lona',1,120]];
+  let quotes=JSON.parse(store.getItem('orca-q')||'null')||[
+    {n:118,c:'Marcos Teixeira',s:'Instalação elétrica de cozinha',t:2380,st:1,d:'02/12'},
+    {n:119,c:'Juliana Prado',s:'Armário planejado de lavanderia',t:4150,st:0,d:'08/12'},
+    {n:120,c:'Sérgio Moura',s:'Troca de piso da sala',t:3260,st:2,d:'10/12'},
+    {n:121,c:'Bianca Rocha',s:'Pintura de fachada',t:5890,st:0,d:'12/12'}];
+  const next=()=>Math.max(...quotes.map(q=>q.n))+1;
+  function drawLines(){
+    $('lines').innerHTML=lines.map(([d,q,v],i)=>`<div class="line"><input aria-label="Descrição do item ${i+1}" data-i="${i}" data-k="0" value="${d.replace(/"/g,'&quot;')}">
+      <input aria-label="Quantidade do item ${i+1}" type="number" min="0" step="1" data-i="${i}" data-k="1" value="${q}"><input aria-label="Valor unitário do item ${i+1}" type="number" min="0" step="0.01" data-i="${i}" data-k="2" value="${v}">
+      <button type="button" data-del="${i}" aria-label="Remover item ${i+1}">✕</button></div>`).join('');
+  }
+  function calc(){const sub=lines.reduce((s,[,q,v])=>s+q*v,0),pct=Math.min(50,Math.max(0,+$('dsc').value||0)),disc=sub*pct/100;return{sub,pct,disc,tot:sub-disc}}
+  function doc(){
+    const c=calc(),v=new Date();v.setDate(v.getDate()+ +$('val').value);
+    $('doc').innerHTML=`<div class="dh"><div class="co">Reforma Firme<small>Pinturas e pequenas reformas · (21) 0000-0000</small></div><div class="num">Orçamento<b>Nº ${next()}</b>${new Date().toLocaleDateString('pt-BR')}</div></div>
+      <div class="to"><b>Para:</b> ${esc($('cli').value)||'Cliente'}<br><b>Serviço:</b> ${esc($('ser').value)||'Serviço'}</div>
+      <table><thead><tr><th>Descrição</th><th>Qtd.</th><th>Unit.</th><th>Total</th></tr></thead><tbody>${lines.filter(l=>l[0].trim()).map(([d,q,u])=>`<tr><td>${esc(d)}</td><td>${q}</td><td>${brl(u)}</td><td>${brl(q*u)}</td></tr>`).join('')}</tbody></table>
+      <div class="totals"><div><span>Subtotal</span><span>${brl(c.sub)}</span></div>${c.pct?`<div><span>Desconto (${c.pct}%)</span><span>− ${brl(c.disc)}</span></div>`:''}<div class="g"><span>Total</span><span>${brl(c.tot)}</span></div></div>
+      <p class="terms">Pagamento: ${esc($('pay').value)}. Orçamento válido até ${v.toLocaleDateString('pt-BR')}. Materiais podem variar conforme o fornecedor.</p>`;
+  }
+  const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  $('lines').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;const l=lines[+t.dataset.i],k=+t.dataset.k;l[k]=k?Math.max(0,+t.value||0):t.value;doc()});
+  $('lines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;lines.splice(+b.dataset.del,1);drawLines();doc()});
+  document.querySelector('.quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const[d,q,v]=b.dataset.q.split('|');lines.push([d,+q,+v]);drawLines();doc();
+    $('lines').lastElementChild.querySelector('input').focus()});
+  ['cli','ser','dsc','val','pay'].forEach(id=>$(id).addEventListener('input',doc));
+  $('print').addEventListener('click',()=>window.print());
+  $('copy').addEventListener('click',()=>{const c=calc();const txt=`Orçamento ${next()} · ${$('ser').value}\n`+lines.map(([d,q,u])=>`${q}x ${d}: ${brl(q*u)}`).join('\n')+`\nTotal: ${brl(c.tot)}`;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Texto copiado.'),()=>toast('Não deu para copiar neste navegador.'))});
+  $('f').addEventListener('submit',e=>{e.preventDefault();if(!lines.length){toast('Adicione pelo menos um item.');return}
+    quotes.unshift({n:next(),c:$('cli').value||'Cliente',s:$('ser').value||'Serviço',t:calc().tot,st:0,d:new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})});
+    store.setItem('orca-q',JSON.stringify(quotes));toast(`Orçamento ${quotes[0].n} salvo como enviado.`);doc();list()});
+  const ST=['Aguardando','Aprovado','Recusado'];
+  function list(){
+    const sum=i=>quotes.filter(q=>q.st===i).reduce((s,q)=>s+q.t,0),cnt=i=>quotes.filter(q=>q.st===i).length;
+    const rate=quotes.filter(q=>q.st>0).length?Math.round(cnt(1)/quotes.filter(q=>q.st>0).length*100):0;
+    $('sumbar').innerHTML=`<div><span>Aguardando resposta</span><b>${brl(sum(0))}</b></div><div><span>Aprovado</span><b>${brl(sum(1))}</b></div><div><span>Taxa de aprovação</span><b>${rate}%</b></div>`;
+    $('list').innerHTML=quotes.map((q,i)=>`<article class="q"><div><h3>Nº ${q.n} · ${esc(q.c)}</h3><p>${esc(q.s)} · enviado em ${q.d}</p></div><span class="val">${brl(q.t)}</span>
+      <select class="s${q.st}" data-i="${i}" aria-label="Situação do orçamento ${q.n}">${ST.map((s,j)=>`<option value="${j}" ${j===q.st?'selected':''}>${s}</option>`).join('')}</select></article>`).join('');
+  }
+  $('list').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;quotes[+s.dataset.i].st=+s.value;store.setItem('orca-q',JSON.stringify(quotes));list()});
+  const tabs=[$('t1'),$('t2')];
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{tabs.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);$(x.getAttribute('aria-controls')).hidden=i!==j})}));
+  let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+  drawLines();doc();list();
+}
+</script>
+</body>
+</html>

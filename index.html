@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eduardo · Portfólio de sites, micro SaaS e páginas de vendas</title>
-<meta name="claude:search" content="Portfólio em português com onze projetos de demonstração para pequenos negócios: três sites institucionais, cinco micro SaaS e três páginas de vendas. A página inicial mostra miniaturas ao vivo de cada projeto, com filtro por categoria. Os projetos funcionam no navegador, como agenda, controle financeiro, CRM em kanban, cardápio de delivery e área de membros.">
+<meta name="claude:search" content="Portfólio em português com 32 projetos de demonstração para pequenos negócios: oito sites institucionais, nove micro SaaS, sete páginas de vendas, quatro lojas virtuais e quatro cardápios digitais com QR code. A página inicial mostra miniaturas ao vivo de cada projeto, com filtro por categoria. Tudo funciona no navegador: agenda, controle de estoque, ordens de serviço, escala de equipe, checkout simulado, pedido pela mesa e conta dividida.">
 <meta name="description" content="Portfólio com sites institucionais, micro SaaS para pequenos negócios e páginas de vendas modernas, todos funcionando no navegador.">
 <meta property="og:title" content="Eduardo · Portfólio">
 <meta property="og:description" content="Sites, micro SaaS e páginas de vendas feitos para pequenos negócios venderem mais.">
@@ -27,11 +27,13 @@
   <section class="intro wrap">
     <h1>Faço sites, sistemas e páginas de vendas para pequenos negócios venderem mais.</h1>
     <div class="intro-side">
-      <p>Aqui estão 12 projetos que funcionam de verdade no navegador. Clique em qualquer um para testar: agende um horário, arraste um lead no funil, monte um pedido ou uma assinatura.</p>
+      <p>Aqui estão 32 projetos que funcionam de verdade no navegador. Clique em qualquer um para testar: agende um horário, arraste um lead no funil, compre numa loja ou faça um pedido pelo QR code da mesa.</p>
       <dl class="counts">
-        <div><dt>Sites institucionais</dt><dd>4</dd></div>
-        <div><dt>Micro SaaS</dt><dd>5</dd></div>
-        <div><dt>Páginas de vendas</dt><dd>3</dd></div>
+        <div><dt>Sites institucionais</dt><dd>8</dd></div>
+        <div><dt>Micro SaaS</dt><dd>9</dd></div>
+        <div><dt>Páginas de vendas</dt><dd>7</dd></div>
+        <div><dt>Lojas virtuais</dt><dd>4</dd></div>
+        <div><dt>Cardápios digitais</dt><dd>4</dd></div>
       </dl>
     </div>
   </section>
@@ -41,6 +43,8 @@
     <button aria-pressed="false" data-f="sites">Sites</button>
     <button aria-pressed="false" data-f="saas">Micro SaaS</button>
     <button aria-pressed="false" data-f="vendas">Páginas de vendas</button>
+    <button aria-pressed="false" data-f="lojas">Lojas virtuais</button>
+    <button aria-pressed="false" data-f="cardapio">Cardápios com QR code</button>
   </div>
 
   <section class="group wrap" id="sites" data-g="sites">
@@ -56,6 +60,16 @@
   <section class="group wrap" id="vendas" data-g="vendas">
     <div class="g-head"><h2>Páginas de vendas</h2><p>Estrutura de conversão completa: promessa, prova, oferta, garantia e chamada para ação.</p></div>
     <div class="list" id="list-vendas"></div>
+  </section>
+
+  <section class="group wrap" id="lojas" data-g="lojas">
+    <div class="g-head"><h2>Lojas virtuais</h2><p>Vitrine com filtros, sacola, cupom, frete por CEP e checkout em etapas. O pagamento é simulado: nada é cobrado.</p></div>
+    <div class="list" id="list-lojas"></div>
+  </section>
+
+  <section class="group wrap" id="cardapio" data-g="cardapio">
+    <div class="g-head"><h2>Cardápios digitais com QR code</h2><p>O cliente aponta a câmera para o QR code da mesa, monta o pedido, acompanha a cozinha e divide a conta. Feitos para o celular.</p></div>
+    <div class="list" id="list-cardapio"></div>
   </section>
 
   <section class="how wrap" aria-labelledby="how-t">

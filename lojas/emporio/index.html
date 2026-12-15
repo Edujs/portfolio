@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empório Serra · Queijos e quitutes de Minas</title>
+<meta name="description" content="Loja virtual de empório: queijos artesanais por peso, doces e cachaças, filtros, caixa térmica, sacola, cupom e checkout de demonstração.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shop.css">
+<style>
+:root{--bg:#FAF3E3;--card:#FFFDF8;--ink:#3A2414;--muted:#7A6450;--line:#EADBC0;--accent:#C2410C;--accent-ink:#fff;--radius:16px;--font-head:'Fraunces',serif;--font-body:'Nunito Sans',sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.005em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0}
+.logo{font-family:var(--font-head);font-weight:800;font-size:1.6rem}
+.logo small{display:block;font-family:var(--font-body);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:1.2rem 0 2.6rem}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.2rem);line-height:1.06}
+.hero p{color:var(--muted);max-width:44ch;margin:1rem 0 1.4rem}
+.board{position:relative;aspect-ratio:5/4;background:#B98552;border-radius:28px;box-shadow:inset 0 0 0 10px #A9743F;overflow:hidden}
+.board i{position:absolute;display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.board{max-width:420px;width:100%;margin:0 auto}}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:2rem}
+.strip div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
+.strip b{display:block;font-family:var(--font-head);font-size:1.15rem}
+@media(max-width:700px){.strip{grid-template-columns:1fr}}
+/* produtos desenhados em CSS */
+.art{--art-bg:var(--b)}
+.art::before,.art::after{content:"";position:absolute}
+.queijo::before{left:16%;right:16%;top:34%;bottom:20%;background:var(--a);clip-path:polygon(0 30%,100% 0,100% 100%,0 100%);border-radius:6px}
+.queijo::after{left:18%;right:18%;top:52%;bottom:22%;background:radial-gradient(circle at 30% 40%,rgba(0,0,0,.12) 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,rgba(0,0,0,.12) 0 7%,transparent 8%),radial-gradient(circle at 50% 30%,rgba(0,0,0,.1) 0 5%,transparent 6%)}
+.redondo::before{left:18%;right:18%;top:34%;bottom:22%;background:var(--a);border-radius:50%/30%;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.redondo::after{left:52%;right:18%;top:34%;bottom:44%;background:var(--c);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.pote::before{left:30%;right:30%;top:34%;bottom:16%;background:var(--a);border-radius:10px 10px 14px 14px}
+.pote::after{left:28%;right:28%;top:26%;height:12%;background:var(--c);border-radius:6px;box-shadow:0 30px 0 -8px #FFFDF8}
+.garrafa::before{left:42%;right:42%;top:12%;bottom:12%;background:var(--a);clip-path:polygon(35% 0,65% 0,65% 24%,100% 38%,100% 100%,0 100%,0 38%,35% 24%)}
+.garrafa::after{left:42%;right:42%;top:54%;height:18%;background:var(--c)}
+.cesta::before{left:16%;right:16%;top:46%;bottom:16%;background:repeating-linear-gradient(45deg,var(--a) 0 6px,var(--c) 6px 12px);border-radius:6px 6px 20px 20px}
+.cesta::after{left:28%;right:28%;top:24%;height:30%;border:6px solid var(--a);border-bottom:0;border-radius:80px 80px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="logo"><small>Desde 1987</small>Empório Serra</span><button type="button" class="cart-btn" data-open-cart>Sacola <b data-cart-count>0</b></button></header>
+  <section class="hero" aria-labelledby="h1">
+    <div><h1 id="h1">Queijo da Canastra cortado na hora e enviado para todo o Brasil</h1><p>Queijos de pequenos produtores, doces de tacho e cachaças da Serra da Canastra. Cortamos no peso que você escolher e enviamos em caixa térmica.</p><a class="sh-btn" href="#loja" style="text-decoration:none;display:inline-block">Ver os queijos</a></div>
+    <div class="board" aria-hidden="true">
+      <i style="left:10%;top:22%;width:42%;height:40%;background:#F2D27A;border-radius:50%/34%;box-shadow:inset 0 -14px 0 #D9B45A"></i>
+      <i style="left:46%;top:44%;width:40%;height:34%;background:#FBEFD0;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)"></i>
+      <i style="left:58%;top:12%;width:22%;height:26%;background:#8B2E16;border-radius:10px"></i>
+      <i style="left:16%;top:70%;width:12%;height:12%;background:#6B8E23;border-radius:50%;box-shadow:22px -6px 0 #6B8E23,44px 2px 0 #556B2F"></i>
+    </div>
+  </section>
+  <div class="strip"><div><b>Cortado na hora</b>Você escolhe o peso e o queijo sai da peça no dia do envio.</div><div><b>Caixa térmica</b>Mantém a temperatura por até 48 horas na viagem.</div><div><b>Cupom CANASTRA</b>10% de desconto na primeira compra.</div></div>
+  <main id="loja">
+    <h2 style="font-size:clamp(1.8rem,3.6vw,2.5rem)">Do empório para a sua mesa</h2>
+    <div class="sh-tools"><div class="sh-cats" id="cats" role="group" aria-label="Categorias"></div>
+      <div class="sh-side"><label for="search" style="position:absolute;left:-9999px">Buscar</label><input id="search" type="search" placeholder="Buscar produto ou produtor">
+      <label for="sort" style="position:absolute;left:-9999px">Ordenar</label><select id="sort"><option value="rel">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select></div></div>
+    <div class="sh-chips" id="chips" role="group" aria-label="Filtros" style="margin-bottom:1rem"></div>
+    <p class="sh-count" id="count" role="status"></p>
+    <div class="sh-grid" id="grid"></div>
+  </main>
+  <footer class="sh-foot">Empório Serra é uma marca fictícia criada para portfólio. A compra é uma demonstração e nada é cobrado.</footer>
+</div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script src="../shop.js"></script>
+<script>
+// preço base é o pedaço de 250 g; a peça inteira sai com desconto
+const w=b=>[{n:'Pedaço de 250 g',d:0},{n:'Meia peça, 500 g',d:+(b).toFixed(2)},{n:'Peça inteira, 1 kg',d:+(b*2.6).toFixed(2)}];
+Shop.init({key:'emporioserra',variantLabel:'Peso',free:250,pickup:'Loja: Rua Tiradentes, 44, São Roque de Minas (MG)',
+  coupons:{CANASTRA:10},couponHint:'CANASTRA',
+  extras:[{id:'term',label:'Caixa térmica com gelo em gel',hint:'R$ 14,90 por pedido. Recomendada para queijos frescos e meia-cura.',price:14.9}],
+  cats:[['queijos','Queijos'],['doces','Doces de tacho'],['bebidas','Cachaças e cafés'],['cestas','Cestas']],
+  chips:[{id:'premiado',label:'Premiados',test:p=>!!p.premio},{id:'presente',label:'Bons para presente',test:p=>!!p.gift},{id:'semlac',label:'Sem lactose',test:p=>!!p.semlac}],
+  products:[
+    {id:'q1',name:'Canastra Meia-cura',sub:'Sítio Boa Vereda · 21 dias de maturação',cat:'queijos',price:38,art:'redondo',c:['#F2D27A','#FBF1DC','#FBEFD0'],variants:w(38),premio:true,badge:'Medalha de ouro',desc:'Casca amarelada e massa macia, sabor levemente ácido. Leite cru de vacas a pasto.',note:'Conservar na geladeira, embrulhado em papel manteiga.'},
+    {id:'q2',name:'Canastra Curado',sub:'Fazenda Capão · 60 dias',cat:'queijos',price:52,art:'queijo',c:['#E8B94F','#FBF1DC'],variants:w(52),premio:true,desc:'Massa firme que esfarela, ótimo para ralar ou comer com doce.'},
+    {id:'q3',name:'Queijo Fresco Serra',sub:'Laticínio Ouro Branco',cat:'queijos',price:22,art:'redondo',c:['#FFF8E7','#FBF1DC','#F5EBD2'],variants:w(22),desc:'Fresco, de massa branca e úmida. Consumir em até 10 dias.'},
+    {id:'q4',name:'Queijo Azul Mineiro',sub:'Queijaria Alto do Rio',cat:'queijos',price:64,old:72,art:'queijo',c:['#EFE6CF','#F3F1EA'],variants:w(64),desc:'Veios azuis e sabor intenso. Combina com mel e nozes.'},
+    {id:'q5',name:'Parmesão Tropical Sem Lactose',sub:'Cooperativa Vale Verde',cat:'queijos',price:44,art:'queijo',c:['#F0CF79','#FBF1DC'],variants:w(44),semlac:true,desc:'Maturado 6 meses, com enzima lactase. Sabor amendoado.'},
+    {id:'d1',name:'Doce de Leite de Tacho',sub:'Pote de vidro 400 g',cat:'doces',price:29,art:'pote',c:['#B36B2C','#FBF1DC','#3A2414'],gift:true,badge:'Mais vendido',desc:'Feito no tacho de cobre por 6 horas. Ponto de colher.'},
+    {id:'d2',name:'Goiabada Cascão',sub:'Bloco de 600 g',cat:'doces',price:24,art:'pote',c:['#8B2E16','#FBF1DC','#3A2414'],semlac:true,desc:'Com pedaços da fruta. Perfeita com o Canastra meia-cura.'},
+    {id:'b1',name:'Cachaça Envelhecida',sub:'Bálsamo · 3 anos · 700 ml',cat:'bebidas',price:89,art:'garrafa',c:['#C98A2E','#FBF1DC','#3A2414'],gift:true,premio:true,semlac:true,desc:'Notas de baunilha e especiarias. Venda para maiores de 18 anos.'},
+    {id:'b2',name:'Café da Canastra',sub:'Torra média · 250 g',cat:'bebidas',price:34,art:'pote',c:['#4A2C1A','#FBF1DC','#C2410C'],semlac:true,variants:['Em grãos','Moído para filtro'],desc:'Café da mesma serra, notas de chocolate e rapadura.'},
+    {id:'c1',name:'Cesta Café da Manhã Mineiro',sub:'Meia-cura, doce de leite, goiabada e café',cat:'cestas',price:149,old:169,art:'cesta',c:['#B98552','#FBF1DC','#D9A76A'],gift:true,badge:'Presente',desc:'Montada numa cesta de taquara com fita e cartão.'}
+  ]});
+</script>
+</body>
+</html>

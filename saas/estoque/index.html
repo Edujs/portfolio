@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prateleira · Controle de estoque</title>
+<meta name="description" content="Micro SaaS de controle de estoque para pequenos comércios: entradas e saídas, alerta de estoque baixo, busca, histórico e lista de compras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F5F2;--card:#fff;--ink:#16191D;--muted:#666D75;--line:#E3E5E0;--green:#0F8F6A;--greenbg:#E2F4EC;--amber:#B86E00;--amberbg:#FFF1DA;--red:#C23B2B;--redbg:#FCE6E3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+button,input,select{font:inherit}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:#16191D;color:#E8EAE6;padding:1.4rem 1rem;display:flex;flex-direction:column;gap:1.4rem}
+.brand{font-weight:700;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+.brand i{width:22px;height:22px;border-radius:6px;background:linear-gradient(var(--green) 0 45%,transparent 45% 55%,#5BD3A8 55%)}
+aside nav a{display:block;color:#A9AFA8;text-decoration:none;padding:.55rem .7rem;border-radius:8px}
+aside nav a.on{background:#2A2F33;color:#fff}
+.store{margin-top:auto;font-size:.85rem;color:#A9AFA8}
+.store b{display:block;color:#fff}
+main{padding:1.6rem clamp(1rem,3vw,2.2rem);min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.head h1{font-size:1.6rem}
+.head p{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:.65rem 1rem;cursor:pointer;font-weight:500}
+.btn.pri{background:var(--green);color:#fff}
+.btn.sec{background:var(--card);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.2rem}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+.kpi b{display:block;font-size:1.5rem;margin-top:.2rem}
+.kpi.warn b{color:var(--red)}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
+.grid2{display:grid;grid-template-columns:1fr 300px;gap:1rem;align-items:start}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tools{display:flex;gap:.6rem;padding:.9rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tools input,.tools select{padding:.55rem .7rem;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:16px}
+.tools input{flex:1 1 200px}
+.chk{display:flex;align-items:center;gap:.4rem;color:var(--muted)}
+.chk input{accent-color:var(--green);width:16px;height:16px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:.82rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);background:#FAFAF8}
+td{padding:.65rem .9rem;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num{font-variant-numeric:tabular-nums}
+.name b{display:block;font-weight:500}
+.name small{color:var(--muted)}
+.badge{display:inline-block;font-size:.78rem;border-radius:6px;padding:.1rem .45rem;font-weight:500}
+.badge.ok{background:var(--greenbg);color:var(--green)}
+.badge.low{background:var(--amberbg);color:var(--amber)}
+.badge.out{background:var(--redbg);color:var(--red)}
+.qty{display:flex;align-items:center;gap:.4rem}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem}
+.qty b{min-width:2.4ch;text-align:center}
+.empty{padding:2rem;text-align:center;color:var(--muted)}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}aside{flex-direction:row;align-items:center;padding:.8rem 1rem;overflow-x:auto}aside nav{display:flex}aside .store{display:none}
+  thead{display:none}table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:.6rem 0}td{border:0;padding:.2rem .9rem}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:.85rem}
+}
+.side h3{font-size:1rem;padding:.9rem;border-bottom:1px solid var(--line)}
+.buy li,.log li{list-style:none;padding:.6rem .9rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:.6rem;font-size:.9rem}
+.buy li span:last-child{color:var(--muted)}
+.log li small{color:var(--muted);white-space:nowrap}
+.log li .in{color:var(--green)}.log li .out{color:var(--red)}
+.side .foot{padding:.8rem .9rem}
+.side + .side{margin-top:1rem}
+dialog{border:0;border-radius:16px;padding:1.4rem;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(22,25,29,.5)}
+dialog h2{font-size:1.3rem;margin-bottom:.8rem}
+dialog form{display:grid;gap:.7rem}
+dialog label{font-size:.85rem;color:var(--muted)}
+dialog input,dialog select{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:9px;font-size:16px;margin-top:.15rem}
+dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+dialog .act{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.4rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);visibility:hidden;background:var(--ink);color:#fff;padding:.7rem 1rem;border-radius:10px;transition:transform .25s;z-index:50}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><i aria-hidden="true"></i>Prateleira</div>
+    <nav aria-label="Menu"><a class="on" href="#">Estoque</a><a href="#">Fornecedores</a><a href="#">Relatórios</a></nav>
+    <div class="store"><b>Mercadinho Bom Preço</b>Plano Loja · 1 usuário</div>
+  </aside>
+  <main>
+    <div class="head">
+      <div><h1>Estoque</h1><p id="sub"></p></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sec" id="reset">Restaurar exemplo</button><button class="btn pri" id="add">Novo produto</button></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="tools">
+          <label for="q" style="position:absolute;left:-9999px">Buscar produto</label>
+          <input id="q" placeholder="Buscar por nome ou código">
+          <label for="cat" style="position:absolute;left:-9999px">Categoria</label>
+          <select id="cat"><option value="">Todas as categorias</option></select>
+          <label class="chk"><input type="checkbox" id="lowOnly">Só estoque baixo</label>
+        </div>
+        <table><thead><tr><th>Produto</th><th>Situação</th><th>Quantidade</th><th>Custo</th><th>Venda</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div>
+        <div class="panel side"><h3>Lista de compras</h3><ul class="buy" id="buy"></ul><div class="foot"><button class="btn sec" id="copy" style="width:100%">Copiar lista</button></div></div>
+        <div class="panel side"><h3>Últimas movimentações</h3><ul class="log" id="log"></ul></div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dh">
+  <h2 id="dh">Novo produto</h2>
+  <form id="pf" method="dialog">
+    <div><label for="pn">Nome</label><input id="pn" required></div>
+    <div class="row"><div><label for="pc">Categoria</label><select id="pc"></select></div><div><label for="pq">Quantidade</label><input id="pq" type="number" min="0" value="10" required></div></div>
+    <div class="row"><div><label for="pm">Estoque mínimo</label><input id="pm" type="number" min="0" value="5" required></div><div><label for="pu">Unidade</label><select id="pu"><option>un</option><option>kg</option><option>cx</option><option>pct</option></select></div></div>
+    <div class="row"><div><label for="pcost">Custo (R$)</label><input id="pcost" type="number" min="0" step="0.01" value="3.50" required></div><div><label for="pprice">Venda (R$)</label><input id="pprice" type="number" min="0" step="0.01" value="5.99" required></div></div>
+    <div class="act"><button type="button" class="btn sec" id="cancel">Cancelar</button><button class="btn pri">Salvar</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const store=(()=>{try{const k='__t';localStorage.setItem(k,k);localStorage.removeItem(k);return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
+  const CATS=['Mercearia','Bebidas','Limpeza','Higiene','Hortifrúti'];
+  const DEMO=[['Arroz tipo 1 5 kg','Mercearia',14,8,'un',21.9,29.9],['Feijão carioca 1 kg','Mercearia',6,10,'un',6.4,8.99],['Café torrado 500 g','Mercearia',0,6,'un',13.5,19.9],
+    ['Óleo de soja 900 ml','Mercearia',22,10,'un',5.9,7.99],['Refrigerante 2 L','Bebidas',30,12,'un',6.2,9.49],['Água mineral 1,5 L','Bebidas',9,24,'un',1.4,2.99],
+    ['Suco de uva 1 L','Bebidas',11,6,'un',7.8,11.9],['Detergente 500 ml','Limpeza',4,12,'un',1.8,2.79],['Água sanitária 2 L','Limpeza',15,8,'un',4.1,6.49],
+    ['Sabonete 85 g','Higiene',40,20,'un',1.2,2.29],['Papel higiênico 12 rolos','Higiene',7,8,'pct',14.9,21.9],['Banana prata','Hortifrúti',18,10,'kg',3.9,6.99],['Tomate','Hortifrúti',3,8,'kg',5.2,8.49]];
+  const fromDemo=()=>DEMO.map((d,i)=>({id:i+1,code:String(7890000+i*37).padStart(7,'0'),n:d[0],c:d[1],q:d[2],min:d[3],u:d[4],cost:d[5],price:d[6]}));
+  let items=JSON.parse(store.getItem('prat-items')||'null')||fromDemo();
+  let log=JSON.parse(store.getItem('prat-log')||'[]');
+  const $=id=>document.getElementById(id);
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const save=()=>{store.setItem('prat-items',JSON.stringify(items));store.setItem('prat-log',JSON.stringify(log.slice(0,30)))};
+  const status=i=>i.q===0?['out','Sem estoque']:i.q<i.min?['low','Estoque baixo']:['ok','Em dia'];
+  CATS.forEach(c=>{$('cat').add(new Option(c,c));$('pc').add(new Option(c,c))});
+  function render(){
+    const q=$('q').value.trim().toLowerCase(),c=$('cat').value,low=$('lowOnly').checked;
+    const list=items.filter(i=>(!q||i.n.toLowerCase().includes(q)||i.code.includes(q))&&(!c||i.c===c)&&(!low||i.q<i.min));
+    $('rows').innerHTML=list.length?list.map(i=>{const[s,t]=status(i);return `<tr>
+      <td class="name" data-l="Produto"><b>${i.n}</b><small>${i.c} · cód. ${i.code}</small></td>
+      <td data-l="Situação"><span class="badge ${s}">${t}</span></td>
+      <td data-l="Quantidade"><div class="qty"><button data-id="${i.id}" data-d="-1" aria-label="Registrar saída de ${i.n}">−</button><b>${i.q}</b><button data-id="${i.id}" data-d="1" aria-label="Registrar entrada de ${i.n}">+</button><small>${i.u} · mín. ${i.min}</small></div></td>
+      <td class="num" data-l="Custo">${brl(i.cost)}</td><td class="num" data-l="Venda">${brl(i.price)} <small style="color:var(--muted)">${Math.round((i.price/i.cost-1)*100)}%</small></td></tr>`}).join('')
+      :`<tr><td colspan="5" class="empty">Nenhum produto encontrado.</td></tr>`;
+    const lowL=items.filter(i=>i.q<i.min),value=items.reduce((s,i)=>s+i.q*i.cost,0);
+    $('kpis').innerHTML=`<div class="kpi"><span>Produtos</span><b>${items.length}</b></div><div class="kpi"><span>Valor em estoque (custo)</span><b>${brl(value)}</b></div>
+      <div class="kpi ${lowL.length?'warn':''}"><span>Abaixo do mínimo</span><b>${lowL.length}</b></div><div class="kpi"><span>Sem estoque</span><b>${items.filter(i=>!i.q).length}</b></div>`;
+    $('sub').textContent=`Atualizado ${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}`;
+    $('buy').innerHTML=lowL.length?lowL.map(i=>`<li><span>${i.n}</span><span>comprar ${Math.max(i.min*2-i.q,1)} ${i.u}</span></li>`).join(''):'<li>Tudo em dia. Nada para comprar.</li>';
+    $('log').innerHTML=log.length?log.slice(0,8).map(l=>`<li><span><b class="${l.d>0?'in':'out'}">${l.d>0?'+':'−'}${Math.abs(l.d)}</b> ${l.n}</span><small>${l.t}</small></li>`).join(''):'<li>Use + e − para registrar entradas e saídas.</li>';
+  }
+  $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const it=items.find(i=>i.id===+b.dataset.id),d=+b.dataset.d;
+    if(it.q+d<0)return;it.q+=d;log.unshift({n:it.n,d,t:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});save();render();
+    const again=document.querySelector(`[data-id="${it.id}"][data-d="${d}"]`);again&&again.focus()});
+  ['q','cat','lowOnly'].forEach(id=>$(id).addEventListener('input',render));
+  $('add').addEventListener('click',()=>{$('pf').reset();$('dlg').showModal();$('pn').focus()});
+  $('cancel').addEventListener('click',()=>$('dlg').close());
+  $('pf').addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements;
+    items.unshift({id:Date.now(),code:String(Math.floor(7890000+Math.random()*99999)),n:f.pn.value.trim(),c:f.pc.value,q:+f.pq.value,min:+f.pm.value,u:f.pu.value,cost:+f.pcost.value,price:+f.pprice.value});
+    save();$('dlg').close();render();toast('Produto cadastrado.')});
+  $('reset').addEventListener('click',()=>{items=fromDemo();log=[];save();render();toast('Estoque de exemplo restaurado.')});
+  $('copy').addEventListener('click',()=>{const txt=items.filter(i=>i.q<i.min).map(i=>`- ${i.n}: ${Math.max(i.min*2-i.q,1)} ${i.u}`).join('\n')||'Nada para comprar.';
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Lista copiada.'),()=>toast('Não deu para copiar neste navegador.'))});
+  let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+  render();
+}
+</script>
+</body>
+</html>

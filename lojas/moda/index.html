@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linho &amp; Lua · Moda em linho e algodão</title>
+<meta name="description" content="Loja virtual de moda: vitrine com filtros, escolha de tamanho, sacola, cupom, frete por CEP e checkout de demonstração.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shop.css">
+<style>
+:root{--bg:#F5F1EB;--card:#FFFDF9;--ink:#2B2622;--muted:#7A6F66;--line:#E4DBCF;--accent:#B9714F;--accent-ink:#fff;--radius:4px;--font-head:'Cormorant Garamond',serif;--font-body:'Karla',sans-serif}
+h1,h2,h3{font-weight:600}
+.ann{background:var(--ink);color:var(--bg);font-size:.85rem;text-align:center;padding:.45rem 1rem;letter-spacing:.04em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--font-head);font-size:1.9rem;font-weight:600;letter-spacing:.02em}
+.top nav{display:flex;gap:1.4rem;font-size:.95rem}
+.top nav a{color:var(--ink);text-decoration:none}
+@media(max-width:700px){.top nav{display:none}}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:440px;margin:1.6rem 0 2.4rem;background:#E9DFD2;border-radius:4px;overflow:hidden}
+.hero .txt{padding:clamp(1.6rem,4vw,3.4rem);display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.hero small{letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(2.5rem,5vw,4.3rem);line-height:1.05}
+.hero p{color:var(--muted);max-width:40ch}
+.hero .pic{position:relative;background:linear-gradient(180deg,#D8C4AE,#C7AB8E)}
+.hero .pic .art{position:absolute;inset:0;aspect-ratio:auto;height:100%;background:transparent}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{min-height:300px}}
+.size-guide{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:.8rem 1rem;margin-bottom:1rem;font-size:.92rem}
+/* peças desenhadas em CSS */
+.art{--art-bg:var(--b)}
+.art::before,.art::after{content:"";position:absolute}
+.vestido::before{left:28%;right:28%;top:12%;bottom:8%;background:var(--a);clip-path:polygon(32% 0,68% 0,72% 12%,66% 30%,100% 100%,0 100%,34% 30%,28% 12%)}
+.vestido::after{left:44%;right:44%;top:12%;height:5%;background:var(--b);border-radius:0 0 50% 50%}
+.camisa::before{left:20%;right:20%;top:16%;bottom:14%;background:var(--a);clip-path:polygon(30% 0,42% 6%,58% 6%,70% 0,100% 14%,92% 38%,80% 32%,80% 100%,20% 100%,20% 32%,8% 38%,0 14%)}
+.camisa::after{left:49.5%;width:1.5%;top:24%;bottom:16%;background:var(--c);opacity:.6}
+.calca::before{left:30%;right:30%;top:12%;bottom:8%;background:var(--a);clip-path:polygon(0 0,100% 0,100% 100%,60% 100%,50% 22%,40% 100%,0 100%)}
+.calca::after{left:30%;right:30%;top:12%;height:6%;background:var(--c)}
+.bolsa::before{left:24%;right:24%;top:38%;bottom:16%;background:var(--a);border-radius:10px 10px 18px 18px}
+.bolsa::after{left:34%;right:34%;top:22%;height:26%;border:7px solid var(--c);border-bottom:0;border-radius:60px 60px 0 0}
+.saia::before{left:26%;right:26%;top:24%;bottom:14%;background:var(--a);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.saia::after{left:36%;right:36%;top:24%;height:6%;background:var(--c)}
+.hero .art.vestido::before{left:30%;right:30%}
+</style>
+</head>
+<body>
+<div class="ann">Frete grátis acima de R$ 299 · Cupom BEMVINDA dá 10% na primeira compra</div>
+<div class="wrap">
+  <header class="top"><span class="logo">Linho &amp; Lua</span>
+    <nav aria-label="Seções"><a href="#loja">Novidades</a><a href="#loja">Vestidos</a><a href="#loja">Acessórios</a></nav>
+    <button type="button" class="cart-btn" data-open-cart>Sacola <b data-cart-count>0</b></button></header>
+  <section class="hero" aria-labelledby="h1">
+    <div class="txt"><small>Coleção Verão Seco</small><h1 id="h1">Linho leve para os dias de calor</h1><p>Peças em linho e algodão cru, costuradas em pequenas tiragens em Minas Gerais.</p><p><a class="sh-btn" href="#loja" style="text-decoration:none;display:inline-block">Ver a coleção</a></p></div>
+    <div class="pic" aria-hidden="true"><div class="art vestido" style="--a:#F3EEE6;--b:transparent;--c:#B9714F"></div></div>
+  </section>
+  <main id="loja">
+    <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Toda a coleção</h2>
+    <div class="sh-tools"><div class="sh-cats" id="cats" role="group" aria-label="Categorias"></div>
+      <div class="sh-side"><label class="sr" for="search" style="position:absolute;left:-9999px">Buscar</label><input id="search" type="search" placeholder="Buscar peça">
+      <label for="sort" style="position:absolute;left:-9999px">Ordenar</label><select id="sort"><option value="rel">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select></div></div>
+    <div class="sh-chips" id="chips" role="group" aria-label="Filtros rápidos" style="margin-bottom:1rem"></div>
+    <details class="size-guide"><summary style="cursor:pointer;font-weight:700">Guia de medidas</summary><p style="margin-top:.5rem">PP veste 34 a 36, P veste 38, M veste 40 a 42, G veste 44 e GG veste 46. Em dúvida entre dois, escolha o maior: o linho não estica.</p></details>
+    <p class="sh-count" id="count" role="status"></p>
+    <div class="sh-grid" id="grid"></div>
+  </main>
+  <footer class="sh-foot">Linho &amp; Lua é uma marca fictícia criada para portfólio. A compra é uma demonstração e nada é cobrado.</footer>
+</div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script src="../shop.js"></script>
+<script>
+const T=['PP','P','M','G','GG'];
+Shop.init({key:'linholua',variantLabel:'Tamanho',free:299,pickup:'Rua dos Inconfidentes, 210, Savassi, Belo Horizonte',
+  coupons:{BEMVINDA:10},couponHint:'BEMVINDA',
+  cats:[['vestidos','Vestidos'],['blusas','Camisas'],['baixo','Calças e saias'],['acess','Acessórios']],
+  chips:[{id:'promo',label:'Em promoção',test:p=>!!p.old},{id:'linho',label:'100% linho',test:p=>/linho/i.test(p.sub)}],
+  products:[
+    {id:'v1',name:'Vestido Areia',sub:'100% linho',cat:'vestidos',price:389,art:'vestido',c:['#D9C7AF','#EFE6DA','#B9714F'],variants:T,out:['GG'],badge:'Mais vendido',desc:'Vestido midi com alças largas e bolsos laterais. Linho lavado, macio desde o primeiro uso.',note:'A modelo veste M e tem 1,68 m.'},
+    {id:'v2',name:'Vestido Terracota',sub:'Linho e viscose',cat:'vestidos',price:349,old:429,art:'vestido',c:['#B9714F','#F1E4D6'],variants:T,desc:'Corte evasê com decote em V e faixa para amarrar na cintura.'},
+    {id:'v3',name:'Chemise Oliva',sub:'100% linho',cat:'vestidos',price:419,art:'camisa',c:['#7D7F5A','#EAE6D9','#F5F1EB'],variants:T,out:['PP'],desc:'Chemise longa com botões de coco. Usa fechada como vestido ou aberta como sobreposição.'},
+    {id:'b1',name:'Camisa Neblina',sub:'100% linho',cat:'blusas',price:249,art:'camisa',c:['#F2EEE7','#C9D3D6','#9AA3A6'],variants:T,desc:'Camisa ampla de mangas longas, para usar por dentro ou por fora.'},
+    {id:'b2',name:'Camisa Listrada Mar',sub:'Algodão cru',cat:'blusas',price:199,old:239,art:'camisa',c:['#3F5C7A','#E6EAEE','#F5F1EB'],variants:T,desc:'Algodão fresco com listras finas em azul. Gola padre.'},
+    {id:'c1',name:'Calça Pantalona Cru',sub:'100% linho',cat:'baixo',price:299,art:'calca',c:['#E8DCC8','#CBB89F','#B9714F'],variants:T,desc:'Cintura alta com elástico atrás e pernas bem largas.'},
+    {id:'c2',name:'Saia Midi Canela',sub:'Linho e viscose',cat:'baixo',price:229,art:'saia',c:['#A0613F','#EFE3D4','#7A4129'],variants:T,out:['P'],desc:'Saia evasê com zíper invisível lateral.'},
+    {id:'c3',name:'Bermuda Alfaiataria',sub:'Algodão cru',cat:'baixo',price:179,old:219,art:'calca',c:['#5A5148','#E7E0D6','#2B2622'],variants:T,desc:'Bermuda de cintura alta com pregas frontais.'},
+    {id:'a1',name:'Bolsa de Palha Lua',sub:'Palha de buriti',cat:'acess',price:159,art:'bolsa',c:['#D4B47A','#F1E9DB','#8A6A3A'],badge:'Feito à mão',desc:'Trançada por artesãs do Jalapão. Alça de couro e forro de algodão.'},
+    {id:'a2',name:'Bolsa Tote Linho',sub:'100% linho',cat:'acess',price:119,art:'bolsa',c:['#E9E1D3','#C4B39C','#2B2622'],desc:'Grande, com bolso interno e alças compridas para o ombro.'}
+  ]});
+</script>
+</body>
+</html>

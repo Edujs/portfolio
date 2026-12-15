@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patas & Cia · Banho e tosa em Recife</title>
+<meta name="description" content="Site de pet shop com calculadora de banho e tosa por porte e pelagem, adicionais, agendamento com busca e entrega e dúvidas frequentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6EC;--card:#fff;--ink:#2B2118;--muted:#6E6258;--orange:#FF8A3D;--teal:#1E7A78;--mint:#D8F0EA;--line:#F0E2D2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+button,input,select{font:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.logo{font-family:'Fredoka';font-weight:600;font-size:1.5rem;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--orange)}
+.top a.cta{background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:.6rem 1.1rem;border-radius:999px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:2.5rem 0 3.5rem}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem)}
+.hero h1 span{color:var(--orange)}
+.hero p{color:var(--muted);font-size:1.12rem;margin:1rem 0 1.6rem;max-width:44ch}
+.pill{display:inline-flex;gap:.5rem;flex-wrap:wrap}
+.pill span{background:var(--mint);color:var(--teal);border-radius:999px;padding:.35rem .9rem;font-weight:700;font-size:.9rem}
+.dog{position:relative;aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
+.dog .bg{position:absolute;inset:6%;border-radius:50%;background:var(--orange)}
+.dog .head{position:absolute;left:24%;top:22%;width:52%;height:52%;background:#F4D3A8;border-radius:46% 46% 50% 50%}
+.dog .ear{position:absolute;top:18%;width:20%;height:34%;background:#8A5A3B;border-radius:50% 50% 40% 40%}
+.dog .ear.l{left:17%;transform:rotate(18deg)}.dog .ear.r{right:17%;transform:rotate(-18deg)}
+.dog .eye{position:absolute;top:40%;width:7%;height:7%;background:var(--ink);border-radius:50%}
+.dog .eye.l{left:37%}.dog .eye.r{right:37%}
+.dog .nose{position:absolute;left:44%;top:54%;width:12%;height:8%;background:var(--ink);border-radius:50% 50% 60% 60%}
+.dog .bubble{position:absolute;right:0;top:8%;background:#fff;border-radius:18px;padding:.5rem .9rem;font-weight:700;box-shadow:0 8px 20px -10px rgba(0,0,0,.3)}
+.dog .foam{position:absolute;border-radius:50%;background:#fff;opacity:.9}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.dog{max-width:300px}}
+section{padding:3.5rem 0}
+.sec h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:.6rem}
+.sec>p{color:var(--muted);max-width:52ch;margin-bottom:1.8rem}
+.calc{display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:start}
+.box{background:var(--card);border-radius:24px;padding:1.5rem;border:1px solid var(--line)}
+.box h3{font-size:1.2rem;margin-bottom:.7rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.4rem}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:.8rem .5rem;cursor:pointer;text-align:center}
+.opts button b{display:block;font-family:'Fredoka';font-size:1.1rem}
+.opts button small{color:var(--muted)}
+.opts button[aria-pressed=true]{border-color:var(--teal);background:var(--mint)}
+.extras{display:grid;gap:.5rem}
+.extras label{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.7rem .9rem;border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.extras label:has(input:checked){border-color:var(--teal);background:var(--mint)}
+.extras input{accent-color:var(--teal);width:18px;height:18px;margin-right:.5rem}
+.sum{position:sticky;top:1rem}
+.sum dl{display:grid;gap:.4rem;margin:.8rem 0}
+.sum dl div{display:flex;justify-content:space-between;gap:1rem;color:var(--muted)}
+.sum .total{display:flex;justify-content:space-between;border-top:2px dashed var(--line);padding-top:.8rem;font-family:'Fredoka';font-size:1.6rem}
+.sum label{display:block;font-size:.85rem;color:var(--muted);margin-top:.8rem}
+.sum input,.sum select{width:100%;padding:.7rem;border:2px solid var(--line);border-radius:12px;font-size:16px;margin-top:.2rem;background:#fff}
+.sum button{width:100%;margin-top:1rem;background:var(--orange);color:#fff;border:0;border-radius:14px;padding:.9rem;font-weight:700;cursor:pointer;font-size:1rem}
+.sum .msg{margin-top:.8rem;color:var(--teal);font-weight:700;min-height:1.4em}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:480px){.opts{grid-template-columns:1fr 1fr 1fr}.opts button small{display:none}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.cards article{background:var(--card);border-radius:20px;padding:1.3rem;border:1px solid var(--line)}
+.cards .ic{width:46px;height:46px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:1.4rem;margin-bottom:.6rem}
+.cards p{color:var(--muted);font-size:.95rem}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+details{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:1rem 1.2rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin-top:.5rem}
+footer{color:var(--muted);font-size:.9rem;padding:2rem 0 4.5rem;border-top:1px solid var(--line)}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="#">Patas<span>&</span>Cia</a><a class="cta" href="#orcamento">Agendar banho</a></header>
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Banho e tosa com <span>calma</span>, do jeito que o seu pet gosta</h1>
+      <p>Sem gaiola, com secador silencioso e fotos durante o atendimento. Buscamos e entregamos em casa no bairro.</p>
+      <div class="pill"><span>Busca e entrega</span><span>Fotos no WhatsApp</span><span>Produtos hipoalergênicos</span></div>
+    </div>
+    <div class="dog" aria-hidden="true"><div class="bg"></div><div class="ear l"></div><div class="ear r"></div><div class="head"></div><div class="eye l"></div><div class="eye r"></div><div class="nose"></div>
+      <div class="foam" style="left:20%;top:16%;width:16%;height:16%"></div><div class="foam" style="left:32%;top:10%;width:12%;height:12%"></div><div class="foam" style="right:22%;top:14%;width:10%;height:10%"></div>
+      <div class="bubble">Cheirosinho!</div></div>
+  </section>
+</div>
+<main class="wrap">
+  <section class="sec" id="orcamento" aria-labelledby="oh">
+    <h2 id="oh">Monte o atendimento e veja o preço</h2>
+    <p>O valor muda com o porte e a pelagem. Escolha, adicione o que quiser e agende na hora.</p>
+    <div class="calc">
+      <div class="box">
+        <h3>Porte</h3><div class="opts" role="group" aria-label="Porte" id="size"></div>
+        <h3>Pelagem</h3><div class="opts" role="group" aria-label="Pelagem" id="coat"></div>
+        <h3>Serviço</h3><div class="opts" role="group" aria-label="Serviço" id="svc"></div>
+        <h3>Adicionais</h3><div class="extras" id="extras"></div>
+      </div>
+      <form class="box sum" id="bf" aria-labelledby="rh">
+        <h3 id="rh">Resumo</h3>
+        <dl id="lines"></dl>
+        <div class="total"><span>Total</span><span id="total"></span></div>
+        <label for="pet">Nome do pet</label><input id="pet" required placeholder="Ex.: Paçoca">
+        <label for="day">Dia</label><select id="day"></select>
+        <label for="hr">Horário</label><select id="hr"><option>08:00</option><option>10:00</option><option>13:30</option><option>15:30</option></select>
+        <button>Agendar</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="ch">
+    <h2 id="ch">Por que os tutores voltam</h2>
+    <div class="cards">
+      <article><div class="ic" aria-hidden="true">📷</div><h3>Você acompanha tudo</h3><p>Mandamos fotos do começo ao fim e avisamos 15 minutos antes de entregar.</p></article>
+      <article><div class="ic" aria-hidden="true">🫧</div><h3>Produtos suaves</h3><p>Shampoo sem perfume forte e hidratação para pele sensível sem custo extra.</p></article>
+      <article><div class="ic" aria-hidden="true">🐾</div><h3>Sem pressa</h3><p>Atendemos um pet de cada vez por profissional. Nada de animal esperando em gaiola.</p></article>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="fh">
+    <h2 id="fh">Dúvidas frequentes</h2>
+    <details><summary>Atendem gatos?</summary><p>Sim, às terças e quintas, em sala separada e sem cães no mesmo horário.</p></details>
+    <details><summary>Até onde vai a busca e entrega?</summary><p>Até 4 km da loja, sem custo. Acima disso cobramos R$ 2 por km.</p></details>
+    <details><summary>Meu cachorro é bravo, vocês atendem?</summary><p>Atendemos com focinheira e um profissional a mais. Conte no agendamento para separarmos o horário.</p></details>
+  </section>
+  <footer>Patas & Cia é uma marca fictícia criada para portfólio. Preços são exemplos.</footer>
+</main>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const SIZE=[['P','até 10 kg',0],['M','10 a 25 kg',1],['G','acima de 25 kg',2]];
+  const COAT=[['Curta','lisa',0],['Média','ondulada',1],['Longa','ou dupla',2]];
+  const SVC=[['Banho','com secagem',0],['Banho e tosa','higiênica',1],['Tosa completa','na tesoura',2]];
+  const BASE=[[45,55,65],[60,75,90],[80,100,125]]; // [porte][pelagem]
+  const SVCADD=[0,25,55];
+  const EXTRAS=[['Hidratação de pelos',20],['Corte de unhas',12],['Escovação de dentes',15],['Busca e entrega',0]];
+  const st={s:0,c:0,v:0};
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  function group(id,list,key){$(id).innerHTML=list.map(([a,b],i)=>`<button type="button" aria-pressed="${i===st[key]}" data-i="${i}"><b>${a}</b><small>${b}</small></button>`).join('');
+    $(id).addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;st[key]=+b.dataset.i;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()})}
+  group('size',SIZE,'s');group('coat',COAT,'c');group('svc',SVC,'v');
+  $('extras').innerHTML=EXTRAS.map(([n,p],i)=>`<label><span><input type="checkbox" data-x="${i}">${n}</span><b>${p?'+ '+brl(p):'Grátis'}</b></label>`).join('');
+  $('extras').addEventListener('change',calc);
+  function calc(){
+    const base=BASE[st.s][st.c],svc=SVCADD[st.v];
+    const ex=[...$('extras').querySelectorAll('input:checked')].map(i=>EXTRAS[+i.dataset.x]);
+    const lines=[[`${SVC[st.v][0]} · porte ${SIZE[st.s][0]}, pelagem ${COAT[st.c][0].toLowerCase()}`,base+svc],...ex];
+    $('lines').innerHTML=lines.map(([n,p])=>`<div><dt>${n}</dt><dd>${p?brl(p):'Grátis'}</dd></div>`).join('');
+    $('total').textContent=brl(lines.reduce((s,[,p])=>s+p,0));
+  }
+  const now=new Date();for(let i=1;$('day').options.length<6;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(d.getDay()===0)continue;$('day').add(new Option(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'})))}
+  $('bf').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent=`Agendado! ${$('pet').value} tem horário ${$('day').value}, às ${$('hr').value}. Total de ${$('total').textContent}.`;$('pet').value=''});
+  calc();
+}
+</script>
+</body>
+</html>

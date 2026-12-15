@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentoria Rota 90 · Aplicação para a turma</title>
+<meta name="description" content="Página de vendas de mentoria em grupo: cronograma de 12 semanas, resultados, vagas limitadas e formulário de aplicação em etapas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EA;--ink:#14213D;--muted:#5B6479;--blue:#2B59C3;--sun:#F6B42C;--card:#FFFFFF;--line:#DDD8CC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+button,input,select,textarea{font:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+.logo{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.3rem}
+.logo span{color:var(--blue)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:.85rem 1.3rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:2.5rem 0 4rem}
+.pill{display:inline-block;background:#E3EAFB;color:var(--blue);font-weight:600;border-radius:999px;padding:.25rem .8rem;font-size:.85rem}
+.hero h1{font-size:clamp(2.4rem,5vw,4.2rem);margin:.8rem 0 1rem}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:52ch;margin-bottom:1.5rem}
+.seats{background:var(--ink);color:#fff;border-radius:26px;padding:1.6rem}
+.seats .n{font-family:'Bricolage Grotesque';font-size:clamp(3rem,7vw,4.6rem);line-height:1;color:var(--sun)}
+.meter{height:10px;background:rgba(255,255,255,.15);border-radius:99px;margin:1rem 0 .6rem;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sun);width:65%}
+.seats ul{list-style:none;margin-top:1rem;display:grid;gap:.4rem;font-size:.95rem}
+.seats li::before{content:"→ ";color:var(--sun)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+section{padding:4rem 0}
+.sec h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.4rem}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem;text-align:left;cursor:pointer;color:var(--ink)}
+.wk[aria-expanded=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.wk small{opacity:.7;font-weight:600}
+.wk h3{font-size:1.15rem;margin:.2rem 0}
+.wkd{margin-top:1rem;background:var(--card);border-radius:18px;padding:1.3rem;border-left:6px solid var(--blue)}
+.wkd ul{margin:.5rem 0 0 1.2rem}
+@media(max-width:760px){.weeks{grid-template-columns:repeat(2,1fr)}}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.res div{background:var(--card);border-radius:20px;padding:1.3rem;border:1px solid var(--line)}
+.res b{font-family:'Bricolage Grotesque';font-size:2.4rem;display:block;line-height:1.05;color:var(--blue)}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fit div{border-radius:20px;padding:1.4rem}
+.fit .yes{background:#E4F2E1}.fit .no{background:#F7E3DC}
+.fit ul{margin:.6rem 0 0 1.1rem}
+@media(max-width:760px){.fit{grid-template-columns:1fr}}
+.apply{background:var(--ink);color:#fff;border-radius:30px;padding:clamp(1.4rem,4vw,2.6rem)}
+.apply h2{color:#fff}
+.steps{display:flex;gap:.4rem;margin:1rem 0 1.4rem}
+.steps i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.18)}
+.steps i.on{background:var(--sun)}
+.stepname{color:#C9D3EA;font-size:.9rem;margin-bottom:.4rem}
+fieldset{border:0;display:grid;gap:1rem}
+legend{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.4rem;margin-bottom:.6rem}
+.field label{display:block;font-size:.9rem;margin-bottom:.3rem;color:#DCE3F2}
+.field input,.field select,.field textarea{width:100%;padding:.75rem .85rem;border-radius:12px;border:2px solid transparent;background:#fff;color:var(--ink);font-size:16px}
+.field textarea{min-height:100px;resize:vertical}
+.field [aria-invalid=true]{border-color:#FF7A59}
+.err{color:#FFB3A0;font-size:.85rem;min-height:1.2em}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.opts label{display:flex;gap:.6rem;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:.7rem .8rem;cursor:pointer;color:#fff;margin:0}
+.opts input{width:auto;accent-color:var(--sun)}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.nav{display:flex;gap:.6rem;justify-content:space-between;margin-top:1.4rem;flex-wrap:wrap}
+.nav .btn.ghost{color:#fff;border-color:#fff}
+.done{text-align:center;padding:1.5rem 0}
+.done h3{font-size:1.8rem;color:var(--sun);margin-bottom:.6rem}
+footer{color:var(--muted);font-size:.88rem;padding:2rem 0 4.5rem}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--blue);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="logo">Rota <span>90</span></span><a class="btn sun" href="#aplicar">Aplicar</a></header>
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <span class="pill">Mentoria em grupo · turma de março</span>
+      <h1 id="h1">Tire seu negócio de serviços do <em>boca a boca</em> em 12 semanas</h1>
+      <p>Para quem presta serviço e quer clientes novos todo mês: posicionamento, oferta, Instagram e vendas, com encontros semanais ao vivo e acompanhamento em grupo pequeno.</p>
+      <a class="btn" href="#aplicar">Quero aplicar</a> <a class="btn ghost" href="#cronograma">Ver o cronograma</a>
+    </div>
+    <aside class="seats" aria-label="Vagas da turma">
+      <span class="n">7</span> vagas restantes de 20
+      <div class="meter" aria-hidden="true"><i></i></div>
+      <small style="color:#C9D3EA">Aplicações abertas até 28 de fevereiro</small>
+      <ul><li>12 encontros ao vivo às quintas, 19h</li><li>Grupo de no máximo 20 pessoas</li><li>Revisão individual da sua oferta</li><li>Gravações por 1 ano</li></ul>
+    </aside>
+  </section>
+</div>
+<main class="wrap">
+  <section class="sec" id="cronograma" aria-labelledby="ch">
+    <h2 id="ch">O que acontece em cada fase</h2>
+    <div class="weeks" id="weeks"></div>
+    <div class="wkd" id="wkd" aria-live="polite"></div>
+  </section>
+  <section class="sec" aria-labelledby="rh">
+    <h2 id="rh">Turmas anteriores</h2>
+    <div class="res"><div><b>2,3x</b>a média de clientes novos por mês no fim da mentoria</div><div><b>86%</b>subiram o preço do serviço principal</div><div><b>4 turmas</b>e 74 pessoas que já passaram pela Rota 90</div></div>
+  </section>
+  <section class="sec" aria-labelledby="fh">
+    <h2 id="fh">É para você?</h2>
+    <div class="fit"><div class="yes"><h3>Sim, se você</h3><ul><li>já presta serviço e tem clientes</li><li>consegue reservar 3 horas por semana</li><li>quer vender sem depender de indicação</li></ul></div>
+    <div class="no"><h3>Ainda não, se você</h3><ul><li>está começando do zero, sem serviço definido</li><li>procura fórmula pronta sem colocar em prática</li><li>vende produto físico em grande volume</li></ul></div></div>
+  </section>
+  <section class="sec" id="aplicar" aria-labelledby="ah">
+    <div class="apply">
+      <h2 id="ah">Aplicação para a turma</h2>
+      <p style="color:#C9D3EA">Leva 2 minutos. A gente responde em até 3 dias úteis.</p>
+      <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="stepname" id="stepname" role="status"></p>
+      <form id="form" novalidate>
+        <fieldset data-s="0">
+          <legend>Sobre você</legend>
+          <div class="field"><label for="nome">Nome</label><input id="nome" autocomplete="name"><p class="err" id="e-nome"></p></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"><p class="err" id="e-email"></p></div>
+          <div class="field"><label for="whats">WhatsApp</label><input id="whats" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"><p class="err" id="e-whats"></p></div>
+        </fieldset>
+        <fieldset data-s="1" hidden>
+          <legend>Seu negócio</legend>
+          <div class="field"><label for="area">Área</label><select id="area"><option value="">Escolha</option><option>Saúde e bem-estar</option><option>Beleza e estética</option><option>Arquitetura e reforma</option><option>Consultoria e serviços B2B</option><option>Educação e aulas</option><option>Outra</option></select><p class="err" id="e-area"></p></div>
+          <div class="field"><span style="display:block;font-size:.9rem;margin-bottom:.3rem;color:#DCE3F2" id="fat-l">Faturamento mensal hoje</span>
+            <div class="opts" role="radiogroup" aria-labelledby="fat-l"><label><input type="radio" name="fat" value="ate5"> Até R$ 5 mil</label><label><input type="radio" name="fat" value="5a15"> R$ 5 a 15 mil</label><label><input type="radio" name="fat" value="15a40"> R$ 15 a 40 mil</label><label><input type="radio" name="fat" value="40+"> Mais de R$ 40 mil</label></div><p class="err" id="e-fat"></p></div>
+        </fieldset>
+        <fieldset data-s="2" hidden>
+          <legend>Seu objetivo</legend>
+          <div class="field"><label for="obj">O que precisa mudar nos próximos 3 meses?</label><textarea id="obj" maxlength="500"></textarea><p class="err" id="e-obj"></p></div>
+          <div class="field"><span style="display:block;font-size:.9rem;margin-bottom:.3rem;color:#DCE3F2" id="hr-l">Consegue reservar 3 horas por semana?</span>
+            <div class="opts" role="radiogroup" aria-labelledby="hr-l"><label><input type="radio" name="hr" value="sim"> Sim</label><label><input type="radio" name="hr" value="talvez"> Talvez</label></div><p class="err" id="e-hr"></p></div>
+        </fieldset>
+        <div class="nav" id="nav"><button type="button" class="btn ghost" id="prev">Voltar</button><button type="submit" class="btn sun" id="next">Continuar</button></div>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1"></div>
+    </div>
+  </section>
+  <footer>Rota 90 é uma mentoria fictícia criada para portfólio. Nenhum dado enviado aqui sai do seu navegador.</footer>
+</main>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const W=[['Semanas 1 a 3','Posicionamento',['Escolher o cliente que mais lucra para você','Escrever a promessa do seu serviço em uma frase','Estudar 3 concorrentes e achar seu espaço']],
+    ['Semanas 4 a 6','Oferta',['Montar pacotes com 3 níveis de preço','Definir garantia e prazo de entrega','Revisão individual da oferta com a mentora']],
+    ['Semanas 7 a 9','Atração',['Calendário de conteúdo de 30 dias','Perfil do Instagram que explica o que você faz','Roteiro de 5 posts que geram conversa']],
+    ['Semanas 10 a 12','Vendas',['Roteiro de conversa no WhatsApp','Como responder às 6 objeções mais comuns','Plano dos próximos 90 dias']]];
+  let open=0;
+  function weeks(){$('weeks').innerHTML=W.map((w,i)=>`<button class="wk" aria-expanded="${i===open}" aria-controls="wkd" data-i="${i}"><small>${w[0]}</small><h3>${w[1]}</h3></button>`).join('');
+    const w=W[open];$('wkd').innerHTML=`<h3>${w[1]} · ${w[0].toLowerCase()}</h3><ul>${w[2].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+  $('weeks').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){open=+b.dataset.i;weeks();$('weeks').children[open].focus()}});
+  weeks();
+  const NAMES=['Etapa 1 de 3: sobre você','Etapa 2 de 3: seu negócio','Etapa 3 de 3: seu objetivo'];
+  let s=0;const sets=[...document.querySelectorAll('fieldset')];
+  function show(){sets.forEach((f,i)=>f.hidden=i!==s);document.querySelectorAll('.steps i').forEach((x,i)=>x.classList.toggle('on',i<=s));
+    $('stepname').textContent=NAMES[s];$('prev').hidden=s===0;$('next').textContent=s===2?'Enviar aplicação':'Continuar'}
+  function err(id,m){$('e-'+id).textContent=m;const el=$(id);if(el)el.setAttribute('aria-invalid',!!m);return !m}
+  $('whats').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);if(v.length>6)v=`(${v.slice(0,2)}) ${v.slice(2,v.length-4)}-${v.slice(-4)}`;else if(v.length>2)v=`(${v.slice(0,2)}) ${v.slice(2)}`;e.target.value=v});
+  function valid(){let ok=true;
+    if(s===0){ok=err('nome',$('nome').value.trim().length<3?'Escreva seu nome.':'')&ok;
+      ok=err('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())?'':'Confira o e-mail.')&ok;
+      const d=$('whats').value.replace(/\D/g,'');ok=err('whats',d.length<10?'Digite o WhatsApp com DDD.':'')&ok}
+    if(s===1){ok=err('area',$('area').value?'':'Escolha uma área.')&ok;
+      const f=document.querySelector('[name=fat]:checked');$('e-fat').textContent=f?'':'Escolha uma faixa.';ok=!!f&ok}
+    if(s===2){ok=err('obj',$('obj').value.trim().length<15?'Conte um pouco mais, em pelo menos uma frase.':'')&ok;
+      const h=document.querySelector('[name=hr]:checked');$('e-hr').textContent=h?'':'Escolha uma opção.';ok=!!h&ok}
+    if(!ok){const bad=sets[s].querySelector('[aria-invalid=true]');if(bad)bad.focus()}
+    return !!ok}
+  $('form').addEventListener('submit',e=>{e.preventDefault();if(!valid())return;
+    if(s<2){s++;show();sets[s].querySelector('input,select,textarea').focus();return}
+    const fat=document.querySelector('[name=fat]:checked').value,hr=document.querySelector('[name=hr]:checked').value;
+    const name=$('nome').value.trim().split(' ')[0];
+    const fitOk=hr==='sim'&&fat!=='ate5';
+    $('form').hidden=true;document.querySelector('.steps').hidden=true;$('stepname').textContent='';
+    $('done').hidden=false;
+    $('done').innerHTML=fitOk?`<h3>Aplicação recebida, ${name}!</h3><p>Seu perfil combina com a turma. A gente chama você no WhatsApp em até 3 dias úteis para uma conversa de 15 minutos.</p>`
+      :`<h3>Obrigado, ${name}!</h3><p>Vamos ler sua aplicação com atenção. Se a turma de março não for o melhor momento, mandamos por e-mail um conteúdo gratuito para você começar.</p>`;
+    $('done').focus()});
+  $('prev').addEventListener('click',()=>{if(s>0){s--;show()}});
+  show();
+}
+</script>
+</body>
+</html>

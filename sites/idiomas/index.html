@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponte Idiomas · Inglês e espanhol em Porto Alegre</title>
+<meta name="description" content="Site de escola de idiomas com teste de nível interativo, turmas por nível e horário e pré-matrícula.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12235B;--ink:#151B30;--muted:#5B6280;--yellow:#FFC93C;--blush:#FCE8E3;--paper:#FBFAF7;--line:#E4E2DA;--green:#1F8A5B;--red:#C2412D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Lexend',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+button,input,select{font:inherit}
+header.hero{background:var(--navy);color:#fff;padding-bottom:4rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+.logo{font-weight:700;font-size:1.3rem;color:#fff;text-decoration:none;display:flex;gap:.5rem;align-items:center}
+.logo i{width:30px;height:16px;border:4px solid var(--yellow);border-bottom:0;border-radius:30px 30px 0 0;display:inline-block}
+.top a.cta{color:var(--navy);background:var(--yellow);font-weight:500;text-decoration:none;padding:.55rem 1rem;border-radius:10px}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding-top:2rem}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.2rem)}
+.hero h1 mark{background:var(--yellow);color:var(--navy);padding:0 .15em;border-radius:6px}
+.hero p{color:#C8D0EE;margin:1.1rem 0 1.6rem;max-width:44ch;font-size:1.08rem}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:700;padding:.95rem 1.4rem;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.chat{display:grid;gap:.8rem}
+.chat p{margin:0;max-width:80%;padding:.8rem 1rem;border-radius:18px;font-size:1rem;color:var(--ink)}
+.chat .a{background:#fff;border-bottom-left-radius:4px}
+.chat .b{background:var(--yellow);justify-self:end;border-bottom-right-radius:4px}
+.chat .c{background:var(--blush);border-bottom-left-radius:4px}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}
+section{padding:4rem 0}
+.sec h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.5rem}
+.sec .lead{color:var(--muted);max-width:52ch;margin-bottom:1.8rem}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(1.2rem,3vw,2.2rem);max-width:760px}
+.qbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:1.2rem}
+.qbar i{display:block;height:100%;background:var(--navy);transition:width .3s}
+.qcount{color:var(--muted);font-size:.9rem}
+.quiz h3{font-size:1.4rem;margin:.4rem 0 1.1rem;font-weight:500}
+.answers{display:grid;gap:.6rem}
+.answers button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:.85rem 1rem;cursor:pointer}
+.answers button:hover{border-color:var(--navy)}
+.answers button.ok{border-color:var(--green);background:#E5F4EC}
+.answers button.no{border-color:var(--red);background:#FBE9E5}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;gap:1rem;flex-wrap:wrap}
+.qfoot .fb{font-weight:500}
+.qfoot button{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:.75rem 1.2rem;cursor:pointer}
+.qfoot button[disabled]{opacity:.4;cursor:default}
+.result{text-align:center;padding:1rem 0}
+.result .lvl{display:inline-block;font-size:3rem;font-weight:700;background:var(--yellow);color:var(--navy);border-radius:20px;padding:.2rem 1.2rem;margin:.6rem 0}
+.result p{color:var(--muted);max-width:44ch;margin:0 auto 1rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.group{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.3rem;display:flex;flex-direction:column;gap:.4rem}
+.group .lv{align-self:flex-start;background:var(--blush);border-radius:8px;padding:.1rem .6rem;font-size:.85rem;font-weight:500}
+.group h3{font-size:1.15rem}
+.group p{color:var(--muted);font-size:.92rem}
+.group .seats{font-size:.88rem}
+.group button{margin-top:auto;border:0;background:var(--yellow);color:var(--navy);border-radius:10px;padding:.65rem;font-weight:700;cursor:pointer}
+@media(max-width:860px){.groups{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.groups{grid-template-columns:1fr}}
+.enroll{background:var(--blush);border-radius:24px;padding:clamp(1.4rem,3vw,2.4rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.enroll form{display:grid;gap:.8rem}
+.enroll label{font-size:.85rem;color:var(--muted)}
+.enroll input,.enroll select{width:100%;padding:.75rem;border-radius:12px;border:2px solid #fff;background:#fff;font-size:16px;margin-top:.2rem}
+.enroll .msg{font-weight:500;color:var(--green);min-height:1.4em}
+@media(max-width:800px){.enroll{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:.9rem;padding:2rem 0 4.5rem;border-top:1px solid var(--line)}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--navy);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><a class="logo" href="#"><i></i>Ponte Idiomas</a><a class="cta" href="#teste">Fazer teste</a></div>
+    <div class="hgrid">
+      <div>
+        <h1>Fale inglês no trabalho <mark>em 1 ano</mark>, sem decorar regra</h1>
+        <p>Turmas de até 8 alunos, conversação desde a primeira aula e professores que já moraram fora. Descubra seu nível em 2 minutos.</p>
+        <a class="btn" href="#teste">Descobrir meu nível</a>
+      </div>
+      <div class="chat" aria-hidden="true">
+        <p class="a">How was your weekend?</p>
+        <p class="b">It was great! I went to the beach with my family.</p>
+        <p class="c">Nice! Aula 3, turma B1 · terça 19h</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sec" id="teste" aria-labelledby="th">
+    <h2 id="th">Teste de nível de inglês</h2>
+    <p class="lead">Seis perguntas rápidas. No fim mostramos seu nível e as turmas que combinam com você.</p>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </section>
+  <section class="sec" id="turmas" aria-labelledby="gh">
+    <h2 id="gh">Turmas com vaga</h2>
+    <p class="lead">Começam na primeira semana de fevereiro. Escolha o nível e o período.</p>
+    <div class="tabs" role="group" aria-label="Nível" id="lvTabs"></div>
+    <div class="groups" id="groups"></div>
+  </section>
+  <section class="sec" id="matricula" aria-labelledby="mh">
+    <div class="enroll">
+      <div><h2 id="mh">Garanta sua vaga</h2><p class="lead" style="margin-top:.6rem">A pré-matrícula não tem custo. Confirmamos por WhatsApp e você paga só na primeira aula.</p></div>
+      <form id="ef">
+        <div><label for="en">Nome</label><input id="en" required autocomplete="name"></div>
+        <div><label for="ew">WhatsApp</label><input id="ew" type="tel" required autocomplete="tel" placeholder="(51) 99999-0000"></div>
+        <div><label for="eg">Turma</label><select id="eg"></select></div>
+        <button class="btn">Fazer pré-matrícula</button>
+        <p class="msg" id="emsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <footer>Ponte Idiomas é uma marca fictícia criada para portfólio. Turmas e preços são exemplos.</footer>
+</main>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const Q=[
+    {q:'Complete: "She ___ from Brazil."',a:['is','are','am'],c:0},
+    {q:'Qual é o passado de "go"?',a:['goed','went','gone'],c:1},
+    {q:'Complete: "I have lived here ___ 2019."',a:['for','since','during'],c:1},
+    {q:'Complete: "If I ___ more time, I would travel."',a:['have','had','will have'],c:1},
+    {q:'"Could you look into this issue?" quer dizer:',a:['Você poderia investigar esse problema?','Você poderia olhar por esta janela?','Você poderia ignorar esse problema?'],c:0},
+    {q:'Complete: "By next year, we ___ the project."',a:['will finish','will have finished','finished'],c:1}
+  ];
+  const LEVELS=[['A1','Você está começando. A turma Básico 1 parte do zero, sem vergonha de errar.'],['A2','Você já se vira em frases simples. A turma Básico 2 vai te dar confiança para conversar.'],['B1','Você entende bem o dia a dia. A turma Intermediário foca em falar com fluidez.'],['B2','Você já conversa bem. A turma Avançado trabalha reuniões, apresentações e e-mails.']];
+  let i=0,score=0,answered=false,level='';
+  function step(){
+    if(i>=Q.length){const l=score<=1?0:score<=3?1:score<=4?2:3;level=LEVELS[l][0];
+      $('quiz').innerHTML=`<div class="result"><p class="qcount">Você acertou ${score} de ${Q.length}</p><div class="lvl">${level}</div><p>${LEVELS[l][1]}</p><a class="btn" href="#turmas" id="see">Ver turmas ${level}</a> <button class="btn" style="background:var(--blush)" id="again">Refazer</button></div>`;
+      $('see').addEventListener('click',()=>pick(level));$('again').addEventListener('click',()=>{i=0;score=0;step()});return}
+    answered=false;const q=Q[i];
+    $('quiz').innerHTML=`<div class="qbar"><i style="width:${i/Q.length*100}%"></i></div><span class="qcount">Pergunta ${i+1} de ${Q.length}</span><h3>${q.q}</h3>
+      <div class="answers">${q.a.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}</div>
+      <div class="qfoot"><span class="fb" id="fb"></span><button id="next" disabled>${i===Q.length-1?'Ver resultado':'Próxima'}</button></div>`;
+    $('quiz').querySelector('.answers').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||answered)return;answered=true;
+      const ok=+b.dataset.j===q.c;if(ok)score++;b.classList.add(ok?'ok':'no');if(!ok)$('quiz').querySelector(`[data-j="${q.c}"]`).classList.add('ok');
+      $('fb').textContent=ok?'Isso mesmo!':'Quase. A certa está em verde.';$('next').disabled=false;$('next').focus()});
+    $('next').addEventListener('click',()=>{i++;step()});
+  }
+  const GROUPS=[['A1','Básico 1','Seg e qua','07:00',5],['A1','Básico 1','Sábado','09:00',2],['A2','Básico 2','Ter e qui','19:00',4],['A2','Básico 2','Seg e qua','12:15',6],
+    ['B1','Intermediário','Ter e qui','07:00',3],['B1','Intermediário','Seg e qua','19:00',1],['B2','Avançado','Ter e qui','20:00',5],['B2','Avançado','Sábado','10:30',4]];
+  let lv='';
+  $('lvTabs').innerHTML=['Todos','A1','A2','B1','B2'].map((l,k)=>`<button aria-pressed="${k===0}" data-l="${k?l:''}">${l}</button>`).join('');
+  $('lvTabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)pick(b.dataset.l)});
+  function pick(l){lv=l;$('lvTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));render()}
+  function render(){
+    $('groups').innerHTML=GROUPS.filter(g=>!lv||g[0]===lv).map(g=>`<article class="group"><span class="lv">${g[0]}</span><h3>${g[1]}</h3><p>${g[2]} · ${g[3]} · 1h30</p>
+      <span class="seats" style="color:${g[4]<=2?'var(--red)':'var(--green)'}">${g[4]} ${g[4]>1?'vagas':'vaga'}</span><p>R$ 349 por mês com material</p>
+      <button data-g="${g[1]} ${g[0]} · ${g[2]} ${g[3]}">Quero esta turma</button></article>`).join('');
+  }
+  $('groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;$('eg').value=b.dataset.g;$('matricula').scrollIntoView({behavior:'smooth'});$('en').focus({preventScroll:true})});
+  GROUPS.forEach(g=>$('eg').add(new Option(`${g[1]} ${g[0]} · ${g[2]} ${g[3]}`)));
+  $('ef').addEventListener('submit',e=>{e.preventDefault();if($('ew').value.replace(/\D/g,'').length<10){$('emsg').style.color='var(--red)';$('emsg').textContent='Coloque o WhatsApp com DDD.';return}
+    $('emsg').style.color='';$('emsg').textContent=`Pré-matrícula feita na turma ${$('eg').value}. Falamos com você hoje pelo WhatsApp.`;e.target.reset()});
+  step();render();
+}
+</script>
+</body>
+</html>

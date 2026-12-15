@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papel Pardo · Papelaria e presentes</title>
+<meta name="description" content="Loja virtual de papelaria e presentes: vitrine com filtros por faixa de preço, sacola, embrulho para presente com mensagem, cupom e checkout de demonstração.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shop.css">
+<style>
+:root{--bg:#FBF6EC;--card:#FFFFFF;--ink:#1F2A44;--muted:#5D6478;--line:#E6DFD0;--accent:#E85D3F;--accent-ink:#fff;--radius:14px;--font-head:'Young Serif',serif;--font-body:'DM Sans',sans-serif}
+h1,h2,h3{font-weight:400}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0}
+.logo{font-family:var(--font-head);font-size:1.7rem;display:flex;align-items:center;gap:.5rem}
+.logo i{width:30px;height:30px;background:#C8A577;border-radius:4px;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--ink)}
+.hero{position:relative;background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(1.8rem,5vw,3.6rem);display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;overflow:hidden;margin-bottom:2.4rem}
+.hero h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.08}
+.hero p{color:#C9CFDC;max-width:42ch;margin:1rem 0 1.4rem}
+.hero .stack{position:relative;height:260px}
+.hero .stack div{position:absolute;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .stack{height:200px}}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:2rem}
+.perks div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;font-size:.95rem}
+.perks b{display:block;font-family:var(--font-head);font-weight:400;font-size:1.15rem}
+@media(max-width:700px){.perks{grid-template-columns:1fr}}
+/* objetos desenhados em CSS */
+.art{--art-bg:var(--b)}
+.art::before,.art::after{content:"";position:absolute}
+.caderno::before{left:26%;right:22%;top:16%;bottom:16%;background:var(--a);border-radius:4px 10px 10px 4px;box-shadow:6px 6px 0 rgba(0,0,0,.12)}
+.caderno::after{left:30%;width:6px;top:16%;bottom:16%;background:repeating-linear-gradient(var(--c) 0 6px,transparent 6px 14px)}
+.caneta::before{left:47%;width:7%;top:12%;bottom:12%;background:var(--a);border-radius:6px 6px 40% 40%;transform:rotate(28deg)}
+.caneta::after{left:58%;width:6%;top:14%;bottom:14%;background:var(--c);border-radius:6px 6px 40% 40%;transform:rotate(-18deg)}
+.caixa::before{left:22%;right:22%;top:34%;bottom:16%;background:var(--a);border-radius:6px}
+.caixa::after{left:47%;width:6%;top:28%;bottom:16%;background:var(--c);box-shadow:0 0 0 0 transparent}
+.cartao::before{left:20%;right:20%;top:26%;bottom:26%;background:var(--a);border-radius:6px;transform:rotate(-6deg)}
+.cartao::after{left:32%;right:32%;top:40%;height:4%;background:var(--c);transform:rotate(-6deg);box-shadow:0 14px 0 var(--c),0 28px 0 var(--c)}
+.vela::before{left:34%;right:34%;top:34%;bottom:16%;background:var(--a);border-radius:8px}
+.pote::before{left:34%;right:34%;top:44%;bottom:16%;background:var(--a);border-radius:8px 8px 14px 14px}
+.pote::after{left:40%;width:5%;top:22%;height:26%;background:#F4B63F;box-shadow:12px -8px 0 #2E6F95,24px 4px 0 #1F2A44}
+.vela::after{left:48%;width:4%;top:22%;height:12%;background:#F4B63F;border-radius:50% 50% 40% 40%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="logo"><i aria-hidden="true"></i>Papel Pardo</span><button type="button" class="cart-btn" data-open-cart>Sacola <b data-cart-count>0</b></button></header>
+  <section class="hero" aria-labelledby="h1">
+    <div><h1 id="h1">Presentes que cabem numa caixa e ficam na memória</h1><p>Cadernos costurados à mão, canetas boas de escrever e kits prontos para presentear. Embrulhamos com papel kraft e cartão escrito por você.</p><a class="sh-btn" href="#loja" style="text-decoration:none;display:inline-block">Escolher um presente</a></div>
+    <div class="stack" aria-hidden="true"><div style="left:12%;top:16%;width:46%;height:64%;background:#E85D3F;transform:rotate(-8deg)"></div><div style="left:36%;top:8%;width:44%;height:70%;background:#C8A577;transform:rotate(6deg)"></div><div style="left:30%;top:36%;width:40%;height:46%;background:#FBF6EC;transform:rotate(-2deg)"></div></div>
+  </section>
+  <div class="perks"><div><b>Embrulho com cartão</b>Você escreve a mensagem e a gente copia à mão.</div><div><b>Frete grátis</b>Em compras acima de R$ 149 para todo o Brasil.</div><div><b>Cupom PRESENTE</b>15% de desconto na primeira compra.</div></div>
+  <main id="loja">
+    <h2 style="font-size:clamp(1.8rem,3.6vw,2.5rem)">Escolha por ocasião ou por preço</h2>
+    <div class="sh-tools"><div class="sh-cats" id="cats" role="group" aria-label="Categorias"></div>
+      <div class="sh-side"><label for="search" style="position:absolute;left:-9999px">Buscar</label><input id="search" type="search" placeholder="Buscar">
+      <label for="sort" style="position:absolute;left:-9999px">Ordenar</label><select id="sort"><option value="rel">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select></div></div>
+    <div class="sh-chips" id="chips" role="group" aria-label="Faixa de preço" style="margin-bottom:1rem"></div>
+    <p class="sh-count" id="count" role="status"></p>
+    <div class="sh-grid" id="grid"></div>
+  </main>
+  <footer class="sh-foot">Papel Pardo é uma marca fictícia criada para portfólio. A compra é uma demonstração e nada é cobrado.</footer>
+</div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script src="../shop.js"></script>
+<script>
+Shop.init({key:'papelpardo',variantLabel:'Cor',free:149,
+  coupons:{PRESENTE:15},couponHint:'PRESENTE',
+  extras:[{id:'emb',label:'Embrulho para presente',hint:'R$ 9,90 por pedido, papel kraft e fita de algodão',price:9.9,note:true}],
+  cats:[['cadernos','Cadernos'],['escrita','Escrita'],['kits','Kits presente'],['casa','Casa']],
+  chips:[{id:'a50',label:'Até R$ 50',test:p=>p.price<=50},{id:'a100',label:'R$ 50 a 100',test:p=>p.price>50&&p.price<=100},{id:'m100',label:'Acima de R$ 100',test:p=>p.price>100}],
+  products:[
+    {id:'k1',name:'Caderno Costura Kraft',sub:'A5 pontilhado, 96 folhas',cat:'cadernos',price:59,art:'caderno',c:['#C8A577','#F3EADB','#1F2A44'],variants:['Kraft','Terracota','Azul-noite'],badge:'Mais vendido',desc:'Costura copta aparente, abre totalmente na mesa. Papel 120 g que aguenta caneta-tinteiro.'},
+    {id:'k2',name:'Caderno Bolso',sub:'A6 pautado, kit com 3',cat:'cadernos',price:39,art:'caderno',c:['#E85D3F','#FCE9E2','#FBF6EC'],desc:'Três cadernos finos para levar na bolsa.'},
+    {id:'k3',name:'Planner Sem Data',sub:'12 meses, capa dura',cat:'cadernos',price:89,old:109,art:'caderno',c:['#1F2A44','#E2E6EF','#C8A577'],variants:['Azul-noite','Verde-musgo'],out:['Verde-musgo'],desc:'Comece em qualquer mês. Tem páginas de metas, hábitos e finanças.'},
+    {id:'e1',name:'Caneta Gel Fina',sub:'0,4 mm, kit com 5 cores',cat:'escrita',price:34,art:'caneta',c:['#2E6F95','#E5F0F6','#E85D3F'],desc:'Tinta que seca rápido e não borra no verso.'},
+    {id:'e2',name:'Caneta-tinteiro Primeira',sub:'Pena média, com conversor',cat:'escrita',price:129,art:'caneta',c:['#1F2A44','#EFE9DF','#C8A577'],variants:['Preta','Bordô'],desc:'Para quem nunca usou tinteiro. Vem com 3 cartuchos e um conversor.'},
+    {id:'p1',name:'Kit Volta às Aulas',sub:'Caderno, 5 canetas e marca-texto',cat:'kits',price:99,old:122,art:'caixa',c:['#E85D3F','#FDF0EB','#1F2A44'],badge:'Kit',desc:'Tudo numa caixa de papelão reciclado, pronta para presentear.'},
+    {id:'p2',name:'Kit Diário de Viagem',sub:'Caderno, caneta e adesivos de mapas',cat:'kits',price:119,art:'caixa',c:['#2E6F95','#E8F1F6','#F4B63F'],badge:'Kit',desc:'Para quem gosta de registrar viagem à mão.'},
+    {id:'p3',name:'Cartões Escritos',sub:'Kit com 8 cartões e envelopes',cat:'kits',price:42,art:'cartao',c:['#F3EADB','#E85D3F','#C8A577'],desc:'Cartões em branco de papel algodão, para cartas de verdade.'},
+    {id:'h1',name:'Vela Biblioteca',sub:'Cera de soja, 180 g',cat:'casa',price:69,art:'vela',c:['#E9D8BE','#1F2A44'],variants:['Papel antigo','Café','Erva-doce'],desc:'Cerca de 40 horas de queima. Pote de vidro reaproveitável.'},
+    {id:'h2',name:'Porta-lápis Cerâmica',sub:'Feito em Cunha (SP)',cat:'casa',price:79,art:'pote',c:['#C2643F','#F6EBE3'],desc:'Cerâmica de alta temperatura, cada peça sai um pouco diferente.'}
+  ]});
+</script>
+</body>
+</html>

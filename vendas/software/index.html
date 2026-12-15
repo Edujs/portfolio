@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponto Leve · Planos e preços</title>
+<meta name="description" content="Página de preços de software: troca entre mensal e anual, cálculo pelo número de funcionários, plano recomendado, tabela de comparação e dúvidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAFAF7;--card:#fff;--ink:#121614;--muted:#5D6561;--line:#E5E7E2;--teal:#0B7A75;--tealbg:#E1F2F0;--sun:#FFD36B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+button,input{font:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+.logo{font-weight:700;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--teal);position:relative}
+.logo i::after{content:"";position:absolute;left:50%;top:3px;width:2px;height:7px;background:var(--teal);transform:translateX(-50%)}
+.top a{color:var(--muted);text-decoration:none}
+.intro{text-align:center;padding:3rem 0 2rem}
+.intro h1{font-size:clamp(2.3rem,5.4vw,4rem);max-width:18ch;margin:0 auto}
+.intro p{color:var(--muted);font-size:1.12rem;max-width:50ch;margin:1rem auto 0}
+.controls{display:flex;flex-direction:column;align-items:center;gap:1.4rem;margin:2rem 0}
+.toggle{display:inline-flex;background:#ECEEE9;border-radius:12px;padding:4px}
+.toggle button{border:0;background:transparent;padding:.55rem 1.1rem;border-radius:9px;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:500}
+.toggle .gift{background:var(--sun);color:#3B2B00;border-radius:6px;font-size:.72rem;padding:.05rem .35rem;margin-left:.3rem;font-weight:700}
+.slider{width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}
+.slider label{display:flex;justify-content:space-between;gap:1rem;font-weight:500}
+.slider output{color:var(--teal);font-weight:700}
+.slider input{width:100%;accent-color:var(--teal);margin-top:.4rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;position:relative}
+.plan.rec{border:2px solid var(--teal);box-shadow:0 20px 40px -26px rgba(11,122,117,.6)}
+.plan .flag{position:absolute;top:-12px;left:1.4rem;background:var(--teal);color:#fff;font-size:.78rem;font-weight:700;border-radius:999px;padding:.15rem .7rem}
+.plan h2{font-size:1.4rem}
+.plan .for{color:var(--muted);font-size:.95rem}
+.plan .price{font-size:2.6rem;font-weight:700;line-height:1.1}
+.plan .price small{font-size:.95rem;color:var(--muted);font-weight:400}
+.plan .calc{color:var(--muted);font-size:.88rem;min-height:2.8em}
+.plan .over{color:#A2482A;font-size:.88rem}
+.plan ul{list-style:none;display:grid;gap:.4rem;margin-bottom:auto}
+.plan li{display:flex;gap:.5rem;font-size:.95rem}
+.plan li::before{content:"✓";color:var(--teal);font-weight:700}
+.btn{display:block;text-align:center;border-radius:12px;padding:.85rem;font-weight:700;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer}
+.plan.rec .btn{background:var(--teal);color:#fff}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+section{padding:4rem 0}
+.sec h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:1.2rem}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:.8rem 1rem;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:700;position:sticky;top:0;background:var(--card)}
+td.grp{background:#F3F5F1;font-weight:700;font-size:.85rem;color:var(--muted)}
+.y{color:var(--teal);font-weight:700}.n{color:#B9BDB6}
+.logos{display:flex;justify-content:center;gap:2.4rem;flex-wrap:wrap;color:#9AA19C;font-weight:700;letter-spacing:.04em;padding:1rem 0 0}
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:500;font-size:1.05rem}
+details p{color:var(--muted);margin-top:.5rem;max-width:70ch}
+.end{background:var(--ink);color:#fff;border-radius:26px;padding:clamp(1.6rem,4vw,3rem);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.end h2{font-size:clamp(1.7rem,3.6vw,2.4rem);max-width:20ch}
+.end .btn{background:var(--sun);color:#2A2000;border-color:var(--sun);display:inline-block;padding:.9rem 1.4rem}
+.msg{color:var(--teal);font-weight:500;text-align:center;min-height:1.6em;margin-top:1rem}
+footer{color:var(--muted);font-size:.88rem;padding:2rem 0 4.5rem;border-top:1px solid var(--line);margin-top:2rem}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="logo"><i aria-hidden="true"></i>Ponto Leve</div><a href="#duvidas">Dúvidas</a></header>
+  <div class="intro">
+    <h1>Controle de ponto pelo celular, com preço que cabe na sua equipe</h1>
+    <p>Seus funcionários batem o ponto pelo celular com foto e localização. Você fecha a folha do mês em minutos. Teste 14 dias sem cartão.</p>
+  </div>
+  <div class="controls">
+    <div class="toggle" role="group" aria-label="Forma de pagamento" id="cycle">
+      <button aria-pressed="false" data-c="m">Mensal</button><button aria-pressed="true" data-c="a">Anual <span class="gift">2 meses grátis</span></button>
+    </div>
+    <div class="slider"><label for="emp">Quantos funcionários batem ponto? <output id="empo"></output></label><input id="emp" type="range" min="1" max="80" value="12"></div>
+  </div>
+  <div class="plans" id="plans"></div>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="logos" aria-label="Empresas fictícias que usam"><span>PADARIA SOL</span><span>AUTO CENTER 77</span><span>CLÍNICA VIVA</span><span>MERCADO DA VILA</span></div>
+</div>
+<main class="wrap">
+  <section class="sec" aria-labelledby="ch">
+    <h2 id="ch">Compare os planos</h2>
+    <div class="tbl"><table><thead><tr><th>Recurso</th><th>Essencial</th><th>Equipe</th><th>Empresa</th></tr></thead><tbody id="cmp"></tbody></table></div>
+  </section>
+  <section class="sec" id="duvidas" aria-labelledby="dh">
+    <h2 id="dh">Dúvidas</h2>
+    <details><summary>O teste grátis pede cartão?</summary><p>Não. Você usa por 14 dias com todos os recursos do plano Equipe e escolhe o plano depois.</p></details>
+    <details><summary>Posso mudar de plano no meio do mês?</summary><p>Pode. Cobramos só a diferença proporcional aos dias que faltam.</p></details>
+    <details><summary>O ponto pelo celular vale como registro oficial?</summary><p>O sistema guarda os registros com data, hora e localização e gera os relatórios do mês. Confira com seu contador as regras do seu caso.</p></details>
+    <details><summary>E se o funcionário não tiver internet na hora?</summary><p>O aplicativo guarda a batida e envia quando a conexão volta, com o horário original.</p></details>
+  </section>
+  <div class="end"><h2>Comece hoje e feche a folha do mês sem planilha</h2><a class="btn" href="#plans">Testar 14 dias grátis</a></div>
+  <footer>Ponto Leve é uma marca fictícia criada para portfólio. Nenhuma cobrança real é feita.</footer>
+</main>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const P=[{n:'Essencial',for:'Para quem está começando',base:29,inc:5,extra:6,max:10,f:['Ponto pelo celular com foto','Espelho de ponto em PDF','Até 10 funcionários']},
+           {n:'Equipe',for:'Para lojas e restaurantes',base:79,inc:20,extra:4,max:50,f:['Tudo do Essencial','Ponto por localização','Banco de horas automático','Exportação para o contador']},
+           {n:'Empresa',for:'Para várias unidades',base:199,inc:50,extra:3,max:1e9,f:['Tudo do Equipe','Várias lojas e gestores','Escalas e turnos','Suporte por telefone']}];
+  let cyc='a';
+  function price(p,e){return p.base+Math.max(0,e-p.inc)*p.extra}
+  function render(){
+    const e=+$('emp').value;$('empo').textContent=`${e} ${e>1?'pessoas':'pessoa'}`;
+    const ok=P.map(p=>e<=p.max);
+    let rec=P.findIndex((p,i)=>ok[i]&&price(p,e)===Math.min(...P.filter((q,j)=>ok[j]).map(q=>price(q,e))));
+    if(e>5&&rec===0&&ok[1])rec=1;
+    $('plans').innerHTML=P.map((p,i)=>{const m=price(p,e),shown=cyc==='a'?m*10/12:m;
+      return `<article class="plan ${i===rec?'rec':''}">${i===rec?'<span class="flag">Recomendado para você</span>':''}<h2>${p.n}</h2><p class="for">${p.for}</p>
+      <p class="price">${brl(shown)}<small> por mês</small></p>
+      <p class="calc">${ok[i]?`${p.inc} funcionários inclusos${e>p.inc?`, mais ${e-p.inc} × ${brl(p.extra)}`:''}${cyc==='a'?`. Cobrado ${brl(m*10)} por ano.`:'.'}`:`<span class="over">Este plano vai até ${p.max} funcionários.</span>`}</p>
+      <ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <button class="btn" data-p="${i}" ${ok[i]?'':'disabled style="opacity:.4;cursor:default"'}>Testar o ${p.n}</button></article>`}).join('');
+  }
+  $('cycle').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cyc=b.dataset.c;$('cycle').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+  $('emp').addEventListener('input',render);
+  $('plans').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;
+    $('msg').textContent=`Teste do plano ${P[+b.dataset.p].n} iniciado para ${$('emp').value} funcionários. Aqui abriria o cadastro.`});
+  const C=[['Registro de ponto',null],['Ponto pelo celular com foto',[1,1,1]],['Ponto por localização',[0,1,1]],['Funciona sem internet',[1,1,1]],
+    ['Gestão',null],['Banco de horas',[0,1,1]],['Escalas e turnos',[0,0,1]],['Várias lojas',[0,0,1]],
+    ['Relatórios',null],['Espelho de ponto em PDF',[1,1,1]],['Exportação para o contador',[0,1,1]],['Suporte',['E-mail','Chat','Telefone']]];
+  $('cmp').innerHTML=C.map(([n,v])=>v?`<tr><td>${n}</td>${v.map(x=>`<td>${x===1?'<span class="y" aria-label="Sim">✓</span>':x===0?'<span class="n" aria-label="Não">–</span>':x}</td>`).join('')}</tr>`:`<tr><td class="grp" colspan="4">${n}</td></tr>`).join('');
+  render();
+}
+</script>
+</body>
+</html>

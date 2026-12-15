@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smash da Vila · Cardápio digital</title>
+<meta name="description" content="Cardápio digital de hamburgueria com QR code por mesa: ponto da carne, adicionais, pedido para a cozinha, conta dividida e mensagem para WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../menu.css">
+<style>
+:root{--page:#2A2320;--bg:#FFF7EC;--card:#FFFFFF;--ink:#231A16;--muted:#6E625B;--line:#EEDFCB;--accent:#E8452C;--accent-ink:#fff;--head-bg:#231A16;--head-ink:#FFF7EC;--tag-bg:#FFE7C2;--tag-ink:#7A3F00;--font-head:'Bowlby One',sans-serif;--font-body:'Manrope',sans-serif}
+h1,h2,h3{font-weight:400;letter-spacing:.01em}
+.item h3{font-family:var(--font-body);font-weight:800}
+.m-head h1{color:#FFC93C}
+/* lanches desenhados em CSS */
+.burger::before{left:16%;right:16%;top:22%;height:26%;background:#E9A23B;border-radius:60px 60px 10px 10px;box-shadow:0 8px 0 -2px #6DBE45,0 14px 0 -2px var(--a),0 24px 0 -2px #5A2E1A}
+.burger::after{left:18%;right:18%;top:64%;height:14%;background:#E9A23B;border-radius:4px 4px 30px 30px}
+.fries::before{left:30%;right:30%;top:40%;bottom:14%;background:var(--a);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.fries::after{left:33%;right:33%;top:18%;height:28%;background:repeating-linear-gradient(90deg,#F5C451 0 6px,transparent 6px 9px)}
+.copo::before{left:34%;right:34%;top:22%;bottom:14%;background:var(--a);clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+.copo::after{left:52%;width:4%;top:10%;height:20%;background:#fff;transform:rotate(12deg)}
+.shake::before{left:34%;right:34%;top:34%;bottom:12%;background:var(--a);clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+.shake::after{left:30%;right:30%;top:18%;height:22%;background:#FFF7EC;border-radius:50% 50% 20% 20%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script src="../qr.js"></script>
+<script src="../menu.js"></script>
+<script>
+const PONTO={label:'Ponto da carne',type:'one',req:true,choices:[{n:'Ao ponto'},{n:'Bem passado'}]};
+const ADD={label:'Adicionais',type:'many',max:3,choices:[{n:'Bacon',d:6},{n:'Cheddar extra',d:5},{n:'Ovo',d:4},{n:'Cebola caramelizada',d:4},{n:'Carne extra',d:12}]};
+Menu.init({key:'smashvila',name:'Smash da Vila',tagline:'Hambúrguer na chapa, batata e milkshake · Vila Madalena',hours:'Aberto até 23h',tables:18,service:10,
+  foot:'Smash da Vila é uma hamburgueria fictícia criada para portfólio. Os pedidos são simulados.',obsHint:'Ex.: sem picles, pão sem gergelim',
+  cats:[['burgers','Burgers'],['acomp','Acompanhamentos'],['bebidas','Bebidas'],['shakes','Milkshakes']],
+  items:[
+    {id:'b1',cat:'burgers',name:'Smash Clássico',desc:'Dois smash de 80 g, queijo prato, picles e molho da casa no pão de batata.',price:34,art:'burger',c:['#7A3B1E','#FFE7C2'],badge:'Mais pedido',opts:[PONTO,ADD]},
+    {id:'b2',cat:'burgers',name:'Duplo Cheddar Bacon',desc:'Dois smash, cheddar inglês derretido, bacon crocante e maionese defumada.',price:42,art:'burger',c:['#E28A1E','#FFE0D6'],opts:[PONTO,ADD]},
+    {id:'b3',cat:'burgers',name:'Vila Picante',desc:'Smash com pimenta jalapeño, queijo pepper jack e maionese de chipotle.',price:39,art:'burger',c:['#C0392B','#FFE0D6'],tags:['picante'],opts:[PONTO,ADD]},
+    {id:'b4',cat:'burgers',name:'Smash de Grão',desc:'Hambúrguer de grão-de-bico e cogumelos, queijo, tomate e maionese verde.',price:36,art:'burger',c:['#8A9A3B','#EAF3DA'],tags:['veg'],opts:[ADD]},
+    {id:'a1',cat:'acomp',name:'Batata Rústica',desc:'Com casca, alecrim e maionese de alho.',price:22,art:'fries',c:['#E8452C','#FFF1D6'],opts:[{label:'Tamanho',type:'one',req:true,choices:[{n:'Individual'},{n:'Para dividir',d:10}]}]},
+    {id:'a2',cat:'acomp',name:'Onion Rings',desc:'Anéis de cebola empanados na cerveja, com barbecue.',price:26,art:'fries',c:['#7A3B1E','#FFF1D6']},
+    {id:'d1',cat:'bebidas',name:'Refrigerante lata',desc:'350 ml. Cola, guaraná ou limão.',price:8,art:'copo',c:['#2C3E50','#E8F1F8'],opts:[{label:'Sabor',type:'one',req:true,choices:[{n:'Cola'},{n:'Guaraná'},{n:'Limão'}]}]},
+    {id:'d2',cat:'bebidas',name:'Limonada da Casa',desc:'Limão-taiti, hortelã e rapadura. 500 ml.',price:14,art:'copo',c:['#9BCB3C','#F0F8E2'],tags:['zero','vegano']},
+    {id:'d3',cat:'bebidas',name:'Chope Pilsen',desc:'Copo de 400 ml, da cervejaria artesanal do bairro.',price:16,old:19,art:'copo',c:['#F2B632','#FFF4D6']},
+    {id:'s1',cat:'shakes',name:'Shake de Doce de Leite',desc:'Sorvete de creme, doce de leite e flor de sal. 400 ml.',price:24,art:'shake',c:['#C98B4E','#FFF0E0'],tags:['veg']},
+    {id:'s2',cat:'shakes',name:'Shake de Morango',desc:'Morango fresco e sorvete de creme.',price:22,art:'shake',c:['#E86A8A','#FFE6EC'],tags:['veg']}
+  ]});
+</script>
+</body>
+</html>

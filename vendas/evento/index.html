@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imersão Loja Cheia · Evento online gratuito</title>
+<meta name="description" content="Página de inscrição para evento online: contagem regressiva, programação por dia, palestrantes, ingresso gratuito ou VIP e inscrição com confirmação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120B29;--bg2:#1B1240;--card:#231850;--ink:#F4F1FF;--muted:#B3A9D9;--vio:#7C5CFF;--lime:#E3FF5C;--line:#33276A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+button,input{font:inherit}
+.hero{padding:2rem 0 4rem;background:radial-gradient(ellipse at 70% 10%,rgba(124,92,255,.45),transparent 60%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:3rem}
+.logo{font-weight:800}
+.logo span{color:var(--lime)}
+.live{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;color:var(--muted)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF4D6D;box-shadow:0 0 0 4px rgba(255,77,109,.25)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);max-width:16ch}
+.hero h1 span{color:var(--lime)}
+.hero p.lead{color:var(--muted);font-size:1.15rem;max-width:48ch;margin:1.2rem 0 2rem}
+.count{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:88px;padding:.8rem;text-align:center}
+.count b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:.78rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--lime);color:#14102A;font-weight:800;border:0;border-radius:14px;padding:1rem 1.5rem;text-decoration:none;cursor:pointer;font-size:1rem}
+.when{color:var(--muted);margin-left:1rem;font-size:.95rem}
+section{padding:4rem 0}
+.sec h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:1.4rem}
+.days{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.days button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:.6rem 1rem;cursor:pointer;text-align:left}
+.days button small{display:block;color:var(--muted);font-size:.78rem}
+.days button[aria-selected=true]{background:var(--vio);border-color:var(--vio)}
+.days button[aria-selected=true] small{color:#E5DEFF}
+.agenda{display:grid;gap:.6rem}
+.talk{display:grid;grid-template-columns:80px 1fr;gap:1rem;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}
+.talk time{font-weight:800;color:var(--lime)}
+.talk h3{font-size:1.15rem;font-weight:600}
+.talk p{color:var(--muted);font-size:.92rem}
+.talk .vip{display:inline-block;font-size:.72rem;font-weight:800;background:var(--lime);color:#14102A;border-radius:6px;padding:.05rem .4rem;margin-left:.4rem;vertical-align:2px}
+.speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.sp{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
+.av{width:64px;height:64px;border-radius:50%;margin-bottom:.8rem;display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:#14102A}
+.sp h3{font-size:1.05rem}
+.sp p{color:var(--muted);font-size:.88rem}
+@media(max-width:860px){.speakers{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.speakers{grid-template-columns:1fr}.talk{grid-template-columns:1fr}}
+.tickets{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:860px}
+.tk{background:var(--bg2);border:2px solid var(--line);border-radius:22px;padding:1.6rem;cursor:pointer;text-align:left;color:var(--ink)}
+.tk[aria-pressed=true]{border-color:var(--lime)}
+.tk h3{font-size:1.3rem}
+.tk .p{font-size:2.2rem;font-weight:800;margin:.4rem 0}
+.tk .p small{font-size:.9rem;color:var(--muted);font-weight:400;text-decoration:line-through;margin-left:.4rem}
+.tk ul{list-style:none;color:var(--muted);display:grid;gap:.3rem;font-size:.95rem}
+.tk li::before{content:"✓ ";color:var(--lime)}
+.tk li.no{opacity:.45}
+.tk li.no::before{content:"– "}
+@media(max-width:700px){.tickets{grid-template-columns:1fr}}
+.form{background:var(--vio);border-radius:24px;padding:clamp(1.4rem,4vw,2.6rem);margin-top:2rem;max-width:860px}
+.form h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin-bottom:.4rem}
+.form p{color:#E9E3FF}
+.form form{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;margin-top:1.2rem;align-items:end}
+.form label{font-size:.82rem;color:#E9E3FF}
+.form input{width:100%;padding:.85rem;border-radius:12px;border:0;font-size:16px;margin-top:.2rem}
+.form .msg{grid-column:1/-1;font-weight:600;min-height:1.4em}
+@media(max-width:700px){.form form{grid-template-columns:1fr}}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(18,11,41,.95);border-top:1px solid var(--line);padding:.7rem 4vw;display:flex;justify-content:space-between;align-items:center;gap:1rem;transform:translateY(100%);transition:transform .3s;z-index:30}
+.sticky.show{transform:none}
+.sticky span{font-size:.92rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.88rem;padding:2rem 0 6rem;border-top:1px solid var(--line)}
+.back{position:fixed;right:16px;top:16px;z-index:40;background:var(--ink);color:var(--bg);padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><span class="logo">Imersão <span>Loja Cheia</span></span><span class="live">Ao vivo e online</span></div>
+    <h1>3 noites para encher sua loja <span>sem pagar anúncio</span></h1>
+    <p class="lead">Um evento online e gratuito para donos de pequenos comércios que querem vender mais pelo WhatsApp e pelo Instagram.</p>
+    <div class="count" id="count" aria-label="Tempo até o início"></div>
+    <a class="btn" href="#inscricao">Quero minha vaga grátis</a><span class="when" id="when"></span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sec" aria-labelledby="ph">
+    <h2 id="ph">Programação</h2>
+    <div class="days" role="tablist" aria-label="Dias do evento" id="days"></div>
+    <div class="agenda" id="agenda" role="tabpanel"></div>
+  </section>
+  <section class="sec" aria-labelledby="sh">
+    <h2 id="sh">Quem vai falar</h2>
+    <div class="speakers">
+      <div class="sp"><div class="av" style="background:#E3FF5C">RV</div><h3>Renata Viana</h3><p>Dona de 3 lojas de roupa, vende 60% pelo WhatsApp</p></div>
+      <div class="sp"><div class="av" style="background:#A992FF">JP</div><h3>João Pedro Lins</h3><p>Fotografia de produto com celular</p></div>
+      <div class="sp"><div class="av" style="background:#7CE0C3">MS</div><h3>Mirela Santos</h3><p>Atendimento que vira recompra</p></div>
+      <div class="sp"><div class="av" style="background:#FFB27C">CA</div><h3>Carlos Abreu</h3><p>Contas e preço para pequeno varejo</p></div>
+    </div>
+  </section>
+  <section class="sec" id="inscricao" aria-labelledby="ih">
+    <h2 id="ih">Escolha seu ingresso</h2>
+    <div class="tickets" role="group" aria-label="Ingressos" id="tickets">
+      <button class="tk" aria-pressed="true" data-t="free"><h3>Gratuito</h3><p class="p">R$ 0</p><ul><li>As 3 noites ao vivo</li><li>Grupo de avisos no WhatsApp</li><li class="no">Gravações por 30 dias</li><li class="no">Aula bônus de precificação</li><li class="no">Planilha de metas de venda</li></ul></button>
+      <button class="tk" aria-pressed="false" data-t="vip"><h3>VIP</h3><p class="p">R$ 47<small>R$ 97</small></p><ul><li>As 3 noites ao vivo</li><li>Grupo de avisos no WhatsApp</li><li>Gravações por 30 dias</li><li>Aula bônus de precificação</li><li>Planilha de metas de venda</li></ul></button>
+    </div>
+    <div class="form">
+      <h2 id="fh">Faça sua inscrição</h2>
+      <p id="fp">Você recebe o link da sala por e-mail e WhatsApp 1 hora antes de cada noite.</p>
+      <form id="f" aria-labelledby="fh">
+        <div><label for="fn">Nome</label><input id="fn" required autocomplete="name"></div>
+        <div><label for="fe">E-mail</label><input id="fe" type="email" required autocomplete="email"></div>
+        <button class="btn" id="fb">Garantir vaga grátis</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <footer>Imersão Loja Cheia é um evento fictício criado para portfólio. Nenhuma inscrição ou cobrança real é feita.</footer>
+</main>
+<div class="sticky" id="sticky"><span id="sline"></span><a class="btn" href="#inscricao">Inscrever</a></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  // evento começa na próxima terça às 20h
+  const start=new Date();start.setDate(start.getDate()+((9-start.getDay())%7||7));start.setHours(20,0,0,0);
+  const fmt=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  $('when').textContent=`Começa ${fmt(start)}, às 20h`;
+  function tick(){let s=Math.max(0,Math.floor((start-new Date())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+    $('count').innerHTML=[[d,'dias'],[h,'horas'],[m,'minutos'],[s,'segundos']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+    $('sline').textContent=`Faltam ${d} dias e ${h} horas para a primeira noite`}
+  tick();setInterval(tick,1000);
+  const AG=[
+    [['20:00','Por que sua loja não aparece para quem está perto','Renata Viana'],['20:50','Fotos que vendem, feitas no celular','João Pedro Lins'],['21:40','Perguntas ao vivo','Todos']],
+    [['20:00','Catálogo no WhatsApp que o cliente consegue usar','Renata Viana'],['20:50','A mensagem que traz o cliente de volta','Mirela Santos'],['21:40','Bônus VIP: análise de 5 perfis ao vivo','Mirela Santos',1]],
+    [['20:00','Preço, margem e promoção sem prejuízo','Carlos Abreu'],['20:50','Plano de 30 dias para a sua loja','Renata Viana'],['21:40','Bônus VIP: planilha de metas passo a passo','Carlos Abreu',1]]];
+  $('days').innerHTML=AG.map((_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return `<button role="tab" aria-selected="${i===0}" tabindex="${i?-1:0}" data-i="${i}">Noite ${i+1}<small>${d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'})}</small></button>`}).join('');
+  function agenda(i){$('agenda').innerHTML=AG[i].map(([t,h,w,v])=>`<article class="talk"><time>${t}</time><div><h3>${h}${v?'<span class="vip">VIP</span>':''}</h3><p>com ${w}</p></div></article>`).join('');
+    $('days').querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1})}
+  $('days').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)agenda(+b.dataset.i)});
+  $('days').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const cur=[...$('days').children].findIndex(b=>b.getAttribute('aria-selected')==='true');const n=(cur+(e.key==='ArrowRight'?1:2))%3;agenda(n);$('days').children[n].focus()});
+  let tk='free';
+  $('tickets').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tk=b.dataset.t;$('tickets').querySelectorAll('.tk').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('fb').textContent=tk==='vip'?'Garantir vaga VIP por R$ 47':'Garantir vaga grátis';
+    $('fp').textContent=tk==='vip'?'Depois da inscrição você vai para o pagamento. Nesta demonstração nada é cobrado.':'Você recebe o link da sala por e-mail e WhatsApp 1 hora antes de cada noite.'});
+  $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.split(' ')[0];
+    $('msg').textContent=tk==='vip'?`${n}, sua vaga VIP está reservada. Aqui você seria levado ao pagamento.`:`Inscrição feita, ${n}! O link chega no seu e-mail antes da primeira noite.`;e.target.reset()});
+  const io=new IntersectionObserver(([en])=>$('sticky').classList.toggle('show',!en.isIntersecting),{threshold:0});
+  io.observe(document.querySelector('.hero'));
+  agenda(0);
+}
+</script>
+</body>
+</html>

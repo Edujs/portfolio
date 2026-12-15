@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Certo · Escala de equipe para restaurantes</title>
+<meta name="description" content="Micro SaaS de escala de funcionários: monte a semana tocando nos dias, veja horas por pessoa, alerta acima de 44 horas e falta de gente por turno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10151F;--panel:#182030;--panel2:#1F2940;--ink:#EEF2F8;--muted:#9AA6BC;--line:#2C3750;--m:#F7C35F;--t:#64C6F0;--n:#B49BFF;--off:#2A3247;--warn:#FF7A6B;--ok:#58D68D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Atkinson Hyperlegible',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+h1,h2{line-height:1.15;text-wrap:balance}
+button{font:inherit}
+.wrap{padding:1.2rem clamp(1rem,3vw,2rem)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.brand{font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:.5rem}
+.brand i{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--m) 0 33%,var(--t) 0 66%,var(--n) 0)}
+.head h1{font-size:1.5rem;margin-top:.2rem}
+.head p{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:.6rem 1rem;cursor:pointer;font-weight:700}
+.btn.pri{background:var(--m);color:#1b1b1b}
+.btn.sec{background:var(--panel2);color:var(--ink)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem;margin-bottom:.8rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:.35rem;vertical-align:-1px}
+.alerts{display:grid;gap:.4rem;margin-bottom:1rem}
+.alerts p{background:#3A2026;color:#FFC2BA;border-radius:10px;padding:.55rem .8rem;font-size:.92rem}
+.alerts p.good{background:#163326;color:#BDF1D3}
+.scroll{overflow-x:auto;background:var(--panel);border-radius:16px;border:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}
+th,td{padding:.45rem;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:400;font-size:.85rem}
+th.today{color:var(--m);font-weight:700}
+td.who{text-align:left;white-space:nowrap;padding-left:1rem;position:sticky;left:0;background:var(--panel);z-index:1}
+td.who b{display:block}
+td.who small{color:var(--muted)}
+.cell{width:100%;min-width:64px;border:0;border-radius:9px;padding:.55rem .2rem;cursor:pointer;font-weight:700;font-size:.85rem}
+.cell.M{background:var(--m);color:#2a2000}.cell.T{background:var(--t);color:#002433}.cell.N{background:var(--n);color:#1b0c47}.cell.F{background:var(--off);color:var(--muted);font-weight:400}
+.hrs{font-weight:700;white-space:nowrap}
+.hrs.over{color:var(--warn)}
+tr.cov td{background:var(--panel2);font-size:.8rem;color:var(--muted)}
+tr.cov td.who{background:var(--panel2)}
+.need{display:flex;flex-direction:column;gap:2px}
+.need span.bad{color:var(--warn);font-weight:700}
+.need span.good{color:var(--ok)}
+.note{color:var(--muted);font-size:.85rem;margin-top:.8rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);visibility:hidden;background:var(--ink);color:var(--bg);padding:.7rem 1rem;border-radius:10px;transition:transform .25s;z-index:50}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:var(--bg);padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div><div class="brand"><i aria-hidden="true"></i>Turno Certo</div><h1>Escala da semana · Bar do Porto</h1><p id="week"></p></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sec" id="reset">Restaurar exemplo</button><button class="btn pri" id="copy">Copiar escala para o grupo</button></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--m)"></i>Manhã 7h às 15h</span><span><i style="background:var(--t)"></i>Tarde 11h às 19h</span><span><i style="background:var(--n)"></i>Noite 17h à 1h</span><span><i style="background:var(--off)"></i>Folga</span><span>Toque no dia para trocar o turno.</span></div>
+  <div class="alerts" id="alerts" aria-live="polite"></div>
+  <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  <p class="note">Mínimo por turno: 2 na manhã, 2 na tarde e 3 na noite de sexta e sábado (2 nos outros dias). Limite de 44 horas por semana.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const store=(()=>{try{const k='__t';localStorage.setItem(k,k);localStorage.removeItem(k);return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
+  const $=id=>document.getElementById(id);
+  const ORDER=['F','M','T','N'],NAME={F:'Folga',M:'Manhã',T:'Tarde',N:'Noite'},H={F:0,M:8,T:8,N:8};
+  const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  const DEMO=[['Ana Paula','Garçonete','MMMMMFF'],['Bruno','Garçom','TTFTTNN'],['Camila','Caixa','MMTFMMF'],['Davi','Cozinheiro','NNNFNNN'],
+    ['Eduarda','Bartender','FTTNNNN'],['Fábio','Auxiliar de cozinha','TMMMTFT'],['Gisele','Garçonete','NFNNTTF']];
+  const fromDemo=()=>DEMO.map(([n,r,s])=>({n,r,s:s.split('')}));
+  let team=JSON.parse(store.getItem('turno')||'null')||fromDemo();
+  const save=()=>store.setItem('turno',JSON.stringify(team));
+  const need=(d,t)=>t==='N'&&(d===4||d===5)?3:2;
+  const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  const todayIdx=(new Date().getDay()+6)%7;
+  const dates=DAYS.map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+  $('week').textContent=`${dates[0].toLocaleDateString('pt-BR',{day:'numeric',month:'long'})} a ${dates[6].toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}`;
+  $('thead').innerHTML=`<tr><th style="text-align:left;padding-left:1rem">Equipe</th>${DAYS.map((d,i)=>`<th class="${i===todayIdx?'today':''}">${d}<br>${dates[i].getDate()}</th>`).join('')}<th>Horas</th></tr>`;
+  function render(){
+    let rows=team.map((p,pi)=>{const h=p.s.reduce((a,x)=>a+H[x],0);
+      return `<tr><td class="who"><b>${p.n}</b><small>${p.r}</small></td>${p.s.map((x,di)=>`<td><button class="cell ${x}" data-p="${pi}" data-d="${di}" aria-label="${p.n}, ${DAYS[di]}: ${NAME[x]}. Trocar turno">${NAME[x]}</button></td>`).join('')}
+      <td class="hrs ${h>44?'over':''}">${h} h</td></tr>`}).join('');
+    const gaps=[];
+    rows+=`<tr class="cov"><td class="who"><b>Cobertura</b></td>${DAYS.map((d,di)=>`<td><div class="need">${['M','T','N'].map(t=>{const c=team.filter(p=>p.s[di]===t).length,n=need(di,t);if(c<n)gaps.push(`${DAYS[di]} ${NAME[t].toLowerCase()}: ${c} de ${n}`);
+      return `<span class="${c<n?'bad':'good'}">${t} ${c}/${n}</span>`}).join('')}</div></td>`).join('')}<td></td></tr>`;
+    $('tbody').innerHTML=rows;
+    const over=team.filter(p=>p.s.reduce((a,x)=>a+H[x],0)>44).map(p=>`${p.n} passa de 44 horas`);
+    const noOff=team.filter(p=>!p.s.includes('F')).map(p=>`${p.n} está sem folga na semana`);
+    const msgs=[...gaps.map(g=>`Falta gente: ${g}`),...over,...noOff];
+    $('alerts').innerHTML=msgs.length?msgs.map(m=>`<p>${m}</p>`).join(''):'<p class="good">Escala fechada: todos os turnos cobertos e ninguém acima de 44 horas.</p>';
+  }
+  $('tbody').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;const p=team[+b.dataset.p],d=+b.dataset.d;
+    p.s[d]=ORDER[(ORDER.indexOf(p.s[d])+1)%4];save();render();
+    document.querySelector(`.cell[data-p="${b.dataset.p}"][data-d="${d}"]`).focus()});
+  $('reset').addEventListener('click',()=>{team=fromDemo();save();render();toast('Escala de exemplo restaurada.')});
+  $('copy').addEventListener('click',()=>{const txt=`Escala ${$('week').textContent}\n`+DAYS.map((d,di)=>`${d}: `+['M','T','N'].map(t=>`${NAME[t]}: ${team.filter(p=>p.s[di]===t).map(p=>p.n.split(' ')[0]).join(', ')||'ninguém'}`).join(' | ')).join('\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Escala copiada. Cole no grupo da equipe.'),()=>toast('Não deu para copiar neste navegador.'))});
+  let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+  render();
+}
+</script>
+</body>
+</html>

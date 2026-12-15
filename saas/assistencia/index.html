@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conserta OS · Ordens de serviço para assistência técnica</title>
+<meta name="description" content="Micro SaaS de ordens de serviço para assistência técnica de celulares: etapas do conserto, orçamento, aviso ao cliente e nova OS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F6;--card:#fff;--ink:#121826;--muted:#5D6678;--line:#DDE2EB;--blue:#3155E0;--bluebg:#E6EBFD;--st0:#7A869A;--st1:#C27C0E;--st2:#B4387A;--st3:#178F55;--st4:#4B5563}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.85em}
+header{background:var(--ink);color:#fff;padding:.9rem clamp(1rem,3vw,2rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{font-weight:700;font-size:1.15rem;display:flex;gap:.5rem;align-items:center}
+.brand i{width:14px;height:24px;border:3px solid #7EA0FF;border-radius:4px;display:inline-block}
+header small{color:#9AA4B8}
+.btn{border:0;border-radius:10px;padding:.6rem 1rem;cursor:pointer;font-weight:500}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.sec{background:#fff;border:1px solid var(--line);color:var(--ink)}
+main{padding:1.2rem clamp(1rem,3vw,2rem)}
+.stages{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1rem}
+.stages button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.55rem .9rem;cursor:pointer;display:flex;gap:.5rem;align-items:center}
+.stages button b{background:var(--bg);border-radius:6px;padding:0 .4rem;font-size:.85rem}
+.stages button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stages button[aria-pressed=true] b{background:#333B4F}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.list{display:grid;gap:.6rem}
+.os{background:var(--card);border:2px solid transparent;border-radius:14px;padding:.9rem 1rem;text-align:left;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;width:100%}
+.os[aria-current=true]{border-color:var(--blue)}
+.os h3{font-size:1rem;font-weight:500}
+.os p{color:var(--muted);font-size:.88rem;grid-column:1/-1}
+.dot{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:500;white-space:nowrap}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.late{color:#C23B2B;font-size:.8rem}
+.detail{background:var(--card);border-radius:16px;padding:1.3rem;position:sticky;top:1rem}
+.detail .top{display:flex;justify-content:space-between;gap:1rem;align-items:start;flex-wrap:wrap}
+.detail h2{font-size:1.35rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem;margin:1rem 0;padding:1rem 0;border-block:1px solid var(--line)}
+.facts dt{color:var(--muted);font-size:.8rem}
+.facts dd{font-weight:500}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:.6rem 0 1rem}
+.track button{border:0;border-radius:8px;padding:.5rem .2rem;font-size:.78rem;cursor:pointer;background:var(--bg);color:var(--muted)}
+.track button.done{background:var(--bluebg);color:var(--blue)}
+.track button.now{background:var(--blue);color:#fff}
+.items{width:100%;border-collapse:collapse;margin:.4rem 0}
+.items td{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.items td:last-child{text-align:right}
+.items tr.tot td{font-weight:700;border:0;font-size:1.05rem}
+.items button{border:0;background:none;color:#C23B2B;cursor:pointer;margin-left:.4rem}
+.additem{display:grid;grid-template-columns:1fr 110px auto;gap:.4rem;margin:.6rem 0 1rem}
+.additem input{padding:.5rem;border:1px solid var(--line);border-radius:8px;font-size:16px;min-width:0}
+.msgbox{background:#E8F7EE;border-radius:12px;padding:.8rem 1rem;font-size:.92rem;white-space:pre-line}
+.msgbox b{display:block;font-size:.8rem;color:#178F55;margin-bottom:.2rem}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.empty{color:var(--muted);padding:2rem;text-align:center;background:var(--card);border-radius:14px}
+dialog{border:0;border-radius:16px;padding:1.4rem;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(18,24,38,.55)}
+dialog h2{margin-bottom:.8rem}
+dialog form{display:grid;gap:.7rem}
+dialog label{font-size:.85rem;color:var(--muted)}
+dialog input,dialog select,dialog textarea{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:9px;font-size:16px;margin-top:.15rem}
+dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+dialog .act{display:flex;justify-content:flex-end;gap:.5rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);visibility:hidden;background:var(--ink);color:#fff;padding:.7rem 1rem;border-radius:10px;transition:transform .25s;z-index:50}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand"><i aria-hidden="true"></i>Conserta OS</div><small>Cell Fix Centro · 2 técnicos</small></div>
+  <div style="display:flex;gap:.5rem"><button class="btn sec" id="reset">Restaurar exemplo</button><button class="btn pri" id="new">Nova OS</button></div>
+</header>
+<main>
+  <div class="stages" role="group" aria-label="Filtrar por etapa" id="stages"></div>
+  <div class="layout">
+    <div class="list" id="list"></div>
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </div>
+</main>
+<dialog id="dlg" aria-labelledby="dh">
+  <h2 id="dh">Nova ordem de serviço</h2>
+  <form id="nf" method="dialog">
+    <div class="row"><div><label for="nc">Cliente</label><input id="nc" required></div><div><label for="nw">WhatsApp</label><input id="nw" type="tel" required placeholder="(11) 99999-0000"></div></div>
+    <div class="row"><div><label for="nd">Aparelho</label><input id="nd" required placeholder="Ex.: Celular modelo X"></div><div><label for="np">Prazo (dias)</label><input id="np" type="number" min="1" value="3"></div></div>
+    <div><label for="nx">Defeito relatado</label><textarea id="nx" rows="2" required></textarea></div>
+    <div class="act"><button type="button" class="btn sec" id="cancel">Cancelar</button><button class="btn pri">Abrir OS</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const store=(()=>{try{const k='__t';localStorage.setItem(k,k);localStorage.removeItem(k);return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}}})();
+  const ST=['Recebido','Em análise','Aguardando peça','Pronto','Entregue'];
+  const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const demo=()=>[
+    {id:1042,c:'Marina Alves',w:'(11) 98888-1234',d:'Celular tela 6,1"',x:'Tela trincada, touch falhando no canto',s:2,due:day(1),it:[['Tela com moldura',389],['Mão de obra',80]]},
+    {id:1043,c:'Rogério Lima',w:'(11) 97777-2211',d:'Celular 128 GB',x:'Não carrega, conector com folga',s:1,due:day(2),it:[]},
+    {id:1044,c:'Tatiane Souza',w:'(11) 96666-9090',d:'Tablet 10"',x:'Bateria descarregando rápido',s:3,due:day(0),it:[['Bateria',210],['Mão de obra',60]]},
+    {id:1045,c:'Diego Martins',w:'(11) 95555-4040',d:'Celular dobrável',x:'Caiu na água, não liga',s:0,due:day(4),it:[]},
+    {id:1041,c:'Carla Nunes',w:'(11) 94444-3030',d:'Celular tela 6,7"',x:'Câmera traseira embaçada',s:4,due:day(-1),it:[['Lente da câmera',95],['Mão de obra',50]]},
+    {id:1040,c:'Paulo Reis',w:'(11) 93333-8080',d:'Celular 64 GB',x:'Alto-falante sem som',s:2,due:day(-2),it:[['Alto-falante',70],['Mão de obra',50]]}];
+  let os=JSON.parse(store.getItem('cos')||'null')||demo();
+  let filter=-1,cur=os[0].id;
+  const $=id=>document.getElementById(id);
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const save=()=>store.setItem('cos',JSON.stringify(os));
+  const color=s=>`var(--st${s})`;
+  const total=o=>o.it.reduce((a,[,v])=>a+v,0);
+  const late=o=>o.s<3&&o.due<day(0);
+  function msg(o){const n=o.c.split(' ')[0];
+    return [`Olá, ${n}! Recebemos seu ${o.d} (OS ${o.id}). Vamos analisar e mandamos o orçamento até ${fmt(o.due)}.`,
+      `Olá, ${n}! Seu ${o.d} está em análise. Assim que tivermos o orçamento, avisamos por aqui.`,
+      `Olá, ${n}! O orçamento da OS ${o.id} ficou em ${brl(total(o))}. A peça chega até ${fmt(o.due)}. Podemos seguir?`,
+      `Olá, ${n}! Seu ${o.d} está pronto para retirar. Total: ${brl(total(o))}. Atendemos das 9h às 18h.`,
+      `Obrigado, ${n}! A garantia do conserto da OS ${o.id} é de 90 dias.`][o.s]}
+  const fmt=s=>new Date(s+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
+  function render(){
+    $('stages').innerHTML=[['Todas',-1],...ST.map((s,i)=>[s,i])].map(([n,i])=>`<button aria-pressed="${filter===i}" data-f="${i}">${n}<b>${i<0?os.length:os.filter(o=>o.s===i).length}</b></button>`).join('');
+    const list=os.filter(o=>filter<0||o.s===filter).sort((a,b)=>a.s===4?1:b.s===4?-1:a.due.localeCompare(b.due));
+    if(!list.some(o=>o.id===cur)&&list[0])cur=list[0].id;
+    $('list').innerHTML=list.length?list.map(o=>`<button class="os" data-id="${o.id}" aria-current="${o.id===cur}"><h3>${o.c} · <span class="mono">OS ${o.id}</span></h3>
+      <span class="dot" style="color:${color(o.s)}">${ST[o.s]}</span><p>${o.d} · ${o.x}</p><p>${late(o)?'<span class="late">Atrasada · era para '+fmt(o.due)+'</span>':'Prazo: '+fmt(o.due)}${o.it.length?' · '+brl(total(o)):''}</p></button>`).join('')
+      :'<p class="empty">Nenhuma OS nesta etapa.</p>';
+    detail();
+  }
+  function detail(){
+    const o=os.find(x=>x.id===cur);if(!o){$('detail').innerHTML='<p class="empty">Escolha uma OS.</p>';return}
+    $('detail').innerHTML=`<div class="top"><div><span class="mono" style="color:var(--muted)">OS ${o.id}</span><h2>${o.d}</h2></div><span class="dot" style="color:${color(o.s)}">${ST[o.s]}</span></div>
+      <dl class="facts"><div><dt>Cliente</dt><dd>${o.c}</dd></div><div><dt>WhatsApp</dt><dd>${o.w}</dd></div><div style="grid-column:1/-1"><dt>Defeito relatado</dt><dd>${o.x}</dd></div><div><dt>Prazo</dt><dd>${fmt(o.due)}${late(o)?' (atrasada)':''}</dd></div><div><dt>Orçamento</dt><dd>${o.it.length?brl(total(o)):'A fazer'}</dd></div></dl>
+      <h3 style="font-size:1rem">Etapa</h3>
+      <div class="track" role="group" aria-label="Mudar etapa">${ST.map((s,i)=>`<button data-s="${i}" class="${i<o.s?'done':i===o.s?'now':''}" aria-pressed="${i===o.s}">${s}</button>`).join('')}</div>
+      <h3 style="font-size:1rem">Orçamento</h3>
+      <table class="items"><tbody>${o.it.map(([n,v],i)=>`<tr><td>${n}</td><td>${brl(v)}<button data-del="${i}" aria-label="Remover ${n}">✕</button></td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${brl(total(o))}</td></tr></tbody></table>
+      <form class="additem" id="af"><input id="an" placeholder="Peça ou serviço" aria-label="Peça ou serviço" required><input id="av" type="number" min="0" step="0.01" placeholder="Valor" aria-label="Valor" required><button class="btn sec">Adicionar</button></form>
+      <div class="msgbox"><b>Mensagem para o cliente</b>${msg(o)}</div>
+      <div class="acts"><button class="btn pri" id="send">Copiar mensagem</button>${o.s<4?`<button class="btn sec" id="adv">Avançar para ${ST[o.s+1]}</button>`:''}</div>`;
+  }
+  $('stages').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=+b.dataset.f;render()});
+  $('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=+b.dataset.id;render()});
+  $('detail').addEventListener('click',e=>{const o=os.find(x=>x.id===cur);
+    const s=e.target.closest('[data-s]'),d=e.target.closest('[data-del]');
+    if(s){o.s=+s.dataset.s;save();render();toast(`OS ${o.id} agora está em ${ST[o.s]}.`)}
+    if(d){o.it.splice(+d.dataset.del,1);save();detail()}
+    if(e.target.id==='adv'){o.s++;save();render();toast(`OS ${o.id} agora está em ${ST[o.s]}.`)}
+    if(e.target.id==='send'){(navigator.clipboard?navigator.clipboard.writeText(msg(o)):Promise.reject()).then(()=>toast('Mensagem copiada. Cole no WhatsApp do cliente.'),()=>toast('Não deu para copiar neste navegador.'))}
+  });
+  $('detail').addEventListener('submit',e=>{e.preventDefault();const o=os.find(x=>x.id===cur);o.it.push([$('an').value.trim(),+$('av').value]);save();render();$('an').focus()});
+  $('new').addEventListener('click',()=>{$('nf').reset();$('dlg').showModal();$('nc').focus()});
+  $('cancel').addEventListener('click',()=>$('dlg').close());
+  $('nf').addEventListener('submit',e=>{e.preventDefault();const id=Math.max(...os.map(o=>o.id))+1;
+    os.unshift({id,c:$('nc').value.trim(),w:$('nw').value,d:$('nd').value.trim(),x:$('nx').value.trim(),s:0,due:day(+$('np').value||3),it:[]});
+    cur=id;filter=-1;save();$('dlg').close();render();toast(`OS ${id} aberta.`)});
+  $('reset').addEventListener('click',()=>{os=demo();cur=os[0].id;filter=-1;save();render();toast('Exemplo restaurado.')});
+  let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pousada Maré Mansa · Pé na areia em Paraty</title>
+<meta name="description" content="Site de pousada com escolha de quarto, calendário de disponibilidade, cálculo de diárias com fim de semana e pedido de reserva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F4EDE2;--card:#FFFBF5;--ink:#1F2A2C;--muted:#5F6B6C;--sea:#0E5E6F;--sea2:#5FA8B5;--coral:#E9775B;--line:#E3D8C6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mulish',sans-serif;background:var(--sand);color:var(--ink);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.1;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+button,input,select,textarea{font:inherit}
+.hero{min-height:88vh;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#F6C9A5 0%,#E9A27F 30%,#5FA8B5 58%,#0E5E6F 100%);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:22%;width:220px;height:220px;border-radius:50%;background:#FFE6C8;transform:translateX(-50%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:#EBD9BC;clip-path:polygon(0 40%,15% 30%,35% 42%,60% 28%,80% 38%,100% 30%,100% 100%,0 100%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;position:relative;z-index:2}
+.logo{font-family:'Fraunces';font-size:1.4rem;color:#fff;text-decoration:none}
+.top a.cta{background:#fff;color:var(--sea);font-weight:700;text-decoration:none;padding:.55rem 1rem;border-radius:999px}
+.hero .copy{position:relative;z-index:2;margin:auto 0 30vh;max-width:640px;text-shadow:0 2px 20px rgba(14,94,111,.35)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem)}
+.hero p{font-size:1.15rem;margin-top:1rem;max-width:42ch}
+section{padding:4rem 0}
+.sec h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:.5rem}
+.sec .lead{color:var(--muted);max-width:52ch;margin-bottom:1.8rem}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.room{background:var(--card);border-radius:22px;overflow:hidden;border:2px solid transparent;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.room[aria-pressed=true]{border-color:var(--sea)}
+.room .pic{height:150px;position:relative}
+.room .pic span{position:absolute;bottom:0;height:40%;background:rgba(255,255,255,.55);border-radius:10px 10px 0 0}
+.room .txt{padding:1rem 1.2rem 1.3rem}
+.room h3{font-size:1.3rem}
+.room p{color:var(--muted);font-size:.92rem}
+.room .rate{font-weight:700;margin-top:.5rem;display:block}
+.room .sel{display:inline-block;margin-top:.6rem;font-size:.85rem;color:var(--sea);font-weight:700}
+@media(max-width:860px){.rooms{grid-template-columns:1fr}}
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:start}
+.cal{background:var(--card);border-radius:22px;padding:1.3rem;border:1px solid var(--line)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.cal-head h3{font-size:1.25rem;text-transform:capitalize}
+.cal-head button{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px;cursor:pointer}
+.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.week span{font-size:.78rem;color:var(--muted);padding:.3rem 0}
+.days button{aspect-ratio:1;border:0;border-radius:10px;background:transparent;cursor:pointer;font-weight:600}
+.days button:hover:not([disabled]){background:var(--sand)}
+.days button[disabled]{color:#B9B2A6;text-decoration:line-through;cursor:default}
+.days button.in{background:#D5EBEE}
+.days button.edge{background:var(--sea);color:#fff}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:.8rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:.3rem}
+.sum{background:var(--sea);color:#fff;border-radius:22px;padding:1.4rem}
+.sum h3{font-size:1.4rem}
+.sum .row{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:.95rem}
+.sum .tot{display:flex;justify-content:space-between;font-family:'Fraunces';font-size:1.7rem;margin-top:.6rem}
+.step{display:flex;align-items:center;gap:.8rem;margin:.8rem 0}
+.step button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;font-size:1.1rem}
+.sum label{display:block;font-size:.85rem;opacity:.85;margin-top:.7rem}
+.sum input{width:100%;padding:.7rem;border-radius:12px;border:0;font-size:16px;margin-top:.2rem}
+.sum .go{width:100%;margin-top:1rem;background:var(--coral);color:#fff;border:0;border-radius:14px;padding:.9rem;font-weight:700;cursor:pointer;font-size:1rem}
+.sum .msg{margin-top:.8rem;min-height:1.4em;font-weight:600}
+.hint{opacity:.85;font-size:.92rem}
+@media(max-width:860px){.book{grid-template-columns:1fr}}
+.near{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.near div{background:var(--card);border-radius:18px;padding:1.1rem;border:1px solid var(--line)}
+.near b{font-family:'Fraunces';font-size:1.6rem;display:block;color:var(--sea)}
+.near span{color:var(--muted);font-size:.92rem}
+@media(max-width:760px){.near{grid-template-columns:1fr 1fr}}
+footer{color:var(--muted);font-size:.9rem;padding:2rem 0 4.5rem;border-top:1px solid var(--line)}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap top"><a class="logo" href="#">Maré Mansa</a><a class="cta" href="#reservar">Ver datas</a></div>
+  <div class="wrap copy">
+    <h1>Seis quartos, uma praia calma e café da manhã até as 11h</h1>
+    <p>Pousada pé na areia a 12 minutos do centro histórico de Paraty. Ninguém te acorda cedo aqui.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sec" aria-labelledby="qh">
+    <h2 id="qh">Escolha o quarto</h2>
+    <p class="lead">Todos têm ar-condicionado, enxoval de algodão e rede na varanda.</p>
+    <div class="rooms" id="rooms"></div>
+  </section>
+  <section class="sec" id="reservar" aria-labelledby="rh">
+    <h2 id="rh">Escolha as datas</h2>
+    <p class="lead">Toque no dia de chegada e depois no dia de saída. Sexta e sábado têm diária de fim de semana.</p>
+    <div class="book">
+      <div class="cal">
+        <div class="cal-head"><button id="prev" aria-label="Mês anterior">‹</button><h3 id="month" aria-live="polite"></h3><button id="next" aria-label="Próximo mês">›</button></div>
+        <div class="week" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+        <div class="days" id="days"></div>
+        <div class="legend"><span><i style="background:var(--sea)"></i>Chegada e saída</span><span><i style="background:#D5EBEE"></i>Noites</span><span><i style="background:#E6DFD3"></i>Ocupado</span></div>
+      </div>
+      <form class="sum" id="bf" aria-labelledby="sh">
+        <h3 id="sh">Sua estadia</h3>
+        <div id="lines"><p class="hint">Escolha as datas no calendário.</p></div>
+        <div class="step"><span>Hóspedes</span><button type="button" id="gm" aria-label="Menos um hóspede">−</button><b id="guests" aria-live="polite">2</b><button type="button" id="gp" aria-label="Mais um hóspede">+</button></div>
+        <label for="nm">Seu nome</label><input id="nm" required autocomplete="name">
+        <label for="em">E-mail</label><input id="em" type="email" required autocomplete="email">
+        <button class="go">Pedir reserva</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="nh">
+    <h2 id="nh">Perto de você</h2>
+    <div class="near"><div><b>40 m</b><span>até a areia</span></div><div><b>12 min</b><span>de carro ao centro histórico</span></div><div><b>3</b><span>passeios de barco saindo do píer</span></div><div><b>Pet</b><span>cães pequenos são bem-vindos</span></div></div>
+  </section>
+  <footer>Maré Mansa é uma marca fictícia criada para portfólio. Datas e preços são exemplos.</footer>
+</main>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const ROOMS=[{n:'Varanda Mar',d:'Cama queen, vista de frente para o mar',w:420,f:560,max:2,c:'linear-gradient(#9FD0D9,#5FA8B5)'},
+               {n:'Jardim',d:'Cama queen e banheira, de frente para o jardim',w:340,f:450,max:2,c:'linear-gradient(#C9DDB0,#7FA36A)'},
+               {n:'Família',d:'Cama queen e beliche, para até 4 pessoas',w:520,f:690,max:4,c:'linear-gradient(#F4C9A9,#E9775B)'}];
+  let room=0,start=null,end=null,guests=2;
+  const today=new Date();today.setHours(0,0,0,0);
+  let view=new Date(today.getFullYear(),today.getMonth(),1);
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  // datas ocupadas de exemplo: alguns dias fixos a partir de hoje
+  const busy=new Set([3,4,5,11,12,19,20,21,26,33,34].map(n=>{const d=new Date(today);d.setDate(d.getDate()+n);return key(d)}));
+  $('rooms').innerHTML=ROOMS.map((r,i)=>`<button class="room" aria-pressed="${i===0}" data-r="${i}"><div class="pic" style="background:${r.c}"><span style="left:10%;width:36%"></span><span style="right:12%;width:28%;height:55%"></span></div>
+    <div class="txt"><h3>${r.n}</h3><p>${r.d}</p><span class="rate">${brl(r.w)} a ${brl(r.f)} por noite</span><span class="sel">${i===0?'Selecionado':'Escolher'}</span></div></button>`).join('');
+  $('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;room=+b.dataset.r;guests=Math.min(guests,ROOMS[room].max);
+    $('rooms').querySelectorAll('.room').forEach(x=>{const s=x===b;x.setAttribute('aria-pressed',s);x.querySelector('.sel').textContent=s?'Selecionado':'Escolher'});sum()});
+  function cal(){
+    $('month').textContent=view.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+    const first=view.getDay(),n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    let h='';for(let i=0;i<first;i++)h+='<span></span>';
+    for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),k=key(dt);
+      const dis=dt<today||busy.has(k);const edge=(start&&k===key(start))||(end&&k===key(end));const inn=start&&end&&dt>start&&dt<end;
+      h+=`<button type="button" data-k="${k}" ${dis?'disabled':''} class="${edge?'edge':inn?'in':''}" aria-label="${dt.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}${dis?', ocupado':''}">${d}</button>`}
+    $('days').innerHTML=h;
+    $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  }
+  $('days').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const[y,m,d]=b.dataset.k.split('-').map(Number);const dt=new Date(y,m-1,d);
+    if(!start||end||dt<=start){start=dt;end=null}else{
+      for(let x=new Date(start);x<dt;x.setDate(x.getDate()+1)){if(busy.has(key(x))&&key(x)!==key(start)){$('msg').textContent='Há noites ocupadas nesse intervalo. Escolha outra saída.';return}}
+      end=dt;$('msg').textContent=''}
+    cal();sum()});
+  $('prev').addEventListener('click',()=>{view.setMonth(view.getMonth()-1);cal()});
+  $('next').addEventListener('click',()=>{view.setMonth(view.getMonth()+1);cal()});
+  function sum(){
+    const r=ROOMS[room];$('guests').textContent=guests;
+    if(!start){$('lines').innerHTML='<p class="hint">Escolha as datas no calendário.</p>';return}
+    if(!end){$('lines').innerHTML=`<p class="hint">Chegada em ${start.toLocaleDateString('pt-BR')}. Agora escolha a saída.</p>`;return}
+    let wk=0,we=0;for(let x=new Date(start);x<end;x.setDate(x.getDate()+1)){[5,6].includes(x.getDay())?we++:wk++}
+    const extra=Math.max(0,guests-2)*90*(wk+we),total=wk*r.w+we*r.f+extra;
+    $('lines').innerHTML=`<div class="row"><span>${r.n}</span><span>${start.toLocaleDateString('pt-BR')} a ${end.toLocaleDateString('pt-BR')}</span></div>
+      ${wk?`<div class="row"><span>${wk} ${wk>1?'noites':'noite'} na semana</span><span>${brl(wk*r.w)}</span></div>`:''}
+      ${we?`<div class="row"><span>${we} ${we>1?'noites':'noite'} de fim de semana</span><span>${brl(we*r.f)}</span></div>`:''}
+      ${extra?`<div class="row"><span>Hóspede extra</span><span>${brl(extra)}</span></div>`:''}
+      <div class="tot"><span>Total</span><span>${brl(total)}</span></div>`;
+  }
+  $('gm').addEventListener('click',()=>{guests=Math.max(1,guests-1);sum()});
+  $('gp').addEventListener('click',()=>{guests=Math.min(ROOMS[room].max,guests+1);sum()});
+  $('bf').addEventListener('submit',e=>{e.preventDefault();if(!start||!end){$('msg').textContent='Escolha a chegada e a saída no calendário.';return}
+    $('msg').textContent=`Pedido enviado, ${$('nm').value.split(' ')[0]}! Respondemos por e-mail em até 2 horas com a confirmação.`;$('nm').value='';$('em').value=''});
+  cal();sum();
+}
+</script>
+</body>
+</html>

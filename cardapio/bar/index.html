@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boteco Quintal · Cardápio digital</title>
+<meta name="description" content="Cardápio digital de bar com QR code por mesa: petiscos em meia ou inteira, chope, drinks sem álcool, pedido para a mesa e conta dividida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../menu.css">
+<style>
+:root{--page:#0F3B2E;--bg:#F7F1E1;--card:#FFFDF6;--ink:#17261F;--muted:#5E6B62;--line:#E5DCC3;--accent:#D9472B;--accent-ink:#fff;--head-bg:#14532D;--head-ink:#F7F1E1;--tag-bg:#DCEBDD;--tag-ink:#14532D;--font-head:'Abril Fatface',serif;--font-body:'Public Sans',sans-serif}
+h1,h2,h3{font-weight:400}
+.item h3{font-family:var(--font-body);font-weight:800}
+.m-head{background:repeating-linear-gradient(90deg,#14532D 0 26px,#17603A 26px 52px)}
+/* petiscos e copos desenhados em CSS */
+.porcao::before{left:12%;right:12%;top:30%;bottom:22%;background:#fff;border-radius:50%;box-shadow:0 4px 0 #D8CFB6}
+.porcao::after{left:24%;right:24%;top:36%;bottom:30%;background:radial-gradient(circle at 30% 40%,var(--a) 0 16%,transparent 17%),radial-gradient(circle at 62% 35%,var(--a) 0 15%,transparent 16%),radial-gradient(circle at 48% 70%,var(--a) 0 16%,transparent 17%),radial-gradient(circle at 78% 66%,var(--c) 0 10%,transparent 11%)}
+.chope::before{left:34%;right:34%;top:26%;bottom:12%;background:linear-gradient(#FFFFFF 0 18%,var(--a) 18%);border-radius:4px 4px 10px 10px}
+.chope::after{left:66%;width:12%;top:40%;height:26%;border:5px solid rgba(255,255,255,.8);border-left:0;border-radius:0 12px 12px 0}
+.drink::before{left:32%;right:32%;top:30%;bottom:14%;background:var(--a);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);opacity:.9}
+.drink::after{left:56%;width:16%;top:20%;height:16%;background:var(--c);border-radius:50%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script src="../qr.js"></script>
+<script src="../menu.js"></script>
+<script>
+const MEIA=(d)=>({label:'Tamanho da porção',type:'one',req:true,choices:[{n:'Meia (serve 2)'},{n:'Inteira (serve 4)',d}]});
+Menu.init({key:'botecoquintal',name:'Boteco Quintal',tagline:'Petisco de boteco, chope gelado e samba no sábado · Santa Teresa',hours:'Aberto até 1h',tables:30,service:10,
+  foot:'Boteco Quintal é um bar fictício criado para portfólio. Os pedidos são simulados. Beba com moderação.',obsHint:'Ex.: limão à parte',
+  cats:[['petiscos','Petiscos'],['chopes','Chopes e cervejas'],['drinks','Drinks'],['semalcool','Sem álcool']],
+  items:[
+    {id:'p1',cat:'petiscos',name:'Bolinho de Feijoada',desc:'Recheado com couve e bacon, com vinagrete de laranja.',price:32,art:'porcao',c:['#6B3A1E','#EAF1E6','#2E7D32'],badge:'Da casa',opts:[MEIA(24)]},
+    {id:'p2',cat:'petiscos',name:'Pastel de Queijo Coalho',desc:'Seis pastéis pequenos com melado de cana.',price:28,art:'porcao',c:['#E9B44C','#FFF4DC','#8D5524'],tags:['veg'],opts:[MEIA(20)]},
+    {id:'p3',cat:'petiscos',name:'Torresmo de Rolo',desc:'Pururuca por fora, macio por dentro, com limão.',price:36,art:'porcao',c:['#C68642','#FFF1E0','#9ACD32'],tags:['sg'],opts:[MEIA(26)]},
+    {id:'p4',cat:'petiscos',name:'Mandioca Frita',desc:'Com manteiga de garrafa e queijo ralado.',price:24,art:'porcao',c:['#F2D16B','#FFF8E6','#EDE6D0'],tags:['veg','sg'],opts:[MEIA(16)]},
+    {id:'c1',cat:'chopes',name:'Chope Claro',desc:'Pilsen da cervejaria do bairro, tirado com colarinho.',price:11,art:'chope',c:['#F2B632','#E9F0E6'],opts:[{label:'Copo',type:'one',req:true,choices:[{n:'Caldereta 350 ml'},{n:'Tulipa 500 ml',d:5}]}]},
+    {id:'c2',cat:'chopes',name:'Chope Escuro',desc:'Malte tostado com notas de café e chocolate.',price:13,art:'chope',c:['#5A2E1A','#E9F0E6'],opts:[{label:'Copo',type:'one',req:true,choices:[{n:'Caldereta 350 ml'},{n:'Tulipa 500 ml',d:5}]}]},
+    {id:'c3',cat:'chopes',name:'Balde com 5 long necks',desc:'Escolha a cerveja na hora com o garçom.',price:55,old:65,art:'chope',c:['#C0392B','#F7E7E1']},
+    {id:'d1',cat:'drinks',name:'Caipirinha',desc:'Cachaça mineira, limão e açúcar. Troque a fruta se quiser.',price:24,art:'drink',c:['#B7D968','#F1F7E4','#5A8F29'],opts:[{label:'Fruta',type:'one',req:true,choices:[{n:'Limão'},{n:'Maracujá',d:3},{n:'Caju',d:3}]},{label:'Base',type:'one',req:false,choices:[{n:'Vodca',d:4},{n:'Saquê',d:4}]}]},
+    {id:'d2',cat:'drinks',name:'Rabo de Galo',desc:'Cachaça, vermute e bitter. Clássico de boteco.',price:22,art:'drink',c:['#8E2C1F','#F5E3DD','#E08E45']},
+    {id:'z1',cat:'semalcool',name:'Mate com Limão',desc:'Chá mate gelado da casa. Jarra de 1 litro.',price:18,art:'drink',c:['#C98B2E','#FFF4DF','#B7D968'],tags:['zero','vegano']},
+    {id:'z2',cat:'semalcool',name:'Caipirinha Sem Álcool',desc:'Limão, maracujá, gengibre e água com gás.',price:16,art:'drink',c:['#F2C94C','#FFF8E1','#7BB662'],tags:['zero','vegano']}
+  ]});
+</script>
+</body>
+</html>

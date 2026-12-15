@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forno Leonor · Cardápio digital</title>
+<meta name="description" content="Cardápio digital de pizzaria com QR code por mesa: tamanho, pizza meio a meio, borda recheada, pedido para a cozinha, conta dividida e mensagem para WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../menu.css">
+<style>
+:root{--page:#F0E6D8;--bg:#FFFBF4;--card:#FFFFFF;--ink:#2D1B12;--muted:#73594A;--line:#EFE1CF;--accent:#1F7A4D;--accent-ink:#fff;--head-bg:#B3261E;--head-ink:#FFF6EA;--tag-bg:#E3F2E9;--tag-ink:#1F5E3B;--font-head:'Playfair Display',serif;--font-body:'Source Sans 3',sans-serif}
+h1,h2,h3{font-weight:800}
+.item h3{font-family:var(--font-body);font-weight:700}
+.m-head{background:linear-gradient(90deg,#1F7A4D 0 8px,#FFF6EA 8px 16px,#B3261E 16px) top/100% 6px no-repeat,#B3261E}
+/* pizzas desenhadas em CSS */
+.pizza::before{left:12%;right:12%;top:12%;bottom:12%;border-radius:50%;background:radial-gradient(circle at 30% 35%,var(--c) 0 7%,transparent 8%),radial-gradient(circle at 64% 30%,var(--c) 0 7%,transparent 8%),radial-gradient(circle at 46% 62%,var(--c) 0 7%,transparent 8%),radial-gradient(circle at 72% 64%,var(--c) 0 6%,transparent 7%),radial-gradient(circle,var(--a) 0 60%,#E2A85B 61% 70%,#C98A3F 71%)}
+.pizza::after{left:49.5%;width:1%;top:12%;bottom:12%;background:rgba(0,0,0,.12);box-shadow:0 0 0 0 transparent}
+.doce::before{left:12%;right:12%;top:12%;bottom:12%;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--c) 0 8%,transparent 9%),radial-gradient(circle at 65% 60%,var(--c) 0 8%,transparent 9%),radial-gradient(circle,var(--a) 0 60%,#E2A85B 61% 70%,#C98A3F 71%)}
+.garrafa::before{left:42%;right:42%;top:14%;bottom:12%;background:var(--a);border-radius:10px 10px 6px 6px;clip-path:polygon(35% 0,65% 0,65% 22%,100% 36%,100% 100%,0 100%,0 36%,35% 22%)}
+.garrafa::after{left:42%;right:42%;top:52%;height:16%;background:var(--c)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script src="../qr.js"></script>
+<script src="../menu.js"></script>
+<script>
+const TAM={label:'Tamanho',type:'one',req:true,choices:[{n:'Broto, 4 fatias'},{n:'Média, 6 fatias',d:18},{n:'Grande, 8 fatias',d:32}]};
+const MEIO={label:'Meio a meio com',type:'one',req:false,choices:[{n:'Margherita'},{n:'Calabresa'},{n:'Portuguesa',d:4},{n:'Quatro queijos',d:4},{n:'Abobrinha e burrata',d:6}]};
+const BORDA={label:'Borda',type:'one',req:false,choices:[{n:'Catupiry',d:9},{n:'Cheddar',d:9},{n:'Chocolate',d:10}]};
+Menu.init({key:'fornoleonor',name:'Forno Leonor',tagline:'Pizza de fermentação natural no forno a lenha · Bixiga',hours:'Aberto até 0h',tables:24,service:10,
+  foot:'Forno Leonor é uma pizzaria fictícia criada para portfólio. Os pedidos são simulados.',obsHint:'Ex.: bem assada, sem orégano',
+  cats:[['salgadas','Pizzas salgadas'],['especiais','Especiais da casa'],['doces','Pizzas doces'],['bebidas','Bebidas']],
+  items:[
+    {id:'s1',cat:'salgadas',name:'Margherita',desc:'Molho de tomate pelado, muçarela de búfala e manjericão.',price:46,art:'pizza',c:['#E8C46A','#FFF2E2','#C0392B'],tags:['veg'],badge:'Mais pedida',opts:[TAM,MEIO,BORDA]},
+    {id:'s2',cat:'salgadas',name:'Calabresa',desc:'Calabresa artesanal, cebola roxa e azeitona preta.',price:48,art:'pizza',c:['#E0A458','#FFF2E2','#8E2C1F'],opts:[TAM,MEIO,BORDA]},
+    {id:'s3',cat:'salgadas',name:'Portuguesa',desc:'Presunto, ovo, cebola, ervilha e muçarela.',price:52,art:'pizza',c:['#EBCB7A','#FFF2E2','#6B8E23'],opts:[TAM,MEIO,BORDA]},
+    {id:'s4',cat:'salgadas',name:'Quatro Queijos',desc:'Muçarela, gorgonzola, parmesão e catupiry.',price:54,art:'pizza',c:['#F3DE9C','#FFF2E2','#F7F3E3'],tags:['veg'],opts:[TAM,MEIO,BORDA]},
+    {id:'e1',cat:'especiais',name:'Abobrinha e Burrata',desc:'Abobrinha assada, burrata inteira no centro e raspas de limão.',price:64,art:'pizza',c:['#EAD9A8','#F0F7EC','#5E8C31'],tags:['veg'],opts:[TAM,BORDA]},
+    {id:'e2',cat:'especiais',name:'Nduja Picante',desc:'Linguiça calabresa cremosa, mel de engenho e pimenta biquinho.',price:62,art:'pizza',c:['#D9663A','#FFEDE5','#F2B632'],tags:['picante'],opts:[TAM,BORDA]},
+    {id:'d1',cat:'doces',name:'Banana com Canela',desc:'Banana, canela, açúcar mascavo e sorvete de creme ao lado.',price:42,art:'doce',c:['#F3D58A','#FFF6E5','#B5793B'],tags:['veg'],opts:[TAM]},
+    {id:'d2',cat:'doces',name:'Chocolate com Morango',desc:'Chocolate meio amargo e morangos frescos.',price:46,art:'doce',c:['#5A3221','#FFEDF0','#E63946'],tags:['veg'],opts:[TAM]},
+    {id:'b1',cat:'bebidas',name:'Vinho Tinto da Casa',desc:'Taça de 180 ml, uva Montepulciano.',price:24,art:'garrafa',c:['#6D1A36','#F6E8EE','#F0E6D8'],opts:[{label:'Quantidade',type:'one',req:true,choices:[{n:'Taça'},{n:'Garrafa',d:76}]}]},
+    {id:'b2',cat:'bebidas',name:'Água com Gás',desc:'Garrafa de 500 ml.',price:7,art:'garrafa',c:['#7FB3D5','#EAF3FA','#FFFFFF'],tags:['zero']},
+    {id:'b3',cat:'bebidas',name:'Soda Italiana',desc:'Xarope de frutas vermelhas e água com gás. 400 ml.',price:15,art:'garrafa',c:['#D7385E','#FCE6EC','#FFFFFF'],tags:['zero','vegano']}
+  ]});
+</script>
+</body>
+</html>

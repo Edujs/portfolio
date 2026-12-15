@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raiz Óleo Capilar · Kit com frete grátis</title>
+<meta name="description" content="Página de vendas de produto físico: escolha de kit com desconto, cálculo de frete por CEP, comparação antes e depois, avaliações com filtro e compra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F0E6;--card:#FFFBF5;--ink:#2A211B;--muted:#6E6157;--terra:#B4552F;--olive:#4E5B31;--gold:#D9A441;--line:#E8DCCB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Albert Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+h1,h2,h3{font-family:'Gloock',serif;font-weight:400;line-height:1.1;text-wrap:balance;overflow-wrap:break-word}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+button,input{font:inherit}
+.bar{background:var(--olive);color:#F2ECD9;text-align:center;font-size:.9rem;padding:.45rem 1rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.logo{font-family:'Gloock';font-size:1.6rem}
+.top a{color:var(--ink);font-weight:500}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:center;padding:1.5rem 0 3.5rem}
+.stage{background:linear-gradient(160deg,#EAD8BF,#D7B48F);border-radius:30px;aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden}
+.bottle{width:34%;height:62%;position:relative}
+.bottle .cap{position:absolute;left:30%;right:30%;top:0;height:16%;background:#2A211B;border-radius:6px 6px 2px 2px}
+.bottle .neck{position:absolute;left:36%;right:36%;top:15%;height:8%;background:#3A2E25}
+.bottle .body{position:absolute;inset:22% 0 0;background:linear-gradient(90deg,#9C4422,#C9703F 45%,#A44A26);border-radius:18px 18px 22px 22px;box-shadow:inset 8px 0 0 rgba(255,255,255,.18)}
+.bottle .lbl{position:absolute;left:12%;right:12%;top:45%;height:32%;background:var(--card);border-radius:8px;display:grid;place-items:center;font-family:'Gloock';font-size:clamp(.8rem,1.6vw,1.1rem);text-align:center;line-height:1.1;padding:.2rem}
+.stage .leaf{position:absolute;width:30%;height:12%;background:var(--olive);border-radius:0 100% 0 100%;opacity:.85}
+.stars{color:var(--gold);letter-spacing:.1em}
+.hero h1{font-size:clamp(2.3rem,4.8vw,3.8rem);margin:.4rem 0 .8rem}
+.hero .sub{color:var(--muted);max-width:48ch;margin-bottom:1.4rem}
+.kits{display:grid;gap:.6rem;margin-bottom:1rem}
+.kit{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:.85rem 1rem;cursor:pointer;text-align:left;color:var(--ink)}
+.kit[aria-checked=true]{border-color:var(--terra);background:#FFF5EC}
+.kit .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted)}
+.kit[aria-checked=true] .radio{border:6px solid var(--terra)}
+.kit b{display:block}
+.kit small{color:var(--muted)}
+.kit .pr{text-align:right;font-weight:700}
+.kit .pr s{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+.kit .tag{background:var(--gold);color:#2A1E00;font-size:.72rem;font-weight:700;border-radius:6px;padding:.05rem .4rem;margin-left:.3rem}
+.ship{display:flex;gap:.5rem;margin:.4rem 0 .4rem;flex-wrap:wrap}
+.ship input{flex:1 1 140px;padding:.7rem .8rem;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.ship button{border:2px solid var(--ink);background:transparent;border-radius:12px;padding:.6rem 1rem;cursor:pointer;font-weight:500}
+.shipres{font-size:.92rem;min-height:1.5em;color:var(--olive);font-weight:500}
+.buy{width:100%;margin-top:.8rem;background:var(--terra);color:#fff;border:0;border-radius:14px;padding:1rem;font-weight:700;font-size:1.05rem;cursor:pointer}
+.safe{color:var(--muted);font-size:.85rem;text-align:center;margin-top:.5rem}
+.buymsg{font-weight:500;color:var(--olive);min-height:1.5em;margin-top:.4rem}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{max-width:380px;width:100%;margin:0 auto}}
+section{padding:4rem 0}
+.sec h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:1.2rem}
+.ba{position:relative;max-width:760px;aspect-ratio:16/9;border-radius:24px;overflow:hidden;user-select:none}
+.ba .side{position:absolute;inset:0;display:flex;align-items:flex-end;padding:1rem;font-weight:700}
+.ba .before{background:repeating-linear-gradient(115deg,#8E7A68 0 6px,#A28D79 6px 9px,#7E6A58 9px 16px);color:#fff}
+.ba .after{background:repeating-linear-gradient(115deg,#3B2A20 0 8px,#5A3F2E 8px 12px,#2E2019 12px 20px);color:#fff;clip-path:inset(0 0 0 var(--x,50%));justify-content:flex-end}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.ba .line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba-note{color:var(--muted);font-size:.88rem;margin-top:.6rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.how div{background:var(--card);border-radius:20px;padding:1.3rem;border:1px solid var(--line)}
+.how b{font-family:'Gloock';font-size:2rem;color:var(--terra);display:block;line-height:1}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.revs{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.rev{background:var(--card);border-radius:18px;padding:1.2rem;border:1px solid var(--line)}
+.rev p{margin:.4rem 0}
+.rev small{color:var(--muted)}
+@media(max-width:760px){.revs{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:.88rem;padding:2rem 0 4.5rem;border-top:1px solid var(--line)}
+.back{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.8rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bar">Frete grátis no kit com 3 ou mais frascos</div>
+<div class="wrap">
+  <header class="top"><span class="logo">Raiz</span><a href="#comprar">Comprar</a></header>
+  <section class="hero" id="comprar" aria-labelledby="h1">
+    <div class="stage" aria-hidden="true">
+      <span class="leaf" style="left:8%;top:12%;transform:rotate(-20deg)"></span><span class="leaf" style="right:6%;bottom:14%;transform:rotate(30deg)"></span>
+      <div class="bottle"><div class="cap"></div><div class="neck"></div><div class="body"></div><div class="lbl">Raiz<br>óleo capilar</div></div>
+    </div>
+    <div>
+      <span class="stars" aria-label="Nota 4,8 de 5">★★★★★</span> <small style="color:var(--muted)">4,8 · 1.240 avaliações</small>
+      <h1 id="h1">Óleo capilar que acaba com o frizz sem pesar</h1>
+      <p class="sub">Óleos de pracaxi, buriti e coco em 60 ml. Duas gotas nas pontas depois do banho e o cabelo seca macio, sem aspecto oleoso.</p>
+      <div class="kits" role="radiogroup" aria-label="Escolha o kit" id="kits"></div>
+      <label for="cep" style="font-size:.88rem;color:var(--muted)">Calcular frete</label>
+      <div class="ship"><input id="cep" inputmode="numeric" placeholder="00000-000" maxlength="9" autocomplete="postal-code"><button type="button" id="calc">Calcular</button></div>
+      <p class="shipres" id="shipres" role="status"></p>
+      <button class="buy" id="buy"></button>
+      <p class="safe">Compra segura · 30 dias para devolver se não gostar</p>
+      <p class="buymsg" id="buymsg" role="status"></p>
+    </div>
+  </section>
+</div>
+<main class="wrap">
+  <section class="sec" aria-labelledby="bh">
+    <h2 id="bh">Arraste para comparar</h2>
+    <div class="ba" id="ba"><div class="side before">Antes</div><div class="side after">Depois de 2 semanas</div><div class="line" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" id="bax" aria-label="Comparar antes e depois"></div>
+    <p class="ba-note">Ilustração. Os resultados variam de acordo com o tipo de cabelo.</p>
+  </section>
+  <section class="sec" aria-labelledby="hh">
+    <h2 id="hh">Como usar</h2>
+    <div class="how"><div><b>1</b><h3>Cabelo úmido</h3><p>Depois do banho, tire o excesso de água com a toalha.</p></div><div><b>2</b><h3>Duas gotas</h3><p>Espalhe nas mãos e passe do meio para as pontas.</p></div><div><b>3</b><h3>Seque como quiser</h3><p>Ao natural ou com secador. O óleo protege do calor.</p></div></div>
+  </section>
+  <section class="sec" aria-labelledby="rh">
+    <h2 id="rh">Quem usa conta</h2>
+    <div class="filters" role="group" aria-label="Filtrar por tipo de cabelo" id="filters"></div>
+    <div class="revs" id="revs"></div>
+  </section>
+  <footer>Raiz é uma marca fictícia criada para portfólio. Nenhuma venda real é feita nesta página.</footer>
+</main>
+<a class="back" href="../../index.html">Voltar ao portfólio</a>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const KITS=[{q:1,u:69.9,n:'1 frasco',d:'Para experimentar'},{q:3,u:56.9,n:'3 frascos',d:'Para 3 meses de uso',tag:'Mais vendido'},{q:6,u:48.9,n:'6 frascos',d:'Para dividir com alguém',tag:'Menor preço'}];
+  let kit=1,ship=null;
+  function kits(){$('kits').innerHTML=KITS.map((k,i)=>`<button class="kit" role="radio" aria-checked="${i===kit}" tabindex="${i===kit?0:-1}" data-i="${i}"><span class="radio"></span>
+    <span><b>${k.n}${k.tag?`<span class="tag">${k.tag}</span>`:''}</b><small>${k.d} · ${brl(k.u)} cada</small></span><span class="pr">${k.q>1?`<s>${brl(69.9*k.q)}</s>`:''}${brl(k.u*k.q)}</span></button>`).join('');buy()}
+  $('kits').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;kit=+b.dataset.i;kits();shipCalc(true);$('kits').children[kit].focus()});
+  $('kits').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();kit=(kit+(['ArrowDown','ArrowRight'].includes(e.key)?1:2))%3;kits();shipCalc(true);$('kits').children[kit].focus()});
+  function buy(){const k=KITS[kit],s=ship==null?0:ship;$('buy').textContent=`Comprar ${k.n} por ${brl(k.u*k.q+s)}`}
+  $('cep').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>5)v=v.slice(0,5)+'-'+v.slice(5);e.target.value=v});
+  function shipCalc(silent){const c=$('cep').value.replace(/\D/g,'');
+    if(c.length!==8){if(!silent){$('shipres').style.color='#A2482A';$('shipres').textContent='Digite os 8 números do CEP.'}return}
+    const r=+c[0],days=r<=3?3:r<=5?5:r<=7?6:8;$('shipres').style.color='';
+    if(KITS[kit].q>=3){ship=0;$('shipres').textContent=`Frete grátis. Chega em até ${days} dias úteis.`}
+    else{ship=r<=3?14.9:r<=5?19.9:24.9;$('shipres').textContent=`Frete ${brl(ship)}, chega em até ${days} dias úteis. No kit com 3 o frete é grátis.`}buy()}
+  $('calc').addEventListener('click',()=>shipCalc(false));
+  $('cep').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();shipCalc(false)}});
+  $('buy').addEventListener('click',()=>{$('buymsg').textContent=`${KITS[kit].n} no carrinho. Aqui você seguiria para o pagamento; nesta demonstração nada é cobrado.`});
+  $('bax').addEventListener('input',e=>$('ba').style.setProperty('--x',e.target.value+'%'));
+  const R=[['Cacheado',5,'Meus cachos ficaram definidos e sem frizz no calor de Salvador. Comprei o kit de 6.','Luana, Salvador'],
+    ['Liso',4,'Uso só nas pontas e não pesa. Tirei uma estrela porque o frasco poderia ter conta-gotas.','Bruna, Curitiba'],
+    ['Crespo',5,'Finalmente um óleo que não deixa o cabelo duro. Uso no couro cabeludo também.','Thaís, São Paulo'],
+    ['Ondulado',5,'Cheiro suave e o cabelo seca muito mais rápido.','Paula, Belo Horizonte'],
+    ['Cacheado',5,'Segunda compra. Meu marido também está usando na barba.','Renata, Fortaleza'],
+    ['Liso',4,'Bom para dar brilho. Chegou em 3 dias.','Marta, Rio de Janeiro']];
+  let f='';
+  $('filters').innerHTML=['Todos','Liso','Ondulado','Cacheado','Crespo'].map((t,i)=>`<button aria-pressed="${i===0}" data-f="${i?t:''}">${t}</button>`).join('');
+  $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));revs()});
+  function revs(){const l=R.filter(r=>!f||r[0]===f);$('revs').innerHTML=l.length?l.map(([t,s,x,w])=>`<article class="rev"><span class="stars" aria-label="Nota ${s} de 5">${'★'.repeat(s)}${'☆'.repeat(5-s)}</span><p>${x}</p><small>${w} · cabelo ${t.toLowerCase()}</small></article>`).join(''):'<p style="color:var(--muted)">Ainda não há avaliações deste tipo de cabelo.</p>'}
+  kits();revs();
+}
+</script>
+</body>
+</html>
